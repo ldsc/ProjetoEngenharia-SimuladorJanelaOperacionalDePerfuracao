@@ -866,7 +866,7 @@ RF-03
 \begin_layout Plain Layout
 
 \size footnotesize
-Deve permitir o carregamento de arquivos criados pelo software.
+Deve permitir o carregamento dos arquivos utilizados pela simulação e a exportação dos resultados produzidos pelo software.
 \end_layout
 
 \end_inset
@@ -877,9 +877,8 @@ Deve permitir o carregamento de arquivos criados pelo software.
 \begin_layout Plain Layout
 
 \size footnotesize
-Parcialmente atendido:
- são carregados os arquivos de entrada no formato definido pelo projeto;
- os arquivos de resultados exportados não são recarregados pelo programa.
+Atendido:
+ o sistema carrega os arquivos de dados do poço e de parâmetros utilizados pela simulação e permite a exportação dos resultados em arquivos CSV e dos gráficos em PNG.
 \end_layout
 
 \end_inset
@@ -915,10 +914,11 @@ Deve permitir a escolha da equação ou correlação disponível para realizaç�
 \begin_layout Plain Layout
 
 \size footnotesize
-Não implementado:
- a versão 1.0 possui um único modelo para cada grandeza (Wyllie,
- Eaton e o modelo de tensão mínima horizontal);
- o requisito permanece como trabalho futuro.
+Atendido na versão 1.0:
+ o sistema utiliza os modelos disponíveis para cada grandeza sendo Wyllie para porosidade,
+ Eaton para pressão de poro e o modelo de tensão horizontal mínima para o gradiente de fratura.
+ Como há uma única correlação implementada para cada grandeza,
+ não existem alternativas concorrentes a serem selecionadas nesta versão.
 \end_layout
 
 \end_inset
