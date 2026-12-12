@@ -1,5 +1,5 @@
-#LyX 2.4 created this file. For more info see https://www.lyx.org/
-\lyxformat 620
+#LyX 2.5 created this file. For more info see https://www.lyx.org/
+\lyxformat 643
 \begin_document
 \begin_header
 \save_transient_properties true
@@ -20,11 +20,9 @@
 \togglefalse{FormatoApresentacaoTRUE}
 %\toggletrue{IncluirBibliografiaNoCapituloTRUE}
 \togglefalse{IncluirBibliografiaNoCapituloTRUE}
-
 % Para usar no meio dos arquivos do lyx crie um comando latex e cole o texto abaixo
 %\iftoggle{FormatoApresentacaoTRUE}{..verdadeiro..}{..falso..}
 %\iftoggle{FormatoApresentacaoTRUE}{\newpage}{}
-
 %---------------------------------------------------------------
 % Para adicionar/excluir uma seção inteira
 %---------------------------------------------------------------
@@ -36,24 +34,21 @@
 % Para usar
 % \ifIncluirSecaoProgramacaoAvancada no início do blobo
 % \fi para finalizar o bloco
-
 %---------------------------------------------------------------
 %GERAL
 %---------------------------------------------------------------
 \usepackage{verbatim}
 %%\usepackage{algorithm}
 \usepackage{fancyvrb}
-\usepackage{keyval} 
+\usepackage{keyval}
 \usepackage{indentfirst}
 %\usepackage{color}
 \usepackage{xcolor}
 \definecolor{azulclaro}{rgb}{0.6,1,1}%   rgb color model
 \definecolor{BLACK}{rgb}{0,0,0}%   rgb color model
 \definecolor{BLUE}{rgb}{0,0,1}%   rgb color model
-
 %Informa que vai usar o pacote listings, disponibilizado em /usr/share/texmf/doc/latex/styles/listings.dvi
 \usepackage{listings}
-
 %Define um novo comando, chamado lst
 %observe que lst chama o comando  lstinputlisting.
 \newcommand{\lst}[2]{%
@@ -62,26 +57,19 @@
     basicstyle=\footnotesize\tt,labelstep=1,labelstyle=\tiny,indent=2em,language=Java,breaklines]{#1}
     \vspace{1ex}%
 }
-
 %\listfiles
 %\usepackage[]{hyperref}
-
 %\usepackage{mathptmx}  % instead of package times
-
 %\usepackage[scaled=0.9]{helvet} % or [scaled=0.92], if you like
-
 %% Pacote de citações para formato abnt
 %%\usepackage[num]{abntcite}
 %%\usepackage[alf]{abntcite}
-
 %%\usepackage[cam,a4,center]{crop}
 %% a4 é o tamanho físico
 %% center é para centralizar
 %% cam inclui quatro marcas diferentes
-
 %%\usepackage[cam,width=20truecm,height=28truecm,center]{crop}
 %\usepackage[cam,width=18truecm,height=26truecm,center]{crop}
-
 %\noindent
 \end_preamble
 \use_default_options false
@@ -133,11 +121,19 @@
 \use_indices false
 \paperorientation portrait
 \suppress_date false
-\justification true
-\use_refstyle 0
+\justification default
+\crossref_package prettyref
 \use_formatted_ref 0
 \use_minted 0
 \use_lineno 0
+\backgroundcolor none
+\fontcolor none
+\notefontcolor lightgray
+\boxbgcolor red
+\table_border_color default
+\table_odd_row_color default
+\table_even_row_color default
+\table_alt_row_colors_start 1
 \index Índice
 \shortcut idx
 \color #008000
@@ -169,6 +165,7 @@
 \html_be_strict false
 \docbook_table_output 0
 \docbook_mathml_prefix 1
+\docbook_mathml_version 0
 \end_header
 
 \begin_body
@@ -178,15 +175,20 @@ Metodologia Utilizada
 \end_layout
 
 \begin_layout Standard
-A Figura 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "fig:Etapas: do desafio tecnológico ao produto final"
+A metodologia utilizada no desenvolvimento do Simulador de Janela Operacional de Perfuração (SJOP) será baseada nas etapas de desenvolvimento de projetos de engenharia apresentadas na disciplina de Projeto de Software Aplicado à Engenharia.
+\end_layout
 
-\end_inset
-
- mostra a metodologia que será utilizada pela equipe no desenvolvimento do sistema(software).
- 
+\begin_layout Standard
+O desenvolvimento será realizado de maneira incremental,
+ utilizando o paradigma da orientação a objetos,
+ a linguagem de modelagem UML e a linguagem de programação C++.
+ A metodologia contempla as etapas de identificação do desafio tecnológico,
+ elaboração da proposta,
+ planejamento,
+ modelagem,
+ implementação,
+ integração,
+ testes e documentação do software.
 \end_layout
 
 \begin_layout Standard
@@ -200,10 +202,10 @@ status open
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename /home/andreduartebueno/Dropbox/02-Ensino/1-Apostilas-Livros-Pessoais/Livro-2-IntroducaoAoProjetoDeEngenharia-ProjetoCientifico-Tecnologico-Produtos-AndreDuarteBueno/Livro/imagens/P04-C03/Engenharia-Modelos-Processos-Projetos-ImplantacaoExecucao.png
-	lyxscale 25
-	width 100col%
-	height 100text%
+	filename D:/UENF/UENF 2026-01/Projeto de Software/ProjetoEngenharia-SimuladorJanelaOperacionalDePerfuracao/0-PropostaDeDesafio-TituloDoDesafioTecnologico/imagens/Engenharia-Modelos-Processos-Projetos-ImplantacaoExecucao.png
+	lyxscale 15
+	width 75text%
+	height 75cm
 	keepAspectRatio
 	special height=0.95\textheight
 
@@ -247,7 +249,39 @@ Conceitos de TRL,
 \end_layout
 
 \begin_layout Standard
-Apresenta-se aqui um conjunto de conceitos e informações associados a metodologia utilizada.
+Nesta seção são apresentados os principais conceitos associados à metodologia utilizada no desenvolvimento do projeto,
+ considerando a maturidade tecnológica e comercial,
+ o paradigma de programação,
+ os modelos de engenharia e os processos de desenvolvimento do software.
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+raggedbottom
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+fancyhead{}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+fancyhead[L]{
+\backslash
+small Metodologia Utilizada}
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Subsection
@@ -255,15 +289,18 @@ TRL
 \end_layout
 
 \begin_layout Standard
-Se não sabe definir o nível de TRL,
- veja uma breve descrição do que é TRL na Figura 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "fig: Diagrama ilustrando o conceito de TRL"
+O Technology Readiness Level (TRL) representa uma escala utilizada para avaliar o nível de maturidade tecnológica de um produto ou sistema,
+ considerando sua evolução desde a fundamentação científica até a aplicação em ambiente operacional.
+\end_layout
 
-\end_inset
+\begin_layout Standard
+Para o Simulador de Janela Operacional de Perfuração,
+ propõe-se alcançar o TRL 4,
+ correspondente ao desenvolvimento de um protótipo funcional com integração dos modelos matemáticos e verificação dos resultados em ambiente acadêmico.
+\end_layout
 
-.
+\begin_layout Standard
+A validação em condições operacionais industriais não faz parte do escopo da primeira versão do software.
 \end_layout
 
 \begin_layout Standard
@@ -277,9 +314,10 @@ status open
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename ../../../../../../02-Ensino/1-Apostilas-Livros-Pessoais/Livro-2-IntroducaoAoProjetoDeEngenharia-ProjetoCientifico-Tecnologico-Produtos-AndreDuarteBueno/Livro/imagens/ProjetoEngenharia-TRL/trl-wide-circular.png
-	lyxscale 25
-	width 100text%
+	filename D:/UENF/UENF 2026-01/Projeto de Software/ProjetoEngenharia-SimuladorJanelaOperacionalDePerfuracao/0-PropostaDeDesafio-TituloDoDesafioTecnologico/imagens/trl-wide-circular.png
+	lyxscale 15
+	width 75text%
+	height 75cm
 	keepAspectRatio
 	special height=0.85\textheight
 
@@ -317,16 +355,21 @@ CRL
 \end_layout
 
 \begin_layout Standard
-Se não sabe definir o nível de CRL,
- veja uma breve descrição do que é CRL na Figura 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "fig:O-que-é-crl"
-nolink "false"
+O CRL está relacionado à avaliação do nível de maturidade comercial de uma tecnologia,
+ considerando aspectos associados à sua aplicação no mercado.
+\end_layout
 
-\end_inset
+\begin_layout Standard
+O Simulador de Janela Operacional de Perfuração possui finalidade predominantemente acadêmica,
+ sendo desenvolvido como uma ferramenta computacional de apoio à análise de problemas relacionados à Engenharia de Poços.
+\end_layout
 
-.
+\begin_layout Standard
+Nesta etapa,
+ não estão previstas atividades de comercialização do software.
+ Dessa forma,
+ a definição de um nível de CRL poderá ser realizada posteriormente,
+ caso o projeto seja ampliado para aplicações comerciais e industriais.
 \end_layout
 
 \begin_layout Standard
@@ -340,8 +383,10 @@ status open
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename ../../../../../../02-Ensino/1-Apostilas-Livros-Pessoais/Livro-2-IntroducaoAoProjetoDeEngenharia-ProjetoCientifico-Tecnologico-Produtos-AndreDuarteBueno/Livro/imagens/Petrobras-Sigitec/1-AmbienteCompetitividade-OP1252-InformacoesBasicas/AmbienteCompetitividade-InformacoesBasicas-5-crl.png
-	width 99col%
+	filename D:/UENF/UENF 2026-01/Projeto de Software/ProjetoEngenharia-SimuladorJanelaOperacionalDePerfuracao/0-PropostaDeDesafio-TituloDoDesafioTecnologico/imagens/AmbienteCompetitividade-InformacoesBasicas-5-crl.png
+	lyxscale 15
+	width 75text%
+	height 75cm
 	keepAspectRatio
 	special height=0.95\textheight
 
@@ -379,95 +424,101 @@ Paradigmas
 \end_layout
 
 \begin_layout Standard
-A Figura 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "fig:Etapas: do desafio tecnológico ao produto final"
-
-\end_inset
-
- mostra a metodologia que será utilizada pela equipe no desenvolvimento de sistemas de software.
- 
+O desenvolvimento do Simulador de Janela Operacional de Perfuração será baseado no paradigma da orientação a objetos,
+ permitindo representar computacionalmente os principais elementos envolvidos no problema de engenharia.
 \end_layout
 
 \begin_layout Standard
-Note que na parte de cima da figura temos:
+A organização do sistema será realizada por meio de classes,
+ atributos,
+ métodos e relacionamentos,
+ utilizando conceitos de abstração,
+ encapsulamento,
+ composição e modularização.
 \end_layout
 
-\begin_layout Itemize
-Engenharia - Paradigmas:
- 
+\begin_layout Standard
+Cada classe possuirá responsabilidades específicas,
+ relacionadas à representação das camadas do poço,
+ aos parâmetros de entrada,
+ aos modelos petrofísicos e geomecânicos,
+ à determinação da janela operacional,
+ à avaliação da ECD e à organização dos resultados.
 \end_layout
 
-\begin_deeper
-\begin_layout Itemize
-A visão adotada pela equipe de desenvolvimento do software utiliza o paradigma da orientação a objetos.
+\begin_layout Standard
+A utilização desse paradigma permitirá organizar o código-fonte,
+ facilitar a manutenção do sistema e possibilitar a implementação de novas funcionalidades em ciclos posteriores de desenvolvimento.
 \end_layout
 
-\begin_layout Itemize
-A forma como vemos a coisa afeta o resultado final.
-\end_layout
-
-\end_deeper
 \begin_layout Subsection
 Modelos 
 \end_layout
 
-\begin_layout Itemize
-Engenharia - Modelos e Modelagem:
+\begin_layout Standard
+Os modelos de engenharia serão desenvolvidos utilizando a Linguagem de Modelagem Unificada (UML),
+ por meio da ferramenta PlantUML.
 \end_layout
 
-\begin_deeper
-\begin_layout Itemize
-Os modelos serão desenvolvidos usando a linguagem de modelagem UML (veja especificações no site 
-\begin_inset CommandInset href
-LatexCommand href
-name "UML"
-target "https://www.uml.org/"
-literal "false"
-
-\end_inset
-
-) que é universalmente aceita e amplamente utilizada.
+\begin_layout Standard
+A modelagem permitirá representar a estrutura,
+ o comportamento,
+ as funcionalidades e os relacionamentos existentes entre os diferentes componentes do Simulador de Janela Operacional de Perfuração.
 \end_layout
 
-\end_deeper
+\begin_layout Standard
+Serão elaborados diagramas de casos de uso,
+ pacotes,
+ classes,
+ sequência,
+ comunicação,
+ máquina de estados,
+ atividades,
+ componentes e implantação.
+\end_layout
+
+\begin_layout Standard
+Os modelos matemáticos serão fundamentados em conceitos de petrofísica,
+ geomecânica e Engenharia de Poços,
+ contemplando a estimativa da porosidade pela equação tempo-médio de Wyllie,
+ o cálculo da densidade bulk,
+ a tensão de sobrecarga,
+ a tendência normal de compactação,
+ a estimativa da pressão de poro pelo método de Eaton,
+ o gradiente de fratura e a avaliação da densidade equivalente de circulação (ECD).
+\end_layout
+
+\begin_layout Standard
+A integração entre os modelos matemáticos e computacionais servirá como base para a implementação do software em linguagem C++.
+\end_layout
+
 \begin_layout Subsection
 Processos
 \end_layout
 
-\begin_layout Itemize
-Engenharia - Normas e Processos
+\begin_layout Standard
+O processo de desenvolvimento será orientado pela metodologia incremental apresentada na disciplina,
+ utilizando princípios de gestão ágil baseados no Scrum.
 \end_layout
 
-\begin_deeper
-\begin_layout Itemize
-O processo de desenvolvimento utiliza uma metodologia de gestão ágil baseada em scrum (veja descrição no site da 
-\begin_inset CommandInset href
-LatexCommand href
-name "aws"
-target "https://aws.amazon.com/pt/what-is/scrum/#:~:text=O%20Scrum%20%C3%A9%20um%20framework,uma%20entrega%20eficiente%20de%20projetos."
-literal "false"
-
-\end_inset
-
-).
+\begin_layout Standard
+O projeto será organizado em ciclos de desenvolvimento,
+ nos quais serão definidas as funcionalidades a serem implementadas,
+ realizadas as atividades de modelagem,
+ desenvolvidos os algoritmos e verificados os resultados obtidos.
 \end_layout
 
-\begin_layout Itemize
-Veja na Figura 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "cap: Metodologias ágeis"
-
-\end_inset
-
-,
- em amarelo,
- itens associados a scrum.
+\begin_layout Standard
+O controle de versões será realizado utilizando Git e GitHub,
+ permitindo registrar as modificações efetuadas no código-fonte,
+ acompanhar a evolução das funcionalidades e manter a rastreabilidade das alterações.
 \end_layout
 
-\end_deeper
+\begin_layout Standard
+Ao longo do desenvolvimento,
+ os modelos e funcionalidades serão integrados progressivamente até a obtenção da primeira versão funcional do simulador.
+\end_layout
+
 \begin_layout Section
 Etapas/Ciclos de desenvolvimento
 \end_layout
@@ -485,10 +536,10 @@ status open
 
 \size large
 \begin_inset Graphics
-	filename ../../../../../../02-Ensino/1-Apostilas-Livros-Pessoais/Livro-2-IntroducaoAoProjetoDeEngenharia-ProjetoCientifico-Tecnologico-Produtos-AndreDuarteBueno/Livro/imagens/P04-C04/EngenhariaSoftware-Geral-Wide.png
-	lyxscale 25
-	width 100col%
-	height 100theight%
+	filename D:/UENF/UENF 2026-01/Projeto de Software/ProjetoEngenharia-SimuladorJanelaOperacionalDePerfuracao/0-PropostaDeDesafio-TituloDoDesafioTecnologico/imagens/EngenhariaSoftware-Geral-Wide.png
+	lyxscale 15
+	width 75text%
+	height 75cm
 	keepAspectRatio
 	special height=0.95\textheight
 
@@ -537,7 +588,14 @@ Diretório:
 \end_layout
 
 \begin_layout Itemize
-É a elaboração do desafio tecnológico pelo cliente (professor ou empresa) [este documento]
+Nesta etapa será realizada a identificação do desafio tecnológico relacionado à determinação da janela operacional de perfuração de poços de petróleo.
+\end_layout
+
+\begin_layout Itemize
+Serão definidos o problema de engenharia,
+ o objetivo geral,
+ a solução esperada,
+ a área de conhecimento e a metodologia de desenvolvimento do projeto.
 \end_layout
 
 \end_deeper
@@ -549,22 +607,23 @@ O passo 1:
 \begin_deeper
 \begin_layout Itemize
 Diretório:
- 1-PreProjeto-IdentificacaoDaProposta-Escopo-Objetivos-Etapas-Cronograma-Orcamento-Rascunho.
+ 1-PreProjeto-IdentificacaoDaProposta.
 \end_layout
 
 \begin_layout Itemize
-É a elaboração do pré-projeto.
- 
+Nesta etapa será elaborada a versão inicial do projeto,
+ considerando as informações estabelecidas na proposta do desafio tecnológico.
 \end_layout
 
 \begin_layout Itemize
-Uma versão inicial do projeto elaborada pelos alunos com base no desafio tecnológico.
- 
+Serão definidos preliminarmente o escopo do simulador,
+ os objetivos,
+ as funcionalidades esperadas,
+ as etapas de desenvolvimento e os recursos necessários à implementação do software.
 \end_layout
 
 \begin_layout Itemize
-Precisa ser revisada/corrigida pelo cliente.
- 
+O pré-projeto deverá ser revisado de acordo com as orientações do professor antes do detalhamento definitivo da proposta.
 \end_layout
 
 \end_deeper
@@ -575,29 +634,25 @@ O passo 2:
 \begin_deeper
 \begin_layout Itemize
 Diretório:
- 2-Projeto-IdentificacaoDaProposta-Escopo-Objetivos-Etapas-Cronograma-Orcamento-ContratoDetalhado.
+ 2-Projeto-IdentificacaoDaProposta.
 \end_layout
 
 \begin_layout Itemize
-É a elaboração do projeto final detalhado.
+Nesta etapa será realizado o detalhamento do projeto de engenharia,
+ considerando a definição do escopo,
+ dos objetivos,
+ da fundamentação teórica e do planejamento das atividades.
 \end_layout
 
 \begin_layout Itemize
-Inclui detalhes,
- cronogramas e orçamentos (no caso de envolver custos).
+Serão identificados os modelos matemáticos,
+ os recursos computacionais e as tecnologias necessárias ao desenvolvimento do Simulador de Janela Operacional de Perfuração.
 \end_layout
 
 \begin_layout Itemize
-É a versão final que define claramente o que vai ser feito.
- 
+O projeto detalhado servirá como referência para as etapas posteriores de modelagem e implementação do sistema.
 \end_layout
 
-\begin_deeper
-\begin_layout Itemize
-Depois de iniciado não deve ser alterado o escopo do projeto pois isto impactaria nos prazos.
-\end_layout
-
-\end_deeper
 \end_deeper
 \begin_layout Itemize
 O passo 3:
@@ -610,128 +665,61 @@ Diretório:
 \end_layout
 
 \begin_layout Itemize
-O primeiro ciclo de desenvolvimento do sistema é o
-\emph on
- Ciclo de Concepção e Análise
-\emph default
-,
- onde são elaboradas,
- de forma cíclica,
- as etapas de:
+O primeiro ciclo de desenvolvimento será constituído pelas etapas de concepção e análise do sistema,
+ contemplando a definição dos requisitos,
+ o estudo dos modelos matemáticos e a modelagem orientada a objetos.
 \end_layout
 
 \begin_layout Itemize
-
-\series bold
-Concepção
-\series default
-:
- a partir do desafio tecnológico são detalhadas a especificação e requisitos dos sistema,
- elaborados os diagramas de casos de uso do software).
+Concepção:
+ definição da metodologia de cálculo,
+ identificação do sistema,
+ especificação das funcionalidades,
+ levantamento dos requisitos funcionais e não funcionais e elaboração dos diagramas de casos de uso.
 \end_layout
 
 \begin_layout Itemize
-
-\series bold
-Elaboração
-\series default
-:
- estudo detalhado do problema incluindo revisão bibliográfica,
- desenvolvimento de equações e modelos.
+Elaboração:
+ aprofundamento dos conceitos de Engenharia de Poços,
+ realização da análise de domínio,
+ fundamentação dos modelos matemáticos e organização dos assuntos e pacotes do sistema.
 \end_layout
 
 \begin_layout Itemize
-
-\series bold
-Análise Orientada a Objeto
-\series default
-:
- desenvolvimento de diversos diagramas:
-\end_layout
-
-\begin_deeper
-\begin_layout Itemize
-Estruturais:
- diagramas de pacotes(áreas/assuntos),
- diagramas de componentes,
- diagramas de classe.
- Diagramas de implantação.
+Análise Orientada a Objetos (AOO):
+ identificação das classes,
+ atributos,
+ métodos e relacionamentos necessários à representação do problema de engenharia.
+ Serão elaborados os diagramas UML responsáveis pela representação da estrutura e do comportamento do sistema.
 \end_layout
 
 \begin_layout Itemize
-Dinâmicos:
- diagramas de caso de uso,
- diagrama de sequência,
- diagramas de componentes,
- diagramas de máquina de estado,
- diagramas de comunicação.
+Projeto do Sistema:
+ definição da arquitetura computacional,
+ da linguagem de programação C++17,
+ da biblioteca Qt 6,
+ do Gnuplot e das ferramentas necessárias à configuração e compilação do software.
 \end_layout
 
-\end_deeper
 \begin_layout Itemize
-
-\series bold
-Projeto do Sistema
-\series default
-:
+Projeto Orientado a Objetos:
+ revisão e detalhamento dos modelos desenvolvidos,
+ considerando as decisões relacionadas à arquitetura e à implementação do sistema.
 \end_layout
 
-\begin_deeper
 \begin_layout Itemize
-Tomar decisões sobre arquitetura do sistema,
- sistemas operacionais,
- linguagens,
- bibliotecas(componentes externos e internos),
- infraestrutura,
- recursos,
- pessoal,
- etc.
+Testes:
+ verificação lógica e conceitual dos modelos,
+ das responsabilidades das classes e da sequência de execução dos algoritmos.
 \end_layout
 
-\end_deeper
 \begin_layout Itemize
-
-\series bold
-Projeto Orientado a Objeto
-\series default
-:
+Documentação:
+ registro das atividades desenvolvidas,
+ dos modelos matemáticos,
+ dos diagramas UML e das funcionalidades previstas para os ciclos de implementação.
 \end_layout
 
-\begin_deeper
-\begin_layout Itemize
-Revisão de todos os diagramas considerando as decisões do Projeto do Sistema.
-\end_layout
-
-\end_deeper
-\begin_layout Itemize
-
-\series bold
-Testes
-\series default
-:
-\end_layout
-
-\begin_deeper
-\begin_layout Itemize
-Realização de testes lógicos,
- conceituais usando os diagramas.
-\end_layout
-
-\end_deeper
-\begin_layout Itemize
-
-\series bold
-Documentação
-\series default
-:
-\end_layout
-
-\begin_deeper
-\begin_layout Itemize
-De todas as atividades desenvolvidas.
-\end_layout
-
-\end_deeper
 \end_deeper
 \begin_layout Itemize
 O passo 4:
@@ -744,58 +732,40 @@ Diretório:
 \end_layout
 
 \begin_layout Itemize
-É o primeiro ciclo de desenvolvimento,
- passa por:
+Nesta etapa será realizada a implementação computacional do Simulador de Janela Operacional de Perfuração,
+ utilizando os modelos definidos durante as etapas anteriores.
 \end_layout
 
 \begin_layout Itemize
-Seleção do conjunto de funcionalidades(e atividades) que farão parte deste ciclo (
-\emph on
-sprint
-\emph default
-).
+O desenvolvimento será realizado de maneira incremental,
+ iniciando pela representação das camadas do poço e dos parâmetros de simulação,
+ seguido pela implementação dos modelos petrofísicos,
+ de geopressões,
+ de fratura,
+ da janela operacional e da calculadora de ECD.
 \end_layout
 
 \begin_layout Itemize
-Detalhamento dos modelos e planejamento das atividades.
- 
-\end_layout
-
-\begin_deeper
-\begin_layout Itemize
-As 
-\emph on
-funcionalidades/features
-\emph default
- a serem desenvolvidas são olhadas com lente de aumento,
- visando identificar demandas adicionais,
- ver detalhes que irão afetar as etapa posterior de implementação,
- e adicionar isto nos diagramas desenvolvidos.
-\end_layout
-
-\end_deeper
-\begin_layout Itemize
-Codificação,
- desenvolvimento efetivo dos códigos (escrever,
- compilar,
- executar).
+Posteriormente,
+ serão implementadas as funcionalidades de armazenamento,
+ apresentação e exportação dos resultados,
+ bem como a integração dos diferentes componentes por meio da classe SimuladorJanelaOperacional.
 \end_layout
 
 \begin_layout Itemize
-Documentação dos códigos desenvolvidos.
+A interface gráfica será desenvolvida utilizando a biblioteca Qt 6,
+ enquanto a geração dos gráficos será realizada pelo Gnuplot.
 \end_layout
 
 \begin_layout Itemize
-Teste dos códigos desenvolvidos (ex:
- testes de unidade e testes de integração).
+Serão realizados testes computacionais para verificar o funcionamento dos algoritmos,
+ a consistência dos resultados e a integração entre os componentes do software.
 \end_layout
 
 \begin_layout Itemize
-Entrega da versão e reunião de revisão do que foi feito (revisão da 
-\emph on
-sprint
-\emph default
-).
+A conclusão desta etapa deverá resultar na disponibilização da versão 1.0 do simulador,
+ acompanhada do código-fonte,
+ dos registros de testes e da documentação necessária à sua utilização e manutenção.
 \end_layout
 
 \end_deeper
@@ -805,15 +775,28 @@ Os passos 5,6,7...:
 
 \begin_deeper
 \begin_layout Itemize
-Repetem os itens do passo 4.
+Os ciclos posteriores de desenvolvimento poderão contemplar a revisão dos modelos existentes,
+ a correção de problemas identificados durante os testes e a implementação de novas funcionalidades.
 \end_layout
 
 \begin_layout Itemize
-Serão feitos tantos ciclos de detalhamento e implantação quanto necessário.
+Cada novo ciclo deverá considerar as etapas de detalhamento,
+ implementação,
+ testes,
+ documentação e disponibilização da versão desenvolvida.
 \end_layout
 
 \begin_layout Itemize
-Esteja atento aos prazos e cronogramas.
+A continuidade do projeto dependerá da definição de novos requisitos e da disponibilidade de recursos para sua implementação.
+\end_layout
+
+\begin_layout Itemize
+Após a conclusão dos ciclos previstos,
+ serão organizados os materiais de entrega,
+ incluindo o software,
+ o manual do usuário,
+ o manual do desenvolvedor,
+ o manual técnico e os registros associados à gestão do projeto.
 \end_layout
 
 \end_deeper
@@ -821,88 +804,38 @@ Esteja atento aos prazos e cronogramas.
 Dicas extras
 \end_layout
 
-\begin_layout Itemize
-É um projeto de longo prazo,
- o que requer muita dedicação ao longo de todos os semestres envolvidos.
- 
+\begin_layout Standard
+O desenvolvimento do Simulador de Janela Operacional de Perfuração deverá seguir uma organização incremental,
+ priorizando a implementação e a verificação individual das funcionalidades antes da integração completa do sistema.
 \end_layout
 
-\begin_layout Itemize
-A dica é não deixar para depois imaginando que terá condições de fazer "rápido¨,
- projetos de engenharia por definição são demorados.
+\begin_layout Standard
+A utilização da programação orientada a objetos e da modelagem UML permitirá estabelecer uma relação direta entre os modelos de engenharia e o código-fonte desenvolvido.
 \end_layout
 
-\begin_layout Itemize
-Utilizamos uma metodologia de gestão ágil baseada em scrum.
- Veja itens em amarelo na Figura 
-\begin_inset CommandInset ref
-LatexCommand ref
-reference "cap: Metodologias ágeis"
-
-\end_inset
-
-.
- 
+\begin_layout Standard
+Durante a implementação dos algoritmos,
+ deverão ser considerados aspectos relacionados à consistência física dos modelos,
+ à conversão das unidades de medida,
+ à validação dos dados de entrada,
+ à complexidade computacional e ao tratamento de possíveis erros de execução.
 \end_layout
 
-\begin_deeper
-\begin_layout Itemize
-Tem muito material sobre scrum na internet e livros na biblioteca.
+\begin_layout Standard
+O controle de versões por meio do Git e do GitHub permitirá acompanhar o desenvolvimento do software e registrar as alterações realizadas ao longo do projeto.
 \end_layout
 
-\begin_layout Itemize
-Disponibilizamos no google classroom da turma aulas de diversas ferramentas utilizadas.
+\begin_layout Standard
+A documentação deverá ser atualizada de acordo com a evolução das funcionalidades,
+ mantendo a consistência entre os requisitos,
+ os diagramas UML,
+ os modelos matemáticos e o código-fonte.
 \end_layout
 
-\end_deeper
-\begin_layout Itemize
-Os modelos de software a serem desenvolvidos utilizam o paradigma da orientação a objetos,
- 
-\begin_inset CommandInset citation
-LatexCommand cite
-key "prog-UML-blaha,prog-UML-Rumbaugh,adb-prog-livroCpp"
-literal "false"
-
-\end_inset
-
-,
- e a linguagem de programação C++ em função do baixo consumo de memória e alto desempenho.
- 
+\begin_layout Standard
+A arquitetura modular do simulador permitirá a continuidade do desenvolvimento em versões futuras,
+ incluindo a possibilidade de implementação de novas correlações matemáticas e funcionalidades relacionadas à Engenharia de Poços.
 \end_layout
 
-\begin_layout Itemize
-Não é permitido o uso de outros modelos,
- linguagens ou ferramentas.
- 
-\end_layout
-
-\begin_deeper
-\begin_layout Itemize
-O objetivo deste projeto é consolidar o uso de um conjunto de modelos,
- ferramentas e sistemas vistos em sala de aula.
- 
-\end_layout
-
-\begin_layout Itemize
-As ciências da computação são uma área de conhecimento enorme,
- nosso objetivo é mostrar de ponta a ponta o desenvolvimento de um sistema de software utilizando os padrões adotados nas disciplinas.
-\end_layout
-
-\begin_layout Itemize
-O(s) aluno(s) após encerrarem a disciplina de 
-\begin_inset CommandInset href
-LatexCommand href
-name "Projeto de Software Aplicado à Engenharia"
-target "https://sites.google.com/view/professorandreduartebueno/ensino/projeto-de-software-aplicado"
-literal "false"
-
-\end_inset
-
-,
- podem dar continuidade ao projeto adicionando novos ciclos e defendendo o projeto final como seu TCC.
- O exemplo é a adição de interfaces gráficas amigáveis usando Qt.
-\end_layout
-
-\end_deeper
 \end_body
 \end_document
