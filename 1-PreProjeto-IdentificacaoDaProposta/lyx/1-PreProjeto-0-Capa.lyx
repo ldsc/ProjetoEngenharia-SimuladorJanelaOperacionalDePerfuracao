@@ -184,7 +184,7 @@ Setor de Modelagem Matemática Computacional
 \end_layout
 
 \begin_layout Standard
-\begin_inset VSpace 5cm
+\begin_inset VSpace 4cm
 \end_inset
 
 
@@ -199,7 +199,21 @@ Versão 1:
 \end_inset
 
 AUTORES:
- Arthur Versiani e Augusto Caio
+ 
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\size large
+Arthur Versiani Gomes da Silva
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\size large
+Augusto Caio Rotte Fernandes Oliveira
 \begin_inset Newline newline
 \end_inset
 
@@ -262,23 +276,25 @@ thispagestyle{empty}
 \align center
 
 \size large
-MACAÉ - RJ
-\begin_inset Newline newline
-\end_inset
-
-Agosto - 2027
-\begin_inset Note Note
+\begin_inset ERT
 status open
 
 \begin_layout Plain Layout
 
-\size large
-Corrigir a data
+\backslash
+today
 \end_layout
 
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\size large
+MACAÉ - RJ
 \end_layout
 
 \end_body

@@ -201,7 +201,8 @@ thepage}
 \begin_layout Plain Layout
 
 \backslash
-fancyfoot[L]{NomeProfessor-Cliente}
+fancyfoot[L]{Prof.
+ André Duarte Bueno-Projeto de Engenharia}
 \end_layout
 
 \begin_layout Plain Layout
@@ -788,6 +789,70 @@ Documentação técnica:
 
 \begin_layout Itemize
 - MSYS2 – https://www.msys2.org/
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+% Engenharia de Pocos e Geomecanica
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+nocite{rocha2009,bourgoyne1986,zoback2007}
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+% Modelos matematicos
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+nocite{wyllie1956,eaton1969,eaton1975}
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+nocite{athy1930,hottman1965,hubbert1957}
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+% Modelagem e desenvolvimento de software
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+nocite{blaha2006,bueno2003,gamma1994}
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\begin_layout Plain Layout
+% Documentacao tecnica
+\end_layout
+
+\begin_layout Plain Layout
+
+\backslash
+nocite{plantuml,qt6,gnuplot,cmake,msys2}
+\end_layout
+
+\end_inset
+
+
 \end_layout
 
 \end_deeper

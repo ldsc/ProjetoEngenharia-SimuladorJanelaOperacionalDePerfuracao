@@ -214,7 +214,23 @@ O título deve ser o mais claro possível,
 \align center
 
 \size large
+PROJETO DE ENGENHARIA
+\begin_inset Newline newline
+\end_inset
+
+DESENVOLVIMENTO DO SOFTWARE
+\begin_inset Newline newline
+\end_inset
+
 SIMULADOR DE JANELA OPERACIONAL DE PERFURAÇÃO
+\begin_inset Newline newline
+\end_inset
+
+DISCIPLINA LEP01449 (A) - Projeto de Software Aplicado à Engenharia
+\begin_inset Newline newline
+\end_inset
+
+Setor de Modelagem Matemática Computacional
 \end_layout
 
 \begin_layout Standard
@@ -240,6 +256,10 @@ Arthur Versiani Gomes da Silva
 
 \size large
 Augusto Caio Rotte Fernandes Oliveira
+\begin_inset Newline newline
+\end_inset
+
+
 \begin_inset Newline linebreak
 \end_inset
 
