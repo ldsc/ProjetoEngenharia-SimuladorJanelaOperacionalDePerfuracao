@@ -163,6 +163,7 @@ private:
 
     void criarAbaGraficos();
 
+    void criarAbaSobre(); 
 
     // ======================================================
     // DADOS / PARÂMETROS

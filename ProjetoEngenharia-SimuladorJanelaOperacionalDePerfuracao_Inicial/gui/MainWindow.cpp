@@ -190,6 +190,8 @@ void MainWindow::criarInterface()
     criarAbaResultados();
 
     criarAbaGraficos();
+
+    criarAbaSobre();
 }
 
 
@@ -3299,4 +3301,45 @@ void MainWindow::exibirGraficoSelecionado()
     labelImagemGrafico->setAlignment(
         Qt::AlignCenter
     );
+}
+
+// ==========================================================
+// ABA 6 - SOBRE
+// ==========================================================
+
+void MainWindow::criarAbaSobre()
+{
+    QWidget* pagina = new QWidget();
+
+    QVBoxLayout* layout = new QVBoxLayout(pagina);
+
+    QLabel* titulo = new QLabel("Sobre o Software");
+
+    QFont fonte = titulo->font();
+    fonte.setPointSize(14);
+    fonte.setBold(true);
+    titulo->setFont(fonte);
+
+    layout->addWidget(titulo);
+
+    QLabel* descricao = new QLabel(
+        "Simulador de Janela Operacional de Perfuracao\n\n"
+        "Instituicao: UENF / LENEP\n\n"
+        "Disciplinas:\n"
+        "Projeto de Software Aplicado a Engenharia\n"
+        "Engenharia de Pocos\n\n"
+        "Professor de Projeto: Andre Duarte Bueno\n\n"
+        "Desenvolvedores:\n"
+        "Augusto Caio Rotte Fernandes Oliveira\n"
+        "Arthur Versiani Gomes da Silva\n\n"
+        "Versao: 1.0"
+    );
+
+    descricao->setWordWrap(true);
+
+    layout->addWidget(descricao);
+
+    layout->addStretch();
+
+    abas->addTab(pagina, "Sobre"); 
 }
