@@ -1,5 +1,5 @@
-#LyX 2.4 created this file. For more info see https://www.lyx.org/
-\lyxformat 620
+#LyX 2.5 created this file. For more info see https://www.lyx.org/
+\lyxformat 643
 \begin_document
 \begin_header
 \save_transient_properties true
@@ -20,11 +20,9 @@
 \togglefalse{FormatoApresentacaoTRUE}
 %\toggletrue{IncluirBibliografiaNoCapituloTRUE}
 \togglefalse{IncluirBibliografiaNoCapituloTRUE}
-
 % Para usar no meio dos arquivos do lyx crie um comando latex e cole o texto abaixo
 %\iftoggle{FormatoApresentacaoTRUE}{..verdadeiro..}{..falso..}
 %\iftoggle{FormatoApresentacaoTRUE}{\newpage}{}
-
 %---------------------------------------------------------------
 % Para adicionar/excluir uma seção inteira
 %---------------------------------------------------------------
@@ -36,24 +34,21 @@
 % Para usar
 % \ifIncluirSecaoProgramacaoAvancada no início do blobo
 % \fi para finalizar o bloco
-
 %---------------------------------------------------------------
 %GERAL
 %---------------------------------------------------------------
 \usepackage{verbatim}
 %%\usepackage{algorithm}
 \usepackage{fancyvrb}
-\usepackage{keyval} 
+\usepackage{keyval}
 \usepackage{indentfirst}
 %\usepackage{color}
 \usepackage{xcolor}
 \definecolor{azulclaro}{rgb}{0.6,1,1}%   rgb color model
 \definecolor{BLACK}{rgb}{0,0,0}%   rgb color model
 \definecolor{BLUE}{rgb}{0,0,1}%   rgb color model
-
 %Informa que vai usar o pacote listings, disponibilizado em /usr/share/texmf/doc/latex/styles/listings.dvi
 \usepackage{listings}
-
 %Define um novo comando, chamado lst
 %observe que lst chama o comando  lstinputlisting.
 \newcommand{\lst}[2]{%
@@ -62,26 +57,19 @@
     basicstyle=\footnotesize\tt,labelstep=1,labelstyle=\tiny,indent=2em,language=Java,breaklines]{#1}
     \vspace{1ex}%
 }
-
 %\listfiles
 %\usepackage[]{hyperref}
-
 %\usepackage{mathptmx}  % instead of package times
-
 %\usepackage[scaled=0.9]{helvet} % or [scaled=0.92], if you like
-
 %% Pacote de citações para formato abnt
 %%\usepackage[num]{abntcite}
 %%\usepackage[alf]{abntcite}
-
 %%\usepackage[cam,a4,center]{crop}
 %% a4 é o tamanho físico
 %% center é para centralizar
 %% cam inclui quatro marcas diferentes
-
 %%\usepackage[cam,width=20truecm,height=28truecm,center]{crop}
 %\usepackage[cam,width=18truecm,height=26truecm,center]{crop}
-
 %\noindent
 \end_preamble
 \options normaltoc, sumarioincompleto
@@ -146,11 +134,19 @@
 \use_indices false
 \paperorientation portrait
 \suppress_date false
-\justification true
-\use_refstyle 0
+\justification default
+\crossref_package prettyref
 \use_formatted_ref 0
 \use_minted 0
 \use_lineno 0
+\backgroundcolor none
+\fontcolor none
+\notefontcolor lightgray
+\boxbgcolor red
+\table_border_color default
+\table_odd_row_color default
+\table_even_row_color default
+\table_alt_row_colors_start 1
 \index Índice
 \shortcut idx
 \color #008000
@@ -182,6 +178,7 @@
 \html_be_strict false
 \docbook_table_output 0
 \docbook_mathml_prefix 1
+\docbook_mathml_version 0
 \end_header
 
 \begin_body
@@ -208,10 +205,6 @@ LatexCommand tableofcontents
 \end_layout
 
 \begin_layout Standard
-\begin_inset Note Note
-status open
-
-\begin_layout Plain Layout
 \begin_inset FloatList figure
 
 \end_inset
@@ -219,7 +212,7 @@ status open
 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout Standard
 \begin_inset FloatList table
 
 \end_inset
@@ -227,15 +220,10 @@ status open
 
 \end_layout
 
-\begin_layout Plain Layout
+\begin_layout Standard
 \align block
 \begin_inset CommandInset toc
 LatexCommand lstlistoflistings
-
-\end_inset
-
-
-\end_layout
 
 \end_inset
 
@@ -280,28 +268,10 @@ literal "true"
 
 \begin_layout Standard
 \align block
-\begin_inset Note Note
-status collapsed
-
-\begin_layout Plain Layout
-\align block
 \begin_inset CommandInset include
 LatexCommand include
 filename "2-ProjetoDetalhado-4-Apendice-Metodologia.lyx"
 literal "true"
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Plain Layout
-Existe uma metodologia para desenvolvimento do sistema que é disponibilizada no repositório abaixo:
-\end_layout
-
-\begin_layout Plain Layout
-https://github.com/ldsc/LDSC-ProjetoEngenharia-0-Metodologia-Instrucoes-Etapas
-\end_layout
 
 \end_inset
 
@@ -316,20 +286,17 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 lhead{Referências} 
 \end_layout
 
 \begin_layout Plain Layout
 
-
 \backslash
 chead{} 
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 rhead{}

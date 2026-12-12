@@ -1,5 +1,5 @@
-#LyX 2.4 created this file. For more info see https://www.lyx.org/
-\lyxformat 620
+#LyX 2.5 created this file. For more info see https://www.lyx.org/
+\lyxformat 643
 \begin_document
 \begin_header
 \save_transient_properties true
@@ -10,18 +10,16 @@
 \usepackage {longtable}
 \usepackage {indentfirst}
 \renewenvironment{center}{\par\centering}{\par}
-
 % Comentar linhas abaixo se não estiver usando pacote abntex
 % ou se o pacote ainda não foi instalado.
 % neste caso sugere-se usar citações no padrão apalike (lembra o da anbt).
 %\usepackage[alf ,abnt-etal-cite=2 , abnt-year-extra-label=yes , abnt-etal-list=0]{abntcite}
 %\usepackage {helvet}
 %\renewcommand {\familydefault}{\sfdefault}
-
 % Para uso de listagens de código
 \usepackage{color}
 \definecolor{azulclaro}{rgb}{0.6,1,1}%   rgb color model
-% Informa que vai usar o pacote listings, 
+% Informa que vai usar o pacote listings,
 % disponibilizado em /usr/share/texmf/doc/latex/styles/listings.dvi
 \usepackage{listings}
 \end_preamble
@@ -74,11 +72,19 @@
 \use_indices false
 \paperorientation portrait
 \suppress_date false
-\justification true
-\use_refstyle 0
+\justification default
+\crossref_package prettyref
 \use_formatted_ref 0
 \use_minted 0
 \use_lineno 0
+\backgroundcolor none
+\fontcolor none
+\notefontcolor lightgray
+\boxbgcolor red
+\table_border_color default
+\table_odd_row_color default
+\table_even_row_color default
+\table_alt_row_colors_start 1
 \index Índice
 \shortcut idx
 \color #008000
@@ -110,6 +116,7 @@
 \html_be_strict false
 \docbook_table_output 0
 \docbook_mathml_prefix 1
+\docbook_mathml_version 0
 \end_header
 
 \begin_body
@@ -162,19 +169,27 @@ PROJETO DE ENGENHARIA
 \begin_inset Newline newline
 \end_inset
 
-DESENVOLVIMENTO DO SOFTWARE 
-\begin_inset Newline newline
-\end_inset
+DESENVOLVIMENTO DO SOFTWARE
+\end_layout
 
-XXX
-\begin_inset Newline newline
-\end_inset
+\begin_layout Standard
+\align center
 
-DISCIPLINA LEP - 0XXXX:
- Introdução ao Projeto de Engenharia
-\begin_inset Newline newline
-\end_inset
+\size large
+SIMULADOR DE JANELA OPERACIONAL DE PERFURAÇÃO
+\end_layout
 
+\begin_layout Standard
+\align center
+
+\size large
+DISCIPLINA LEP01449 (A) - Projeto de Software Aplicado à Engenharia
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\size large
 Setor de Modelagem Matemática Computacional
 \end_layout
 
@@ -189,28 +204,40 @@ Setor de Modelagem Matemática Computacional
 \align center
 
 \size large
-Versão 1:
-\begin_inset Newline newline
+Versão 1
+\end_layout
+
+\begin_layout Standard
+\align center
+\begin_inset VSpace 1cm
 \end_inset
 
+
+\size large
 AUTORES
 \begin_inset Newline newline
 \end_inset
 
-Versão 2:
-\begin_inset Newline newline
-\end_inset
+Arthur Versiani Gomes da Silva
+\end_layout
 
-AUTORES
-\begin_inset Newline newline
-\end_inset
+\begin_layout Standard
+\align center
 
+\size large
+Augusto Caio Rotte Fernandes Oliveira
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\size large
 Prof.
  André Duarte Bueno
 \end_layout
 
 \begin_layout Standard
-\begin_inset VSpace 5cm
+\begin_inset VSpace 3cm
 \end_inset
 
 
@@ -230,7 +257,6 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 thispagestyle{empty}
 \end_layout
@@ -244,23 +270,25 @@ thispagestyle{empty}
 \align center
 
 \size large
-MACAÉ - RJ
-\begin_inset Newline newline
-\end_inset
-
-Janeiro - 2023
-\begin_inset Note Note
+\begin_inset ERT
 status open
 
 \begin_layout Plain Layout
 
-\size large
-Corrigir a data
+\backslash
+today
 \end_layout
 
 \end_inset
 
 
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\size large
+MACAÉ - RJ
 \end_layout
 
 \end_body

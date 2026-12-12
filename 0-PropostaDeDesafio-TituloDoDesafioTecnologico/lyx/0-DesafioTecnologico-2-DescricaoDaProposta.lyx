@@ -633,221 +633,14 @@ Referências bibliográficas complementares
 Entre as referências utilizadas podemos citar:
 \end_layout
 
-\begin_deeper
-\begin_layout Itemize
-Engenharia de Poços e Geomecânica:
-\end_layout
-
-\begin_layout Itemize
-- ROCHA,
- L.
- A.
- S.;
- AZEVEDO,
- C.
- T.
- Projetos de Poços de Petróleo:
- Geopressões e Assentamento de Colunas de Revestimentos.
- 2.
- ed.,
- 2009.
-\end_layout
-
-\begin_layout Itemize
-- BOURGOYNE JR.,
- A.
- T.
- et al.
- Applied Drilling Engineering.
- 1986.
-\end_layout
-
-\begin_layout Itemize
-- ZOBACK,
- M.
- D.
- Reservoir Geomechanics.
- 2007.
-\end_layout
-
-\begin_layout Itemize
-Modelos matemáticos:
-\end_layout
-
-\begin_layout Itemize
-- WYLLIE,
- M.
- R.
- J.;
- GREGORY,
- A.
- R.;
- GARDNER,
- L.
- W.
- Elastic Wave Velocities in Heterogeneous and Porous Media.
- 1956.
-\end_layout
-
-\begin_layout Itemize
-- EATON,
- B.
- A.
- Fracture Gradient Prediction and Its Application in Oilfield Operations.
- 1969.
-\end_layout
-
-\begin_layout Itemize
-- EATON,
- B.
- A.
- The Equation for Geopressure Prediction from Well Logs.
- 1975.
-\end_layout
-
-\begin_layout Itemize
-- ATHY,
- L.
- F.
- Density,
- Porosity,
- and Compaction of Sedimentary Rocks.
- 1930.
-\end_layout
-
-\begin_layout Itemize
-- HOTTMAN,
- C.
- E.;
- JOHNSON,
- R.
- K.
- Estimation of Formation Pressures from Log-Derived Shale Properties.
- 1965.
-\end_layout
-
-\begin_layout Itemize
-- HUBBERT,
- M.
- K.;
- WILLIS,
- D.
- G.
- Mechanics of Hydraulic Fracturing.
- 1957.
-\end_layout
-
-\begin_layout Itemize
-Modelagem e desenvolvimento de software:
-\end_layout
-
-\begin_layout Itemize
-- BLAHA,
- M.;
- RUMBAUGH,
- J.
- Modelagem e Projetos Baseados em Objetos com UML 2.
- 2006.
-\end_layout
-
-\begin_layout Itemize
-- BUENO,
- A.
- D.
- Programação Orientada a Objeto com C++.
- 2003.
-\end_layout
-
-\begin_layout Itemize
-- GAMMA,
- E.
- et al.
- Design Patterns:
- Elements of Reusable Object-Oriented Software.
- 1994.
-\end_layout
-
-\begin_layout Itemize
-Documentação técnica:
-\end_layout
-
-\begin_layout Itemize
-- PlantUML – https://plantuml.com/guide
-\end_layout
-
-\begin_layout Itemize
-- Qt 6 – https://doc.qt.io/qt-6/
-\end_layout
-
-\begin_layout Itemize
-- Gnuplot – http://www.gnuplot.info/
-\end_layout
-
-\begin_layout Itemize
-- CMake – https://cmake.org/cmake/help/latest/
-\end_layout
-
-\begin_layout Itemize
-- MSYS2 – https://www.msys2.org/
+\begin_layout Standard
 \begin_inset ERT
 status open
 
 \begin_layout Plain Layout
-% Engenharia de Pocos e Geomecanica
-\end_layout
-
-\begin_layout Plain Layout
 
 \backslash
-nocite{rocha2009,bourgoyne1986,zoback2007}
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-% Modelos matematicos
-\end_layout
-
-\begin_layout Plain Layout
-
-\backslash
-nocite{wyllie1956,eaton1969,eaton1975}
-\end_layout
-
-\begin_layout Plain Layout
-
-\backslash
-nocite{athy1930,hottman1965,hubbert1957}
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-% Modelagem e desenvolvimento de software
-\end_layout
-
-\begin_layout Plain Layout
-
-\backslash
-nocite{blaha2006,bueno2003,gamma1994}
-\end_layout
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\begin_layout Plain Layout
-% Documentacao tecnica
-\end_layout
-
-\begin_layout Plain Layout
-
-\backslash
-nocite{plantuml,qt6,gnuplot,cmake,msys2}
+begin{sloppypar}
 \end_layout
 
 \end_inset
@@ -855,6 +648,124 @@ nocite{plantuml,qt6,gnuplot,cmake,msys2}
 
 \end_layout
 
-\end_deeper
+\begin_layout Itemize
+Engenharia de Poços e Geomecânica:
+ 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+cite{rocha2009};
+ 
+\backslash
+cite{bourgoyne1986};
+ 
+\backslash
+cite{zoback2007}.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Modelos matemáticos:
+ 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+cite{wyllie1956};
+ 
+\backslash
+cite{eaton1969,eaton1975};
+ 
+\backslash
+cite{athy1930};
+ 
+\backslash
+cite{hottman1965};
+ 
+\backslash
+cite{hubbert1957}.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Modelagem e desenvolvimento de software:
+ 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+cite{blaha2006};
+ 
+\backslash
+cite{bueno2003};
+ 
+\backslash
+cite{gamma1994}.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Documentação técnica:
+ 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+cite{plantuml};
+ 
+\backslash
+cite{qt6};
+ 
+\backslash
+cite{gnuplot};
+ 
+\backslash
+cite{cmake};
+ 
+\backslash
+cite{msys2}.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+end{sloppypar}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
 \end_body
 \end_document

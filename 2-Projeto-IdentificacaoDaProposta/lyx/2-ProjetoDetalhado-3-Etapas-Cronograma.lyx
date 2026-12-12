@@ -1,5 +1,5 @@
-#LyX 2.3 created this file. For more info see http://www.lyx.org/
-\lyxformat 544
+#LyX 2.5 created this file. For more info see https://www.lyx.org/
+\lyxformat 643
 \begin_document
 \begin_header
 \save_transient_properties true
@@ -20,11 +20,9 @@
 \togglefalse{FormatoApresentacaoTRUE}
 %\toggletrue{IncluirBibliografiaNoCapituloTRUE}
 \togglefalse{IncluirBibliografiaNoCapituloTRUE}
-
 % Para usar no meio dos arquivos do lyx crie um comando latex e cole o texto abaixo
 %\iftoggle{FormatoApresentacaoTRUE}{..verdadeiro..}{..falso..}
 %\iftoggle{FormatoApresentacaoTRUE}{\newpage}{}
-
 %---------------------------------------------------------------
 % Para adicionar/excluir uma seção inteira
 %---------------------------------------------------------------
@@ -36,24 +34,21 @@
 % Para usar
 % \ifIncluirSecaoProgramacaoAvancada no início do blobo
 % \fi para finalizar o bloco
-
 %---------------------------------------------------------------
 %GERAL
 %---------------------------------------------------------------
 \usepackage{verbatim}
 %%\usepackage{algorithm}
 \usepackage{fancyvrb}
-\usepackage{keyval} 
+\usepackage{keyval}
 \usepackage{indentfirst}
 %\usepackage{color}
 \usepackage{xcolor}
 \definecolor{azulclaro}{rgb}{0.6,1,1}%   rgb color model
 \definecolor{BLACK}{rgb}{0,0,0}%   rgb color model
 \definecolor{BLUE}{rgb}{0,0,1}%   rgb color model
-
 %Informa que vai usar o pacote listings, disponibilizado em /usr/share/texmf/doc/latex/styles/listings.dvi
 \usepackage{listings}
-
 %Define um novo comando, chamado lst
 %observe que lst chama o comando  lstinputlisting.
 \newcommand{\lst}[2]{%
@@ -62,34 +57,27 @@
     basicstyle=\footnotesize\tt,labelstep=1,labelstyle=\tiny,indent=2em,language=Java,breaklines]{#1}
     \vspace{1ex}%
 }
-
 %\listfiles
 %\usepackage[]{hyperref}
-
 %\usepackage{mathptmx}  % instead of package times
-
 %\usepackage[scaled=0.9]{helvet} % or [scaled=0.92], if you like
-
 %% Pacote de citações para formato abnt
 %%\usepackage[num]{abntcite}
 %%\usepackage[alf]{abntcite}
-
 %%\usepackage[cam,a4,center]{crop}
 %% a4 é o tamanho físico
 %% center é para centralizar
 %% cam inclui quatro marcas diferentes
-
 %%\usepackage[cam,width=20truecm,height=28truecm,center]{crop}
 %\usepackage[cam,width=18truecm,height=26truecm,center]{crop}
-
 %\noindent
 \end_preamble
 \use_default_options false
-\maintain_unincluded_children false
+\maintain_unincluded_children no
 \language brazilian
 \language_package auto
-\inputencoding auto
-\fontencoding global
+\inputencoding auto-legacy
+\fontencoding auto
 \font_roman "default" "default"
 \font_sans "default" "default"
 \font_typewriter "default" "default"
@@ -97,7 +85,9 @@
 \font_default_family default
 \use_non_tex_fonts false
 \font_sc false
-\font_osf false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
 \font_sf_scale 100 100
 \font_tt_scale 100 100
 \use_microtype false
@@ -111,7 +101,7 @@
 \paperfontsize 12
 \spacing onehalf
 \use_hyperref false
-\papersize a4paper
+\papersize a4
 \use_geometry true
 \use_package amsmath 1
 \use_package amssymb 1
@@ -130,9 +120,19 @@
 \use_indices false
 \paperorientation portrait
 \suppress_date false
-\justification true
-\use_refstyle 0
+\justification default
+\crossref_package prettyref
+\use_formatted_ref 0
 \use_minted 0
+\use_lineno 0
+\backgroundcolor none
+\fontcolor none
+\notefontcolor lightgray
+\boxbgcolor red
+\table_border_color default
+\table_odd_row_color default
+\table_even_row_color default
+\table_alt_row_colors_start 1
 \index Índice
 \shortcut idx
 \color #008000
@@ -154,20 +154,27 @@
 \papercolumns 1
 \papersides 2
 \paperpagestyle fancy
+\tablestyle default
 \tracking_changes false
 \output_changes false
+\change_bars false
+\postpone_fragile_content false
 \html_math_output 0
 \html_css_as_file 0
 \html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\docbook_mathml_version 0
 \end_header
 
 \begin_body
 
 \begin_layout Chapter
-Etapas, Cronograma e Orçamento
+Etapas,
+ Cronograma e Orçamento
 \begin_inset CommandInset label
 LatexCommand label
-name "cha: Etapas, Cronograma e Orçamento"
+name "cha: Etapas. Cronograma e Orçamento"
 
 \end_inset
 
@@ -180,13 +187,13 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 lhead{
 \backslash
 thechapter
 \backslash
-space - Atividades, Cronograma e Orçamento}
+space - Atividades,
+ Cronograma e Orçamento}
 \backslash
 pagenumbering{arabic}
 \end_layout
@@ -197,7 +204,17 @@ pagenumbering{arabic}
 \end_layout
 
 \begin_layout Standard
-Neste capítulo temos a lista das etapas, das atividades o cronograma e orçamento.
+Neste capítulo são apresentadas as etapas de desenvolvimento,
+ o cronograma de execução,
+ o orçamento e os mecanismos de gestão associados ao desenvolvimento do Simulador de Janela Operacional de Perfuração (SJOP).
+\end_layout
+
+\begin_layout Standard
+O planejamento será fundamentado na metodologia de desenvolvimento de projetos de engenharia apresentada na disciplina de Projeto de Software Aplicado à Engenharia,
+ considerando a organização incremental das atividades,
+ a modelagem dos sistemas,
+ a implementação dos algoritmos,
+ a realização de testes e a documentação do produto final.
 \end_layout
 
 \begin_layout Section
@@ -212,18 +229,13 @@ name "sec: Etapas"
 \end_layout
 
 \begin_layout Standard
-Esta proposta, caso aprovada, será desenvolvida seguindo as etapas abaixo
- descritas.
- Um detalhamento das etapas esta disponível 
-\begin_inset CommandInset href
-LatexCommand href
-name "aqui"
-target "https://github.com/ldsc/ProjetoEngenharia-0-Metodologia-Instrucoes-Etapas-ModeloProfessorBueno"
-literal "false"
+O desenvolvimento do Simulador de Janela Operacional de Perfuração será realizado de acordo com as etapas descritas a seguir,
+ contemplando desde a identificação do desafio tecnológico até a entrega da primeira versão funcional do software.
+\end_layout
 
-\end_inset
-
-:
+\begin_layout Standard
+Cada etapa será associada a um conjunto de atividades e resultados esperados,
+ permitindo acompanhar a evolução do projeto e estabelecer a integração entre os modelos de engenharia e a implementação computacional.
 \end_layout
 
 \begin_layout Itemize
@@ -232,8 +244,25 @@ Etapa 0 - Definição do desafio tecnológico
 
 \begin_deeper
 \begin_layout Itemize
-Identificação do problema, descrição do desafio tecnológico, objetivo geral
- e solução esperada (TRL/CRL).
+Identificação do problema de engenharia relacionado à estimativa das geopressões e à determinação da janela operacional de perfuração de poços de petróleo.
+\end_layout
+
+\begin_layout Itemize
+Definição do desafio tecnológico,
+ da área de conhecimento,
+ do objetivo geral,
+ da solução esperada e do nível de maturidade tecnológica pretendido.
+\end_layout
+
+\begin_layout Itemize
+O resultado desta etapa será o documento de proposta do desafio tecnológico,
+ contendo a descrição do problema de engenharia e as características gerais da solução computacional a ser desenvolvida.
+\end_layout
+
+\begin_layout Itemize
+Pretende-se alcançar o TRL 4,
+ considerando a construção de um protótipo funcional e a verificação dos modelos em ambiente acadêmico.
+ A maturidade comercial (CRL) não constitui objeto de avaliação nesta etapa.
 \end_layout
 
 \end_deeper
@@ -243,7 +272,22 @@ Etapa 1 - Elaboração do pré-projeto
 
 \begin_deeper
 \begin_layout Itemize
-Elaboração da primeira versão do projeto, rascunho inicial.
+Elaboração da versão preliminar do projeto,
+ contemplando a identificação da proposta,
+ a definição do escopo do problema,
+ os objetivos gerais e específicos,
+ a metodologia de desenvolvimento,
+ o cronograma e o orçamento preliminar.
+\end_layout
+
+\begin_layout Itemize
+Nesta etapa serão identificados os principais modelos matemáticos,
+ as funcionalidades esperadas e os recursos computacionais necessários à implementação do simulador.
+\end_layout
+
+\begin_layout Itemize
+O resultado será o documento de pré-projeto,
+ utilizado como referência para o detalhamento das atividades e para a organização das etapas posteriores de desenvolvimento.
 \end_layout
 
 \end_deeper
@@ -253,233 +297,301 @@ Etapa 2 - Elaboração do projeto - detalhamento e contrato (este documento)
 
 \begin_deeper
 \begin_layout Itemize
-Após aprovação do pré-projeto os alunos detalham o mesmo gerando o projeto.
- Os dados do pré-projeto podem ser copiados para o projeto, a seguir tudo
- deve ser detalhado.
- As etapas associadas devem ser bem definidas e suas atividades (note que
- para cada etapa teremos diversas atividades).
- O cronograma simplificado deve ter as etapas e prazos, deve ser realista.
- O orçamento deve ser bem realizado.
-\begin_inset Note Note
-status open
-
-\begin_layout Plain Layout
-Não chute valores, pesquise e em empresas os valores; obtenha propostas
- e anexe ao projeto
+Detalhamento das informações estabelecidas durante a elaboração do pré-projeto,
+ considerando os aspectos científicos,
+ tecnológicos,
+ computacionais e organizacionais necessários ao desenvolvimento do Simulador de Janela Operacional de Perfuração.
 \end_layout
 
-\end_inset
+\begin_layout Itemize
+Serão detalhados o escopo do problema,
+ os objetivos específicos,
+ as justificativas,
+ os resultados esperados,
+ a metodologia de desenvolvimento,
+ as atividades previstas,
+ o cronograma e os mecanismos de acompanhamento da execução.
+\end_layout
 
+\begin_layout Itemize
+Também serão estabelecidas as limitações da primeira versão do software,
+ considerando sua finalidade acadêmica e os modelos matemáticos selecionados.
+\end_layout
 
+\begin_layout Itemize
+O resultado desta etapa será o documento de projeto detalhado,
+ que servirá como referência para a modelagem de engenharia e a implementação computacional do sistema.
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Etapa 3 - Modelagem de engenharia: 
-\begin_inset Note Note
-status open
-
-\begin_layout Plain Layout
-Modelagem
-\end_layout
-
-\end_inset
-
-
-\begin_inset Note Note
-status open
-
-\begin_layout Plain Layout
-A modelagem e o desenvolvimento dos projetos/diagramas é a parte central/pilar
- do trabalho de um engenheiro(a).
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\begin_deeper
-\begin_layout Itemize
-Concepção; Elaboração; Análise Orientada a Objeto; Projeto do Sistema; Projeto
- Orientado a Objeto.
-\end_layout
-
-\begin_layout Itemize
-Realização de testes lógicos; Documentação (geração dos documentos de modelagem
- e diagramas associados).
-\end_layout
-
-\begin_layout Itemize
-Você encontra diagramas associados a esta etapa nos apêndices e 
-\begin_inset CommandInset href
-LatexCommand href
-name "no site da disciplina (etapa modelagem)"
-target "https://sites.google.com/view/professorandreduartebueno/ensino/introdu%C3%A7%C3%A3o-ao-projeto-de-engenharia?authuser=0#h.jzh3wtardi2q"
-literal "false"
-
-\end_inset
-
-.
-\end_layout
-
-\end_deeper
-\begin_layout Itemize
-Etapa 4 - Ciclos de planejamento, detalhamento e construção/implementação:
+Etapa 3 - Modelagem de engenharia:
  
-\begin_inset Note Note
-status open
-
-\begin_layout Plain Layout
--Desenvolvimento dos códigos, testes e documentação
-\end_layout
-
-\end_inset
-
-
 \end_layout
 
 \begin_deeper
 \begin_layout Itemize
-Esta etapa é dividida em ciclos de planejamento, detalhamento e construção/imple
-mentação, pense nisso como uma divisão temporal do trabalho e das entregas
- dos sub-produtos (partes do produto final).
+Desenvolvimento dos modelos matemáticos e computacionais necessários à representação do problema de engenharia,
+ utilizando a metodologia de desenvolvimento orientado a objetos.
 \end_layout
 
 \begin_layout Itemize
-Nesta etapa, a mais demorada do projeto, temos:
+Concepção:
+ identificação do sistema,
+ definição dos requisitos funcionais e não funcionais,
+ especificação das funcionalidades e elaboração dos diagramas de casos de uso.
 \end_layout
 
-\begin_deeper
 \begin_layout Itemize
-Reunião no início do ciclo:
+Elaboração:
+ análise do domínio do problema,
+ revisão bibliográfica,
+ fundamentação dos modelos matemáticos e elaboração dos diagramas de assuntos e pacotes.
 \end_layout
 
-\begin_deeper
 \begin_layout Itemize
-A equipe faz uma reunião onde selecionam as 
-\emph on
-features/funcionalidades 
-\emph default
-a serem implementadas.
-\begin_inset Note Note
-status open
-
-\begin_layout Plain Layout
-se tem 12 funcionalidades podem dividir em 3 ciclos em que cada ciclo implementa
-m 4 funcionalidades; de um modo geral os ciclos são mensais e as entregas
- no final do mês
+Análise Orientada a Objetos:
+ identificação das classes,
+ atributos,
+ métodos e relacionamentos necessários à representação computacional do problema de engenharia,
+ acompanhada da elaboração dos diagramas estruturais e comportamentais do sistema.
 \end_layout
 
-\end_inset
+\begin_layout Itemize
+Projeto do Sistema:
+ definição da arquitetura computacional,
+ da linguagem C++17,
+ da biblioteca Qt 6,
+ do Gnuplot,
+ das ferramentas de compilação e dos mecanismos de armazenamento e processamento dos dados.
+\end_layout
 
+\begin_layout Itemize
+Projeto Orientado a Objetos:
+ revisão e detalhamento dos diagramas UML,
+ considerando as decisões relacionadas à arquitetura,
+ à implementação dos algoritmos e à integração entre os componentes.
+\end_layout
 
+\begin_layout Itemize
+Testes lógicos:
+ verificação conceitual dos modelos matemáticos,
+ dos relacionamentos entre as classes,
+ das responsabilidades dos componentes e dos fluxos de processamento.
+\end_layout
+
+\begin_layout Itemize
+Documentação:
+ elaboração do relatório de modelos de engenharia,
+ contendo a fundamentação teórica,
+ os requisitos,
+ os diagramas UML,
+ as decisões de projeto e as funcionalidades previstas para implementação.
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Reuniões diárias:
+Etapa 4 - Ciclos de planejamento,
+ detalhamento e construção/implementação:
+ 
 \end_layout
 
 \begin_deeper
 \begin_layout Itemize
-Fazem reuniões diárias, de 15 minutos, onde falam o que fizeram no dia anterior
- e o que irão fazer no dia.
+A implementação do Simulador de Janela Operacional de Perfuração será organizada em ciclos incrementais de desenvolvimento,
+ contemplando o planejamento das funcionalidades,
+ o detalhamento dos modelos,
+ a codificação,
+ a compilação,
+ a execução,
+ os testes e a documentação.
 \end_layout
 
 \begin_layout Itemize
-Na sexta-feira fazem um balanço do que foi feito.
+No início de cada ciclo serão identificadas as funcionalidades a serem implementadas,
+ considerando os requisitos estabelecidos durante a modelagem de engenharia.
 \end_layout
 
-\end_deeper
 \begin_layout Itemize
-Reunião no final do ciclo
+O desenvolvimento será realizado utilizando a linguagem C++17,
+ o paradigma da programação orientada a objetos e os modelos UML elaborados nas etapas anteriores.
+\end_layout
+
+\begin_layout Itemize
+Ao final de cada ciclo deverão ser verificados os algoritmos implementados e a integração das funcionalidades desenvolvidas,
+ permitindo identificar necessidades de correção e aprimoramento do sistema.
+\end_layout
+
+\begin_layout Itemize
+Nesta etapa,
+ a mais demorada do projeto,
+ temos:
 \end_layout
 
 \begin_deeper
 \begin_layout Itemize
-No final do ciclo entregam o sub-produto que deve estar funcional.
-\begin_inset Note Note
-status open
-
-\begin_layout Plain Layout
-ou seja, no final do mês aquela parte do software que foi desenvolvida deve
- estar rodando (pode ser testada)
-\end_layout
-
-\end_inset
-
-
-\end_layout
-
-\end_deeper
-\end_deeper
-\begin_layout Itemize
-O último ciclo é o ciclo de fechamento, o mesmo inclui:
+Ciclo 1 - Estrutura computacional e modelos petrofísicos
 \end_layout
 
 \begin_deeper
 \begin_layout Itemize
-Realização de testes de integração e confecção dos manuais do desenvolvedor
- e do usuário.
+Implementação das classes responsáveis pela representação das camadas do poço,
+ pelo armazenamento dos parâmetros de simulação e pelo gerenciamento dos dados de entrada.
 \end_layout
 
 \begin_layout Itemize
-Os manuais devem ter vários testes do sistema rodando (com todas as informaçẽos
- para executar/testar o produto desenvolvido).
+Desenvolvimento dos mecanismos de leitura,
+ tratamento e validação dos arquivos CSV.
+\end_layout
+
+\begin_layout Itemize
+Implementação dos modelos petrofísicos responsáveis pelo cálculo da porosidade pela equação tempo-médio de Wyllie e pela determinação da densidade bulk das camadas.
+\end_layout
+
+\begin_layout Itemize
+Verificação dos algoritmos implementados e da consistência das propriedades físicas calculadas.
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Você encontra diagramas associados a esta etapa nos apêndices e 
-\begin_inset CommandInset href
-LatexCommand href
-name "no site da disciplina (etapa planejamento/detalhamento/construção)"
-target "https://sites.google.com/view/professorandreduartebueno/ensino/introdu%C3%A7%C3%A3o-ao-projeto-de-engenharia?authuser=0#h.mwce3hjuxu1n"
-literal "false"
-
-\end_inset
-
-.
-\end_layout
-
-\end_deeper
-\begin_layout Itemize
-Etapa 5 - Entrega do produto: 
-\begin_inset Note Note
-status open
-
-\begin_layout Plain Layout
-Entrega
-\end_layout
-
-\end_inset
-
-
+Ciclo 2 - Modelos de geopressões,
+ fratura e janela operacional
 \end_layout
 
 \begin_deeper
 \begin_layout Itemize
-Verificações finais na documentação e testes.
+Implementação dos algoritmos responsáveis pela determinação da tensão de sobrecarga,
+ da tendência normal de compactação e da estimativa da pressão de poro pelo método de Eaton.
 \end_layout
 
 \begin_layout Itemize
-Apresentação do produto.
+Desenvolvimento do modelo de fratura,
+ considerando a determinação da tensão horizontal mínima e do gradiente de fratura.
 \end_layout
 
 \begin_layout Itemize
-Entrega do produto
-\begin_inset Note Note
-status open
-
-\begin_layout Plain Layout
-versão final do software, com todos os códigos, manuais, testes e pdfs,
- no site do github; licença gpl
+Implementação dos mecanismos de determinação da janela operacional de perfuração,
+ considerando os gradientes de pressão de poro e de fratura.
 \end_layout
 
-\end_inset
+\begin_layout Itemize
+Desenvolvimento da calculadora de densidade equivalente de circulação (ECD),
+ permitindo avaliar as condições operacionais em uma profundidade definida pelo usuário.
+\end_layout
 
-.
+\begin_layout Itemize
+Verificação dos resultados por meio da comparação com cálculos de referência e da análise da consistência física e dimensional das grandezas calculadas.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Ciclo 3 - Integração,
+ interface gráfica e apresentação dos resultados
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Integração dos modelos matemáticos e dos componentes computacionais por meio da classe SimuladorJanelaOperacional,
+ responsável pelo controle da sequência de execução dos algoritmos.
+\end_layout
+
+\begin_layout Itemize
+Implementação dos mecanismos de armazenamento,
+ organização e exportação dos resultados em formato CSV.
+\end_layout
+
+\begin_layout Itemize
+Desenvolvimento da interface gráfica utilizando a biblioteca Qt 6,
+ permitindo o carregamento dos dados do poço,
+ a configuração dos parâmetros,
+ a execução da simulação e a visualização dos resultados.
+\end_layout
+
+\begin_layout Itemize
+Implementação da apresentação dos resultados em tabelas e da geração dos gráficos por meio do Gnuplot.
+\end_layout
+
+\begin_layout Itemize
+Verificação da comunicação entre a interface gráfica e o núcleo computacional,
+ considerando a execução integrada das funcionalidades do software.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Ciclo 4 - Fechamento - Testes,
+ correções e documentação
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Realização das verificações finais dos algoritmos,
+ dos modelos matemáticos e da integração entre os componentes do simulador.
+\end_layout
+
+\begin_layout Itemize
+Serão realizados cinco casos de teste computacionais,
+ contemplando a leitura dos dados de entrada,
+ os modelos petrofísicos,
+ os modelos de geopressões e fratura,
+ a determinação da janela operacional,
+ a avaliação da ECD e a integração das funcionalidades do sistema.
+\end_layout
+
+\begin_layout Itemize
+Os testes deverão apresentar a descrição da funcionalidade avaliada,
+ os dados de entrada,
+ os resultados esperados,
+ os resultados obtidos e a análise da conformidade.
+\end_layout
+
+\begin_layout Itemize
+Também serão realizadas atividades de revisão do código-fonte,
+ correção de problemas identificados,
+ atualização dos diagramas UML e elaboração dos manuais do usuário e do desenvolvedor.
+\end_layout
+
+\begin_layout Itemize
+O resultado desta etapa será a primeira versão funcional do Simulador de Janela Operacional de Perfuração,
+ acompanhada da documentação necessária à sua utilização e manutenção.
+\end_layout
+
+\end_deeper
+\end_deeper
+\end_deeper
+\begin_layout Itemize
+Etapa 5 - Entrega do produto:
+ 
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Realização das verificações finais do software,
+ dos registros de testes e da documentação associada ao projeto.
+\end_layout
+
+\begin_layout Itemize
+A entrega do produto deverá contemplar a versão 1.0 do Simulador de Janela Operacional de Perfuração,
+ o código-fonte em linguagem C++17,
+ os arquivos de entrada,
+ os diagramas UML,
+ os registros dos testes computacionais,
+ os manuais e os relatórios produzidos durante as etapas de desenvolvimento.
+\end_layout
+
+\begin_layout Itemize
+Os arquivos serão organizados e disponibilizados no repositório GitHub do projeto,
+ respeitando as condições de licenciamento estabelecidas para o software.
+\end_layout
+
+\begin_layout Itemize
+A apresentação do produto será realizada por meio da exposição da metodologia utilizada,
+ da fundamentação teórica,
+ da arquitetura computacional e da demonstração prática das funcionalidades implementadas.
+\end_layout
+
+\begin_layout Itemize
+A conclusão desta etapa deverá permitir a utilização acadêmica do simulador,
+ bem como a continuidade de seu desenvolvimento em versões posteriores.
 \end_layout
 
 \end_deeper
@@ -495,497 +607,30 @@ name "sec:Cronograma"
 \end_layout
 
 \begin_layout Standard
-Apresenta-se a seguir o cronograma de execução do projeto.
-\end_layout
-
-\begin_layout Itemize
-Exemplo considerando produto desenvolvido em 4-6 meses:
+Apresenta-se a seguir o cronograma de planejamento do desenvolvimento do Simulador de Janela Operacional de Perfuração,
+ considerando um período de 12 meses.
 \end_layout
 
 \begin_layout Standard
-\begin_inset Tabular
-<lyxtabular version="3" rows="7" columns="7">
-<features tabularvalignment="middle">
-<column alignment="center" valignment="top">
-<column alignment="center" valignment="top">
-<column alignment="center" valignment="top">
-<column alignment="center" valignment="top">
-<column alignment="center" valignment="top">
-<column alignment="center" valignment="top">
-<column alignment="center" valignment="top">
-<row>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Mês
+O cronograma contempla as etapas de definição do desafio tecnológico,
+ elaboração do pré-projeto,
+ detalhamento do projeto,
+ modelagem de engenharia,
+ implementação computacional,
+ testes,
+ documentação e entrega do produto.
 \end_layout
 
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-1
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-2
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-3
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-4
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-5
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-6
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Etapa 0 - Definição do desafio tecnológico
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-X
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Etapa 1 - Elaboração do pré-projeto
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-X
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-X
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Etapa 2 - Elaboração do projeto - detalhamento e contrato
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-X
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-X
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Etapa 3 - Modelagem de engenharia
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-X
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Etapa 4 - Ciclos de planejamento, detalhamento e construção/implementação
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-c1
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-c2
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-c3
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-F
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Etapa 5 - Entrega do produto (defesa)
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-D
-\end_layout
-
-\end_inset
-</cell>
-</row>
-</lyxtabular>
-
-\end_inset
-
-
+\begin_layout Standard
+A implementação será organizada em três ciclos de desenvolvimento,
+ seguidos por um período destinado à finalização das funcionalidades,
+ à realização dos testes e à elaboração dos manuais do software.
 \end_layout
 
 \begin_layout Itemize
-Exemplo considerando produto desenvolvido em 12 meses:
+Produto desenvolvido em 12 meses:
 \end_layout
 
-\begin_deeper
-\begin_layout Itemize
-Note que estamos considerando 3 ciclos de desenvolvimento e para versão
- final um prazo para finalizar detalhes e manuais.
-\end_layout
-
-\end_deeper
 \begin_layout Standard
 \begin_inset Tabular
 <lyxtabular version="3" rows="7" columns="13">
@@ -1843,2440 +1488,29 @@ D
 
 \end_layout
 
-\begin_layout Itemize
-Exemplo considerando produto desenvolvido em 18 meses:
-\end_layout
-
-\begin_deeper
-\begin_layout Itemize
-Note que estamos considerando 3 ciclos de desenvolvimento e para versão
- final um prazo para finalizar detalhes e manuais.
-\end_layout
-
-\end_deeper
 \begin_layout Standard
-\begin_inset Tabular
-<lyxtabular version="3" rows="8" columns="18">
-<features tabularvalignment="middle">
-<column alignment="center" valignment="top">
-<column alignment="center" valignment="top">
-<column alignment="center" valignment="top">
-<column alignment="center" valignment="top">
-<column alignment="center" valignment="top">
-<column alignment="center" valignment="top">
-<column alignment="center" valignment="top">
-<column alignment="center" valignment="top">
-<column alignment="center" valignment="top">
-<column alignment="center" valignment="top">
-<column alignment="center" valignment="top">
-<column alignment="center" valignment="top">
-<column alignment="center" valignment="top">
-<column alignment="center" valignment="top">
-<column alignment="center" valignment="top">
-<column alignment="center" valignment="top">
-<column alignment="center" valignment="top">
-<column alignment="center" valignment="top">
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Mês corrido
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-1
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-2
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-3
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-4
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-5
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-6
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-7
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-8
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-9
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-10
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-11
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-12
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-13
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-14
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-15
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-16
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Mês do ano
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-2
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-3
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-4
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-5
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-6
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-7
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-8
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-9
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-10
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-11
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-12
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-1
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-2
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-3
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-4
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-5
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\series bold
-6
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Etapa 0 - Desafio
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-X
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Etapa 1 - Pré-projeto
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-X
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Etapa 2 - Projeto
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-X
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-X
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Etapa 3 - Modelagem
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-X
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-X
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Etapa 4 - Ciclos
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-c1
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-f
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-c1
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-c1
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-c2
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-c2
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-c2
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-f
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-c3
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-c3
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-c3
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-c3
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-F
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Etapa 5 - Entrega
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-M
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-e1
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-e2
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-e3
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-D
-\end_layout
-
-\end_inset
-</cell>
-</row>
-</lyxtabular>
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Itemize
-Exemplo considerando produto desenvolvido em 24 meses:
-\end_layout
-
-\begin_layout Itemize
-Note que estamos considerando 4 ciclos de desenvolvimento e para versão
- final um prazo para finalizar detalhes e manuais.
+O primeiro ciclo de desenvolvimento será destinado à estruturação computacional dos dados de entrada e à implementação dos modelos petrofísicos.
 \end_layout
 
 \begin_layout Standard
-\begin_inset Tabular
-<lyxtabular version="3" rows="8" columns="14">
-<features tabularvalignment="middle">
-<column alignment="center" valignment="top">
-<column alignment="center" valignment="top">
-<column alignment="center" valignment="top">
-<column alignment="center" valignment="top">
-<column alignment="center" valignment="top">
-<column alignment="center" valignment="top">
-<column alignment="center" valignment="top">
-<column alignment="center" valignment="top">
-<column alignment="center" valignment="top">
-<column alignment="center" valignment="top">
-<column alignment="center" valignment="top">
-<column alignment="center" valignment="top">
-<column alignment="center" valignment="top">
-<column alignment="center" valignment="top">
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Mês corrido
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-1
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-3
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-5
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-7
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-9
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-11
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-13
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-15
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-17
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-19
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-21
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-23
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-24
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Mês do ano
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-3
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-5
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-7
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-9
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-11
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-1
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-3
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-5
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-7
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-9
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-11
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Etapa 0 - Desafio
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-X
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Etapa 1 - Pré-projeto
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-X
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Etapa 2 - Projeto
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-X
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-X
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Etapa 3 - Modelagem
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-X
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-X
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
+O segundo ciclo contemplará a implementação dos modelos de geopressões,
+ do modelo de fratura,
+ da determinação da janela operacional e da calculadora de densidade equivalente de circulação (ECD).
 \end_layout
 
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Etapa 4 - Ciclos
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-c1
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-c1
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-c1
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-c2
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-c2
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-c2
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-c3
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-c3
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-c3
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-F
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-c3
-\end_layout
-
-\end_inset
-</cell>
-</row>
-<row>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-Etapa 5 - Entrega
+\begin_layout Standard
+O terceiro ciclo será direcionado à integração dos componentes computacionais,
+ ao desenvolvimento da interface gráfica e à apresentação e exportação dos resultados.
 \end_layout
 
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-c1
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-c2
+\begin_layout Standard
+As atividades de testes e documentação serão realizadas ao longo dos ciclos de implementação,
+ com um período específico destinado às verificações finais,
+ à correção de problemas e à elaboração dos manuais.
 \end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-c3
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-D
-\end_layout
-
-\end_inset
-</cell>
-<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" usebox="none">
-\begin_inset Text
-
-\begin_layout Plain Layout
-
-\end_layout
-
-\end_inset
-</cell>
-</row>
-</lyxtabular>
-
-\end_inset
-
 
+\begin_layout Standard
+As atividades de gestão e controle de versões serão realizadas continuamente durante o desenvolvimento do projeto.
 \end_layout
 
 \begin_layout Section
@@ -4291,34 +1525,114 @@ name "sec:Orçamento"
 \end_layout
 
 \begin_layout Standard
-Colocar aqui as informações sobre o orçamento do projeto.
-\begin_inset Note Note
-status open
-
-\begin_layout Plain Layout
-Façam um orçamento o mais real possível; mas não percam mais de uma semana
- nesta atividade.
- Jogo rápido.
+O desenvolvimento do Simulador de Janela Operacional de Perfuração será realizado utilizando recursos computacionais disponíveis à equipe,
+ considerando sua finalidade acadêmica e as características da primeira versão do software.
 \end_layout
 
-\end_inset
-
-
+\begin_layout Standard
+Os principais recursos necessários ao projeto estão relacionados à utilização de equipamentos computacionais,
+ ferramentas de desenvolvimento,
+ bibliotecas de software,
+ infraestrutura de comunicação e dedicação dos integrantes da equipe.
 \end_layout
 
 \begin_layout Itemize
-Considerar os equipamentos (custo e depreciação associada);
+Equipamentos e infraestrutura
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Serão utilizados computadores disponíveis aos integrantes da equipe para a realização das atividades de modelagem matemática,
+ implementação computacional,
+ compilação,
+ execução,
+ testes e documentação do software.
 \end_layout
 
 \begin_layout Itemize
-Considerar a mão de obra;
+A infraestrutura necessária compreenderá também o acesso à internet para consulta de referências bibliográficas,
+ documentação técnica,
+ utilização do repositório GitHub e instalação das ferramentas computacionais.
 \end_layout
 
 \begin_layout Itemize
-Considerar outros custos (pessoal, infraestrutura, administrativos, judiciários,
- etc);
+Não está prevista a aquisição de equipamentos específicos para o desenvolvimento da primeira versão do simulador.
+ Os custos associados à depreciação dos equipamentos,
+ ao consumo de energia elétrica e à utilização da infraestrutura não foram quantificados.
 \end_layout
 
+\end_deeper
+\begin_layout Itemize
+Ferramentas e licenças de software
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+O desenvolvimento será realizado utilizando a linguagem C++17,
+ o ambiente Visual Studio Code,
+ o compilador disponibilizado pelo MSYS2,
+ as ferramentas CMake e Ninja,
+ a biblioteca Qt 6,
+ o Gnuplot e o PlantUML.
+\end_layout
+
+\begin_layout Itemize
+O controle de versões será realizado utilizando Git e GitHub,
+ enquanto a documentação será elaborada por meio do LyX e do LaTeX.
+\end_layout
+
+\begin_layout Itemize
+Serão utilizadas as modalidades gratuitas ou de código aberto disponíveis para as ferramentas selecionadas,
+ respeitando suas respectivas condições de licenciamento.
+ Não está prevista a aquisição de licenças comerciais para o desenvolvimento desta versão.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Mão de obra
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+As atividades de desenvolvimento serão realizadas pelos integrantes da equipe,
+ contemplando a pesquisa bibliográfica,
+ a modelagem matemática,
+ a modelagem orientada a objetos,
+ a implementação dos algoritmos,
+ a realização dos testes e a elaboração da documentação.
+\end_layout
+
+\begin_layout Itemize
+O acompanhamento acadêmico será realizado pelo professor responsável pela disciplina de Projeto de Software Aplicado à Engenharia.
+\end_layout
+
+\begin_layout Itemize
+Não está prevista a contratação de profissionais externos.
+ As horas de dedicação dos integrantes da equipe constituem recursos associados ao desenvolvimento do projeto,
+ embora não tenham sido monetariamente quantificadas.
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Outros custos
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Os demais custos associados ao desenvolvimento do projeto compreendem a utilização de energia elétrica,
+ acesso à internet,
+ infraestrutura computacional e eventuais atividades de impressão da documentação.
+\end_layout
+
+\begin_layout Itemize
+Por se tratar de um projeto acadêmico,
+ não foi estabelecido um orçamento financeiro formal.
+ Dessa forma,
+ os custos indiretos serão reconhecidos como recursos necessários ao desenvolvimento,
+ sem atribuição de valores monetários não comprovados.
+\end_layout
+
+\end_deeper
 \begin_layout Section
 Informações Extras Mecanismos Gestão
 \begin_inset CommandInset label
@@ -4331,8 +1645,90 @@ name "sec:  Informações Extras Mecanismos Gestão"
 \end_layout
 
 \begin_layout Itemize
-Coloque aqui informações extras pertinentes.
+A gestão do desenvolvimento do Simulador de Janela Operacional de Perfuração será fundamentada na metodologia incremental apresentada na disciplina de Projeto de Software Aplicado à Engenharia,
+ considerando princípios de gestão ágil baseados no Scrum.
 \end_layout
 
+\begin_layout Itemize
+As atividades serão organizadas de acordo com os requisitos do sistema,
+ as etapas de desenvolvimento e as funcionalidades previstas para cada ciclo de implementação.
+\end_layout
+
+\begin_layout Itemize
+O controle de versões será realizado utilizando Git e GitHub,
+ permitindo registrar as alterações efetuadas no código-fonte,
+ acompanhar a evolução das funcionalidades e manter a rastreabilidade das modificações realizadas.
+\end_layout
+
+\begin_layout Itemize
+O repositório será organizado de maneira estruturada,
+ contemplando os documentos de planejamento,
+ os modelos de engenharia,
+ os diagramas UML,
+ os arquivos de implementação,
+ os dados de entrada,
+ os resultados,
+ os testes e os manuais do software.
+\end_layout
+
+\begin_layout Itemize
+A qualidade do sistema será acompanhada por meio da verificação dos algoritmos,
+ da análise da consistência física e dimensional dos resultados,
+ da validação dos dados de entrada,
+ do tratamento de exceções e da realização de testes computacionais.
+\end_layout
+
+\begin_layout Itemize
+Também serão considerados aspectos relacionados à complexidade computacional,
+ à utilização de memória,
+ à modularização do código-fonte e à integração entre os componentes do sistema.
+\end_layout
+
+\begin_layout Itemize
+A documentação será atualizada de acordo com a evolução do projeto,
+ buscando manter a correspondência entre os requisitos estabelecidos,
+ os modelos matemáticos,
+ os diagramas UML,
+ as funcionalidades implementadas e os resultados obtidos.
+\end_layout
+
+\begin_layout Itemize
+O acompanhamento das atividades será realizado considerando as orientações do professor responsável pela disciplina,
+ a evolução das funcionalidades e os prazos estabelecidos para as entregas acadêmicas.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Separator plain
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Organização dos cinco testes computacionais
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Para a verificação das funcionalidades do Simulador de Janela Operacional de Perfuração,
+ serão considerados cinco casos de teste computacionais,
+ organizados de acordo com os principais componentes e etapas de processamento do sistema.
+\end_layout
+
+\begin_layout Itemize
+Os testes serão documentados de maneira estruturada,
+ considerando a identificação da funcionalidade,
+ os dados de entrada,
+ os procedimentos de execução,
+ os resultados esperados,
+ os resultados obtidos e a avaliação da conformidade.
+\end_layout
+
+\begin_layout Itemize
+Os arquivos necessários à execução dos testes e seus respectivos registros serão organizados em um diretório específico do projeto,
+ permitindo a reprodução e a verificação dos resultados.
+\end_layout
+
+\end_deeper
 \end_body
 \end_document

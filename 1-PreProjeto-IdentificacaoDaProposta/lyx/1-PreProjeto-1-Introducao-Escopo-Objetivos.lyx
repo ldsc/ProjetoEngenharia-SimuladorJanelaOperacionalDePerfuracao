@@ -989,133 +989,137 @@ A fundamentação teórica e computacional será baseada nas referências biblio
 Entre as referências utilizadas em sala de aula podemos citar:
 \end_layout
 
-\begin_deeper
-\begin_layout Itemize
-UML:
- 
-\begin_inset CommandInset citation
-LatexCommand cite
-key "prog-UML-blaha,prog-UML-Rumbaugh"
-literal "false"
-
-\end_inset
-
-.
+\begin_layout Standard
+Entre as referências utilizadas podemos citar:
 \end_layout
 
-\begin_layout Itemize
-Projetos:
- 
-\begin_inset CommandInset citation
-LatexCommand cite
-key "projetos-introducao,projetos-pmi,projetos-projetoeletrico1,projetos-Woiler"
-literal "false"
-
-\end_inset
-
-.
-\end_layout
-
-\begin_layout Itemize
-Gestão de Projetos:
- 
-\begin_inset CommandInset citation
-LatexCommand cite
-key "projetos-Abrantes,projetos-gestao,projetos-Heldman,projetos-Menezes,projetos-Pahl,projetos-Valeriano,projetos-Rosa"
-literal "false"
-
-\end_inset
-
-
-\end_layout
-
-\begin_layout Itemize
-Produtos:
- 
-\begin_inset CommandInset citation
-LatexCommand cite
-key "projetos-Abrantes"
-literal "false"
-
-\end_inset
-
-.
-\end_layout
-
-\begin_layout Itemize
-C++:
- 
-\begin_inset CommandInset citation
-LatexCommand cite
-key "adb-prog-livroCpp"
-literal "false"
-
-\end_inset
-
-
-\end_layout
-
-\end_deeper
 \begin_layout Standard
 \begin_inset ERT
 status open
 
 \begin_layout Plain Layout
-% Engenharia de Pocos e Geomecanica
+
+\backslash
+begin{sloppypar}
 \end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Engenharia de Poços e Geomecânica:
+ 
+\begin_inset ERT
+status open
 
 \begin_layout Plain Layout
 
 \backslash
-nocite{rocha2009,bourgoyne1986,zoback2007}
+cite{rocha2009};
+ 
+\backslash
+cite{bourgoyne1986};
+ 
+\backslash
+cite{zoback2007}.
 \end_layout
 
-\begin_layout Plain Layout
+\end_inset
+
 
 \end_layout
 
-\begin_layout Plain Layout
-% Modelos matematicos
-\end_layout
+\begin_layout Itemize
+Modelos matemáticos:
+ 
+\begin_inset ERT
+status open
 
 \begin_layout Plain Layout
 
 \backslash
-nocite{wyllie1956,eaton1969,eaton1975}
+cite{wyllie1956};
+ 
+\backslash
+cite{eaton1969,eaton1975};
+ 
+\backslash
+cite{athy1930};
+ 
+\backslash
+cite{hottman1965};
+ 
+\backslash
+cite{hubbert1957}.
 \end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Modelagem e desenvolvimento de software:
+ 
+\begin_inset ERT
+status open
 
 \begin_layout Plain Layout
 
 \backslash
-nocite{athy1930,hottman1965,hubbert1957}
+cite{blaha2006};
+ 
+\backslash
+cite{bueno2003};
+ 
+\backslash
+cite{gamma1994}.
 \end_layout
 
-\begin_layout Plain Layout
+\end_inset
+
 
 \end_layout
 
-\begin_layout Plain Layout
-% Modelagem e desenvolvimento de software
-\end_layout
+\begin_layout Itemize
+Documentação técnica:
+ 
+\begin_inset ERT
+status open
 
 \begin_layout Plain Layout
 
 \backslash
-nocite{blaha2006,bueno2003,gamma1994}
+cite{plantuml};
+ 
+\backslash
+cite{qt6};
+ 
+\backslash
+cite{gnuplot};
+ 
+\backslash
+cite{cmake};
+ 
+\backslash
+cite{msys2}.
 \end_layout
 
-\begin_layout Plain Layout
+\end_inset
+
 
 \end_layout
 
-\begin_layout Plain Layout
-% Documentacao tecnica
-\end_layout
+\begin_layout Standard
+\begin_inset ERT
+status open
 
 \begin_layout Plain Layout
 
 \backslash
-nocite{plantuml,qt6,gnuplot,cmake,msys2}
+end{sloppypar}
 \end_layout
 
 \end_inset

@@ -1,5 +1,5 @@
-#LyX 2.3 created this file. For more info see http://www.lyx.org/
-\lyxformat 544
+#LyX 2.5 created this file. For more info see https://www.lyx.org/
+\lyxformat 643
 \begin_document
 \begin_header
 \save_transient_properties true
@@ -20,11 +20,9 @@
 \togglefalse{FormatoApresentacaoTRUE}
 %\toggletrue{IncluirBibliografiaNoCapituloTRUE}
 \togglefalse{IncluirBibliografiaNoCapituloTRUE}
-
 % Para usar no meio dos arquivos do lyx crie um comando latex e cole o texto abaixo
 %\iftoggle{FormatoApresentacaoTRUE}{..verdadeiro..}{..falso..}
 %\iftoggle{FormatoApresentacaoTRUE}{\newpage}{}
-
 %---------------------------------------------------------------
 % Para adicionar/excluir uma seção inteira
 %---------------------------------------------------------------
@@ -36,24 +34,21 @@
 % Para usar
 % \ifIncluirSecaoProgramacaoAvancada no início do blobo
 % \fi para finalizar o bloco
-
 %---------------------------------------------------------------
 %GERAL
 %---------------------------------------------------------------
 \usepackage{verbatim}
 %%\usepackage{algorithm}
 \usepackage{fancyvrb}
-\usepackage{keyval} 
+\usepackage{keyval}
 \usepackage{indentfirst}
 %\usepackage{color}
 \usepackage{xcolor}
 \definecolor{azulclaro}{rgb}{0.6,1,1}%   rgb color model
 \definecolor{BLACK}{rgb}{0,0,0}%   rgb color model
 \definecolor{BLUE}{rgb}{0,0,1}%   rgb color model
-
 %Informa que vai usar o pacote listings, disponibilizado em /usr/share/texmf/doc/latex/styles/listings.dvi
 \usepackage{listings}
-
 %Define um novo comando, chamado lst
 %observe que lst chama o comando  lstinputlisting.
 \newcommand{\lst}[2]{%
@@ -62,34 +57,27 @@
     basicstyle=\footnotesize\tt,labelstep=1,labelstyle=\tiny,indent=2em,language=Java,breaklines]{#1}
     \vspace{1ex}%
 }
-
 %\listfiles
 %\usepackage[]{hyperref}
-
 %\usepackage{mathptmx}  % instead of package times
-
 %\usepackage[scaled=0.9]{helvet} % or [scaled=0.92], if you like
-
 %% Pacote de citações para formato abnt
 %%\usepackage[num]{abntcite}
 %%\usepackage[alf]{abntcite}
-
 %%\usepackage[cam,a4,center]{crop}
 %% a4 é o tamanho físico
 %% center é para centralizar
 %% cam inclui quatro marcas diferentes
-
 %%\usepackage[cam,width=20truecm,height=28truecm,center]{crop}
 %\usepackage[cam,width=18truecm,height=26truecm,center]{crop}
-
 %\noindent
 \end_preamble
 \use_default_options false
-\maintain_unincluded_children false
+\maintain_unincluded_children no
 \language brazilian
 \language_package auto
-\inputencoding auto
-\fontencoding global
+\inputencoding auto-legacy
+\fontencoding auto
 \font_roman "default" "default"
 \font_sans "default" "default"
 \font_typewriter "default" "default"
@@ -97,7 +85,9 @@
 \font_default_family default
 \use_non_tex_fonts false
 \font_sc false
-\font_osf false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
 \font_sf_scale 100 100
 \font_tt_scale 100 100
 \use_microtype false
@@ -111,7 +101,7 @@
 \paperfontsize 12
 \spacing onehalf
 \use_hyperref false
-\papersize a4paper
+\papersize a4
 \use_geometry true
 \use_package amsmath 1
 \use_package amssymb 1
@@ -130,9 +120,19 @@
 \use_indices false
 \paperorientation portrait
 \suppress_date false
-\justification true
-\use_refstyle 0
+\justification default
+\crossref_package prettyref
+\use_formatted_ref 0
 \use_minted 0
+\use_lineno 0
+\backgroundcolor none
+\fontcolor none
+\notefontcolor lightgray
+\boxbgcolor red
+\table_border_color default
+\table_odd_row_color default
+\table_even_row_color default
+\table_alt_row_colors_start 1
 \index Índice
 \shortcut idx
 \color #008000
@@ -154,11 +154,17 @@
 \papercolumns 1
 \papersides 2
 \paperpagestyle fancy
+\tablestyle default
 \tracking_changes false
 \output_changes false
+\change_bars false
+\postpone_fragile_content false
 \html_math_output 0
 \html_css_as_file 0
 \html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\docbook_mathml_version 0
 \end_header
 
 \begin_body
@@ -175,12 +181,44 @@ name "sec:Justificativas"
 \end_layout
 
 \begin_layout Itemize
-Colocar as justificativas para o desenvolvimento da solução de engenharia
- (produto, processo, softwares ou sistema a ser desenvolvido).
+A determinação das geopressões e da janela operacional de perfuração constitui uma atividade importante na Engenharia de Poços,
+ uma vez que a escolha inadequada da densidade do fluido de perfuração pode contribuir para a ocorrência de influxos de fluidos da formação,
+ fraturamento da rocha e perdas de circulação.
 \end_layout
 
 \begin_layout Itemize
-Apresentar usos e aplicações em engenharia.
+A análise dessas condições envolve diferentes modelos matemáticos e uma sequência de cálculos relacionados à petrofísica,
+ à geomecânica e à hidráulica de perfuração.
+ A realização individual desses cálculos pode dificultar a análise integrada das propriedades e dos gradientes ao longo da profundidade do poço.
+\end_layout
+
+\begin_layout Itemize
+O desenvolvimento do Simulador de Janela Operacional de Perfuração justifica-se pela necessidade de integrar esses modelos em uma única ferramenta computacional,
+ permitindo automatizar os cálculos,
+ organizar os resultados e facilitar a interpretação das condições operacionais analisadas.
+\end_layout
+
+\begin_layout Itemize
+A utilização da programação orientada a objetos possibilitará a separação das responsabilidades entre os componentes do sistema,
+ favorecendo a manutenção,
+ a reutilização do código e a implementação de novas funcionalidades.
+\end_layout
+
+\begin_layout Itemize
+No contexto acadêmico,
+ o projeto permitirá aplicar de maneira integrada os conhecimentos adquiridos nas disciplinas de Engenharia de Poços e Projeto de Software Aplicado à Engenharia,
+ contribuindo para o desenvolvimento de competências relacionadas à modelagem matemática,
+ à implementação de algoritmos e à análise de problemas de engenharia.
+\end_layout
+
+\begin_layout Itemize
+Entre as principais aplicações do software estão o estudo das geopressões,
+ a análise dos limites operacionais de densidade da lama,
+ a avaliação da densidade equivalente de circulação (ECD) e a visualização das propriedades calculadas ao longo da profundidade do poço.
+\end_layout
+
+\begin_layout Itemize
+O simulador possui finalidade acadêmica e não pretende substituir ferramentas comerciais certificadas ou procedimentos de engenharia utilizados em operações industriais.
 \end_layout
 
 \begin_layout Section
@@ -195,18 +233,50 @@ name "sec:Resultados-Esperados"
 \end_layout
 
 \begin_layout Itemize
-Um simulador de engenharia com interface amigável, com manuais técnico cientític
-os, aplicado á 
-\begin_inset Note Note
-status open
-
-\begin_layout Plain Layout
-ex: solução da transferência de calor e massa em meios porosos
+Espera-se obter uma versão funcional do Simulador de Janela Operacional de Perfuração (SJOP),
+ desenvolvida em linguagem C++17,
+ utilizando programação orientada a objetos e interface gráfica em Qt 6.
 \end_layout
 
-\end_inset
+\begin_layout Itemize
+O software deverá permitir o carregamento dos dados do poço,
+ a configuração dos parâmetros de simulação e a execução integrada dos modelos matemáticos necessários à estimativa das geopressões e à determinação da janela operacional de perfuração.
+\end_layout
 
-.
+\begin_layout Itemize
+Os resultados deverão contemplar as propriedades petrofísicas e geomecânicas calculadas ao longo da profundidade,
+ incluindo porosidade,
+ densidade bulk,
+ tensão de sobrecarga,
+ pressão de poro,
+ gradiente de pressão de poro,
+ tensão horizontal mínima,
+ gradiente de fratura e largura da janela operacional.
+\end_layout
+
+\begin_layout Itemize
+Também será disponibilizada a funcionalidade de cálculo e avaliação da densidade equivalente de circulação (ECD),
+ permitindo comparar os parâmetros operacionais informados pelo usuário com os limites da janela operacional.
+\end_layout
+
+\begin_layout Itemize
+Os resultados serão apresentados por meio de tabelas,
+ gráficos gerados pelo Gnuplot e arquivos CSV,
+ possibilitando a consulta,
+ a interpretação e a utilização dos dados calculados em análises complementares.
+\end_layout
+
+\begin_layout Itemize
+Espera-se disponibilizar o código-fonte organizado de maneira modular,
+ acompanhado dos diagramas UML,
+ da documentação técnica,
+ dos registros de testes e do manual do usuário.
+\end_layout
+
+\begin_layout Itemize
+Pretende-se alcançar o nível de maturidade tecnológica TRL 4,
+ considerando o desenvolvimento de um protótipo funcional e a verificação dos modelos em ambiente acadêmico.
+ A definição de um nível de maturidade comercial (CRL) não faz parte do escopo desta etapa.
 \end_layout
 
 \begin_layout Section
@@ -221,20 +291,89 @@ name "sec:Metodologia"
 \end_layout
 
 \begin_layout Itemize
-Descrever a metodologia da solução do problema teórico/conceitual..
- ou seja, metodologia para solução do problema de engenharia...
+A metodologia adotada no desenvolvimento do Simulador de Janela Operacional de Perfuração será fundamentada na integração de modelos matemáticos de petrofísica,
+ geomecânica e Engenharia de Poços,
+ associados às metodologias de desenvolvimento de software apresentadas na disciplina de Projeto de Software Aplicado à Engenharia.
 \end_layout
 
 \begin_layout Itemize
+Inicialmente,
+ serão utilizados dados de profundidade,
+ tempo de trânsito sônico e tipos de camada,
+ organizados em arquivos CSV.
+ Para a verificação inicial dos modelos,
+ será considerado um conjunto de dados representativo de um poço offshore composto por 40 camadas,
+ abrangendo lâmina d'água,
+ sedimentos e formações com registros de perfil sônico.
+\end_layout
+
+\begin_layout Itemize
+A porosidade das formações será estimada utilizando a equação tempo-médio de Wyllie.
+ A partir da porosidade e das densidades da matriz rochosa e do fluido presente nos poros,
+ será determinada a densidade bulk das camadas.
+\end_layout
+
+\begin_layout Itemize
+A tensão de sobrecarga será calculada por meio da integração incremental do peso das camadas ao longo da profundidade.
+ Posteriormente,
+ será estabelecida a tendência normal de compactação,
+ utilizando um modelo matemático exponencial.
+\end_layout
+
+\begin_layout Itemize
+A pressão de poro será estimada pelo método de Eaton aplicado ao perfil sônico,
+ considerando a tensão de sobrecarga,
+ a pressão hidrostática normal e a relação entre os tempos de trânsito observado e normal.
+\end_layout
+
+\begin_layout Itemize
+O gradiente de fratura será determinado a partir da tensão horizontal mínima,
+ utilizando a tensão efetiva vertical e o coeficiente de Poisson.
+\end_layout
+
+\begin_layout Itemize
+Com os gradientes de pressão de poro e de fratura,
+ serão determinados os limites inferior e superior da janela operacional de perfuração,
+ bem como sua largura ao longo das profundidades analisadas.
+\end_layout
+
+\begin_layout Itemize
+Complementarmente,
+ será calculada a densidade equivalente de circulação (ECD),
+ considerando a densidade da lama,
+ a perda de pressão por atrito informada pelo usuário e a profundidade de avaliação.
+\end_layout
+
+\begin_layout Itemize
+Durante o processamento,
+ serão consideradas as conversões de unidades necessárias aos cálculos,
+ a validação dos parâmetros de entrada e a consistência física dos resultados obtidos.
+\end_layout
+
+\begin_layout Itemize
+O desenvolvimento computacional será realizado de maneira incremental,
+ seguindo as etapas de concepção,
+ elaboração,
+ análise orientada a objetos,
+ projeto do sistema,
+ projeto orientado a objetos,
+ implementação,
+ testes e documentação.
+\end_layout
+
+\begin_layout Standard
 A Figura 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "fig: Metodologia utilizada no desenvolvimento do sistema"
+nolink "false"
 
 \end_inset
 
  apresenta a metodologia a ser utilizada no desenvolvimento do sistema.
 \begin_inset Float figure
+placement document
+alignment document
 wide false
 sideways false
 status open
@@ -243,10 +382,11 @@ status open
 \align center
 \begin_inset Graphics
 	filename ../../imagens/ProjetoEngenharia-Etapas-Geral-wide.png
-	lyxscale 50
-	width 100text%
-	height 80theight%
+	lyxscale 15
+	width 95text%
+	height 95cm
 	keepAspectRatio
+	special height=0.8\textheight
 
 \end_inset
 
@@ -274,7 +414,42 @@ name "fig: Metodologia utilizada no desenvolvimento do sistema"
 
 \end_inset
 
+A modelagem computacional será realizada utilizando a Linguagem de Modelagem Unificada (UML),
+ por meio da ferramenta PlantUML,
+ permitindo representar a estrutura,
+ os relacionamentos,
+ o comportamento e as responsabilidades dos componentes do sistema.
+\end_layout
 
+\begin_layout Standard
+A implementação será desenvolvida em linguagem C++17,
+ utilizando os conceitos de abstração,
+ encapsulamento,
+ composição e modularização.
+ As classes serão organizadas de acordo com suas responsabilidades,
+ separando os dados de entrada,
+ os modelos matemáticos,
+ o controle da simulação,
+ a organização dos resultados e a interface gráfica.
+\end_layout
+
+\begin_layout Standard
+O Visual Studio Code será utilizado como ambiente de desenvolvimento,
+ enquanto o CMake e o Ninja serão empregados na configuração e construção do software.
+ A interface gráfica será desenvolvida utilizando Qt 6,
+ e a geração dos gráficos será realizada pelo Gnuplot.
+\end_layout
+
+\begin_layout Standard
+A verificação da implementação contemplará a realização de testes de unidade e de integração,
+ a comparação dos resultados computacionais com cálculos de referência e a avaliação da consistência física e dimensional dos modelos implementados.
+\end_layout
+
+\begin_layout Standard
+A documentação será elaborada utilizando LyX e LaTeX,
+ mantendo a correspondência entre os modelos de engenharia,
+ os requisitos,
+ os diagramas UML e o código-fonte do sistema.
 \end_layout
 
 \begin_layout Section
@@ -289,20 +464,50 @@ name "sec:Mecanismos-de-Acompanhamento"
 \end_layout
 
 \begin_layout Itemize
-Para o acompanhamento da execução do projeto iremos usar a metodologia SCRUM
- com as atividades do projeto hospedadas no site 
-\emph on
-github/projects 
-\emph default
-(ou equivalente como o trello).
+O acompanhamento da execução do projeto será realizado de acordo com a metodologia incremental apresentada na disciplina de Projeto de Software Aplicado à Engenharia,
+ considerando princípios de gestão ágil baseados no Scrum.
 \end_layout
 
 \begin_layout Itemize
-Reuniões mensais com os clientes.
+As atividades serão organizadas conforme as etapas de desenvolvimento,
+ contemplando o planejamento,
+ a modelagem,
+ a implementação,
+ os testes,
+ a documentação e a entrega das funcionalidades previstas.
 \end_layout
 
 \begin_layout Itemize
-Relatórios no final do semestre, com apresentação oral.
+O controle de versões será realizado utilizando Git e GitHub,
+ permitindo registrar as alterações efetuadas no código-fonte,
+ acompanhar a evolução das funcionalidades e preservar o histórico de desenvolvimento do projeto.
+\end_layout
+
+\begin_layout Itemize
+O acompanhamento técnico será realizado considerando as orientações do professor responsável pela disciplina,
+ as atividades desenvolvidas pela equipe e os prazos estabelecidos para as entregas acadêmicas.
+\end_layout
+
+\begin_layout Itemize
+A evolução do projeto será verificada por meio da análise dos requisitos,
+ da revisão dos diagramas UML,
+ da implementação das funcionalidades e da execução de testes computacionais.
+\end_layout
+
+\begin_layout Itemize
+Serão previstos cinco casos de teste,
+ contemplando o carregamento dos dados,
+ os modelos petrofísicos,
+ os modelos de geopressões e fratura,
+ a janela operacional e ECD,
+ além da integração das funcionalidades do sistema.
+\end_layout
+
+\begin_layout Itemize
+Ao final do período de desenvolvimento,
+ serão disponibilizados a documentação do projeto,
+ o código-fonte e a versão funcional do software,
+ acompanhados da apresentação oral e da demonstração prática do sistema.
 \end_layout
 
 \begin_layout Section
@@ -317,44 +522,82 @@ name "sec:Informações-Adicionais-Específicas"
 \end_layout
 
 \begin_layout Itemize
-Coloque aqui informações adicionais, importantes, relevantes e que não se
- encaixaram nos demais tópicos deste documento.
+A arquitetura do Simulador de Janela Operacional de Perfuração será organizada de maneira modular,
+ permitindo a separação entre a representação dos dados do poço,
+ os parâmetros de simulação,
+ os modelos matemáticos,
+ o controle da execução e a apresentação dos resultados.
+\end_layout
+
+\begin_layout Itemize
+O núcleo computacional será constituído pelas classes Camada,
+ Poco,
+ ParametrosSimulacao,
+ ModeloPetrofisico,
+ ModeloGeopressoes,
+ ModeloFratura,
+ JanelaOperacional,
+ CalculadoraECD,
+ Resultados e SimuladorJanelaOperacional.
+\end_layout
+
+\begin_layout Itemize
+A interface gráfica será implementada por meio da classe MainWindow,
+ responsável pela interação com o usuário e pela comunicação com o núcleo computacional.
+\end_layout
+
+\begin_layout Itemize
+Os algoritmos serão desenvolvidos considerando a eficiência computacional,
+ a utilização de memória e a consistência das informações processadas.
+ Os principais cálculos realizados ao longo das camadas apresentam complexidade temporal linear em relação à quantidade de registros processados,
+ enquanto operações matemáticas individuais apresentam complexidade constante.
+\end_layout
+
+\begin_layout Itemize
+Serão considerados mecanismos de validação dos parâmetros de entrada e tratamento de exceções,
+ visando identificar condições incompatíveis com os modelos matemáticos implementados.
+\end_layout
+
+\begin_layout Itemize
+A primeira versão do software será limitada às correlações matemáticas selecionadas para o projeto,
+ não contemplando todos os fenômenos relacionados à estabilidade mecânica de poços ou à hidráulica de perfuração.
+\end_layout
+
+\begin_layout Itemize
+O sistema será desenvolvido para fins acadêmicos,
+ permitindo a análise integrada dos modelos matemáticos e a continuidade do desenvolvimento em versões futuras.
+\end_layout
+
+\begin_layout Itemize
+Os arquivos de implementação,
+ modelagem e documentação serão disponibilizados no repositório GitHub do projeto:
+\end_layout
+
+\begin_layout Itemize
+https://github.com/ldsc/ProjetoEngenharia-SimuladorJanelaOperacionalDePerfuracao
+\end_layout
+
+\begin_layout Itemize
+A fundamentação teórica e computacional do projeto será baseada em referências relacionadas à Engenharia de Poços,
+ petrofísica,
+ geomecânica,
+ programação orientada a objetos,
+ modelagem UML e documentação técnica das ferramentas utilizadas.
 \end_layout
 
 \begin_layout Standard
 Entre as referências utilizadas podemos citar:
 \end_layout
 
-\begin_layout Itemize
-UML: 
-\begin_inset CommandInset citation
-LatexCommand cite
-key "prog-UML-blaha,prog-UML-Rumbaugh"
-literal "false"
+\begin_layout Standard
+\begin_inset ERT
+status open
 
-\end_inset
+\begin_layout Plain Layout
 
-.
+\backslash
+begin{sloppypar}
 \end_layout
-
-\begin_layout Itemize
-Projetos: 
-\begin_inset CommandInset citation
-LatexCommand cite
-key "projetos-introducao,projetos-pmi,projetos-projetoeletrico1,projetos-Woiler"
-literal "false"
-
-\end_inset
-
-.
-\end_layout
-
-\begin_layout Itemize
-Gestão de Projetos: 
-\begin_inset CommandInset citation
-LatexCommand cite
-key "projetos-Abrantes,projetos-gestao,projetos-Heldman,projetos-Menezes,projetos-Pahl,projetos-Valeriano,projetos-Rosa"
-literal "false"
 
 \end_inset
 
@@ -362,23 +605,118 @@ literal "false"
 \end_layout
 
 \begin_layout Itemize
-Produtos: 
-\begin_inset CommandInset citation
-LatexCommand cite
-key "projetos-Abrantes"
-literal "false"
+Engenharia de Poços e Geomecânica:
+ 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+cite{rocha2009};
+ 
+\backslash
+cite{bourgoyne1986};
+ 
+\backslash
+cite{zoback2007}.
+\end_layout
 
 \end_inset
 
-.
+
 \end_layout
 
 \begin_layout Itemize
-C++: 
-\begin_inset CommandInset citation
-LatexCommand cite
-key "adb-prog-livroCpp"
-literal "false"
+Modelos matemáticos:
+ 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+cite{wyllie1956};
+ 
+\backslash
+cite{eaton1969,eaton1975};
+ 
+\backslash
+cite{athy1930};
+ 
+\backslash
+cite{hottman1965};
+ 
+\backslash
+cite{hubbert1957}.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Modelagem e desenvolvimento de software:
+ 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+cite{blaha2006};
+ 
+\backslash
+cite{bueno2003};
+ 
+\backslash
+cite{gamma1994}.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Itemize
+Documentação técnica:
+ 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+cite{plantuml};
+ 
+\backslash
+cite{qt6};
+ 
+\backslash
+cite{gnuplot};
+ 
+\backslash
+cite{cmake};
+ 
+\backslash
+cite{msys2}.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+\backslash
+end{sloppypar}
+\end_layout
 
 \end_inset
 

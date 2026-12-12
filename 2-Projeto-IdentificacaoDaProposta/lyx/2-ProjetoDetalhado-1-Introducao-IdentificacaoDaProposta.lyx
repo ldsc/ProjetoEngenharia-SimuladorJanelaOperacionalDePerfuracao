@@ -1,5 +1,5 @@
-#LyX 2.4 created this file. For more info see https://www.lyx.org/
-\lyxformat 620
+#LyX 2.5 created this file. For more info see https://www.lyx.org/
+\lyxformat 643
 \begin_document
 \begin_header
 \save_transient_properties true
@@ -20,11 +20,9 @@
 \togglefalse{FormatoApresentacaoTRUE}
 %\toggletrue{IncluirBibliografiaNoCapituloTRUE}
 \togglefalse{IncluirBibliografiaNoCapituloTRUE}
-
 % Para usar no meio dos arquivos do lyx crie um comando latex e cole o texto abaixo
 %\iftoggle{FormatoApresentacaoTRUE}{..verdadeiro..}{..falso..}
 %\iftoggle{FormatoApresentacaoTRUE}{\newpage}{}
-
 %---------------------------------------------------------------
 % Para adicionar/excluir uma seção inteira
 %---------------------------------------------------------------
@@ -36,24 +34,21 @@
 % Para usar
 % \ifIncluirSecaoProgramacaoAvancada no início do blobo
 % \fi para finalizar o bloco
-
 %---------------------------------------------------------------
 %GERAL
 %---------------------------------------------------------------
 \usepackage{verbatim}
 %%\usepackage{algorithm}
 \usepackage{fancyvrb}
-\usepackage{keyval} 
+\usepackage{keyval}
 \usepackage{indentfirst}
 %\usepackage{color}
 \usepackage{xcolor}
 \definecolor{azulclaro}{rgb}{0.6,1,1}%   rgb color model
 \definecolor{BLACK}{rgb}{0,0,0}%   rgb color model
 \definecolor{BLUE}{rgb}{0,0,1}%   rgb color model
-
 %Informa que vai usar o pacote listings, disponibilizado em /usr/share/texmf/doc/latex/styles/listings.dvi
 \usepackage{listings}
-
 %Define um novo comando, chamado lst
 %observe que lst chama o comando  lstinputlisting.
 \newcommand{\lst}[2]{%
@@ -62,26 +57,19 @@
     basicstyle=\footnotesize\tt,labelstep=1,labelstyle=\tiny,indent=2em,language=Java,breaklines]{#1}
     \vspace{1ex}%
 }
-
 %\listfiles
 %\usepackage[]{hyperref}
-
 %\usepackage{mathptmx}  % instead of package times
-
 %\usepackage[scaled=0.9]{helvet} % or [scaled=0.92], if you like
-
 %% Pacote de citações para formato abnt
 %%\usepackage[num]{abntcite}
 %%\usepackage[alf]{abntcite}
-
 %%\usepackage[cam,a4,center]{crop}
 %% a4 é o tamanho físico
 %% center é para centralizar
 %% cam inclui quatro marcas diferentes
-
 %%\usepackage[cam,width=20truecm,height=28truecm,center]{crop}
 %\usepackage[cam,width=18truecm,height=26truecm,center]{crop}
-
 %\noindent
 \end_preamble
 \use_default_options false
@@ -132,11 +120,19 @@
 \use_indices false
 \paperorientation portrait
 \suppress_date false
-\justification true
-\use_refstyle 0
+\justification default
+\crossref_package prettyref
 \use_formatted_ref 0
 \use_minted 0
 \use_lineno 0
+\backgroundcolor none
+\fontcolor none
+\notefontcolor lightgray
+\boxbgcolor red
+\table_border_color default
+\table_odd_row_color default
+\table_even_row_color default
+\table_alt_row_colors_start 1
 \index Índice
 \shortcut idx
 \color #008000
@@ -168,6 +164,7 @@
 \html_be_strict false
 \docbook_table_output 0
 \docbook_mathml_prefix 1
+\docbook_mathml_version 0
 \end_header
 
 \begin_body
@@ -189,20 +186,17 @@ status open
 
 \begin_layout Plain Layout
 
-
 \backslash
 fancyhead[L]{Desenvolvimento do Projeto de Engenharia - Projeto Detalhado}
 \end_layout
 
 \begin_layout Plain Layout
 
-
 \backslash
 fancyhead[C]{}
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 fancyhead[R]{
@@ -212,20 +206,18 @@ thepage}
 
 \begin_layout Plain Layout
 
-
 \backslash
-fancyfoot[L]{NomeProfessor-Cliente}
+fancyfoot[L]{Prof.
+ André Duarte Bueno}
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 fancyfoot[C]{}
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 fancyfoot[R]{
@@ -234,7 +226,6 @@ today}
 \end_layout
 
 \begin_layout Plain Layout
-
 
 \backslash
 pagenumbering{arabic}
@@ -258,12 +249,47 @@ today ele vai colocar data no material impresso
 \end_layout
 
 \begin_layout Standard
-Apresenta-se aqui a proposta de desenvolvimento do software XX_nome_XX.
- Um software aplicado a engenharia de petróleo e que visa ...descrever.
- em um parágrafo super resumido.
+Apresenta-se neste documento o detalhamento do projeto de desenvolvimento do Simulador de Janela Operacional de Perfuração (SJOP),
+ um software aplicado à Engenharia de Petróleo,
+ destinado à análise das geopressões e à determinação dos limites operacionais de densidade do fluido de perfuração ao longo de poços de petróleo.
 \end_layout
 
 \begin_layout Standard
+A determinação da pressão de poro e do gradiente de fratura constitui uma etapa importante no planejamento das operações de perfuração,
+ contribuindo para a identificação de condições associadas ao risco de influxo de fluidos da formação,
+ fraturamento da rocha e perdas de circulação.
+\end_layout
+
+\begin_layout Standard
+O projeto integra modelos matemáticos de petrofísica,
+ geomecânica e Engenharia de Poços,
+ contemplando a estimativa da porosidade,
+ densidade bulk,
+ tensão de sobrecarga,
+ tendência normal de compactação,
+ pressão de poro,
+ gradiente de fratura e densidade equivalente de circulação (ECD).
+\end_layout
+
+\begin_layout Standard
+A implementação computacional será realizada utilizando a linguagem C++17,
+ o paradigma da programação orientada a objetos e a linguagem de modelagem UML.
+ O sistema contará com uma interface gráfica desenvolvida em Qt 6,
+ geração de gráficos utilizando Gnuplot e mecanismos de importação e exportação de dados em formato CSV.
+\end_layout
+
+\begin_layout Standard
+O presente documento detalha as informações estabelecidas durante a elaboração do pré-projeto,
+ incluindo a identificação da proposta,
+ o escopo,
+ os objetivos e as características técnicas necessárias ao desenvolvimento da primeira versão funcional do software.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
 \begin_inset Note Note
 status open
 
@@ -288,6 +314,11 @@ Ou seja,
 
 \end_layout
 
+\end_inset
+
+
+\end_layout
+
 \begin_layout Section
 Identificação da Proposta
 \end_layout
@@ -297,19 +328,7 @@ Número da proposta
 \end_layout
 
 \begin_layout Itemize
-LDSC-2023-1-P50
-\begin_inset Note Note
-status open
-
-\begin_layout Plain Layout
-Numero informado pelo professor,
- leva em conta o número de projetos desenvolvidos no LDSC,
- ano e semestre
-\end_layout
-
-\end_inset
-
-
+LDSC-2026-2-P1
 \end_layout
 
 \begin_layout Subsubsection
@@ -317,7 +336,7 @@ Tipo de investimento /divulgação
 \end_layout
 
 \begin_layout Itemize
-PROJETO DE PESQUISA E DESENVOLVIMENTO / DESENVOLVIMENTO DE SOFTWARE - Versão 2 
+PROJETO DE PESQUISA E DESENVOLVIMENTO / DESENVOLVIMENTO DE SOFTWARE – Versão 1.0.
 \end_layout
 
 \begin_layout Subsubsection
@@ -325,18 +344,8 @@ Tipo de instrumento contratual
 \end_layout
 
 \begin_layout Itemize
-Trabalho de disciplina
-\begin_inset Note Note
-status open
-
-\begin_layout Plain Layout
-ex:
- Termo de Cooperação / Convênio
-\end_layout
-
-\end_inset
-
-
+Trabalho acadêmico desenvolvido no âmbito da disciplina LEP01449 (A) – Projeto de Software Aplicado à Engenharia,
+ com aplicação dos conhecimentos adquiridos na disciplina de Engenharia de Poços.
 \end_layout
 
 \begin_layout Section
@@ -348,7 +357,7 @@ Título do projeto
 \end_layout
 
 \begin_layout Itemize
-"Título do projeto aqui"
+Simulador de Janela Operacional de Perfuração (SJOP).
 \end_layout
 
 \begin_layout Subsubsection
@@ -356,7 +365,11 @@ Palavras-chave
 \end_layout
 
 \begin_layout Itemize
-...coloque aqui lista de palavras chaves - até 5...
+Engenharia de Poços;
+ Geopressões;
+ Janela Operacional de Perfuração;
+ Densidade Equivalente de Circulação (ECD);
+ Modelagem Computacional.
 \end_layout
 
 \begin_layout Section
@@ -369,15 +382,15 @@ Universidade
 \end_layout
 
 \begin_layout Itemize
-UNIVERSIDADE ESTADUAL DO NORTE FLUMINENSE DARCY RIBEIRO/UENF
+UNIVERSIDADE ESTADUAL DO NORTE FLUMINENSE DARCY RIBEIRO – UENF
 \end_layout
 
 \begin_layout Itemize
-CENTRO DE CIÊNCIA E TECNOLOGIA - CCT
+CENTRO DE CIÊNCIA E TECNOLOGIA – CCT
 \end_layout
 
 \begin_layout Itemize
-DEPARTAMENTO DE ENGENHARIA DE PETRÓLEO - LENEP
+LABORATÓRIO DE ENGENHARIA E EXPLORAÇÃO DE PETRÓLEO – LENEP
 \end_layout
 
 \begin_layout Itemize
@@ -400,8 +413,8 @@ Representante pela universidade:
 
 \begin_deeper
 \begin_layout Itemize
-Professor(a):
- Nome/email/telefone.
+Prof.
+ André Duarte Bueno – Professor responsável pela disciplina de Projeto de Software Aplicado à Engenharia.
 \end_layout
 
 \end_deeper
@@ -410,71 +423,41 @@ Instituição/Fundação
 \end_layout
 
 \begin_layout Itemize
-Nome instituição se houver.
+Não se aplica.
+ O projeto será desenvolvido no âmbito acadêmico da Universidade Estadual do Norte Fluminense Darcy Ribeiro (UENF),
+ sem participação de instituição ou fundação externa formalmente identificada.
 \end_layout
 
-\begin_layout Itemize
-Representante da instituição/fundação:
-\end_layout
-
-\begin_deeper
-\begin_layout Itemize
-Professor(a):
- Nome/email/telefone.
-\end_layout
-
-\end_deeper
 \begin_layout Subsection
 Empresa
 \end_layout
 
 \begin_layout Itemize
-Nome empresa se houver.
+Não se aplica.
+ O desenvolvimento do software possui finalidade acadêmica,
+ sem participação formal de empresas externas.
 \end_layout
 
-\begin_layout Itemize
-Dados da empresa (CNPj,
- contatos).
-\end_layout
-
-\begin_layout Itemize
-Representante pela empresa:
-\end_layout
-
-\begin_deeper
-\begin_layout Itemize
-Engenheiro(a):
- Nome/email/telefone.
-\end_layout
-
-\end_deeper
 \begin_layout Subsection
 Equipe
 \end_layout
 
 \begin_layout Itemize
-Nome aluno/email/telefone.
+Arthur Versiani Gomes da Silva – Discente do curso de Engenharia de Exploração e Produção de Petróleo.
 \end_layout
 
 \begin_layout Itemize
-Nome aluno/email/telefone.
+Augusto Caio Rotte Fernandes Oliveira – Discente do curso de Engenharia de Exploração e Produção de Petróleo.
 \end_layout
 
 \begin_layout Itemize
-Nome aluno/email/telefone.
+Ambos os integrantes serão responsáveis pelas atividades de pesquisa bibliográfica,
+ modelagem matemática,
+ modelagem orientada a objetos,
+ implementação computacional,
+ testes e documentação do software.
 \end_layout
 
-\begin_layout Itemize
-Representante pela equipe:
-\end_layout
-
-\begin_deeper
-\begin_layout Itemize
-Estudante:
- Nome/email/telefone.
-\end_layout
-
-\end_deeper
 \begin_layout Section
 Resumo
 \begin_inset CommandInset label
@@ -487,13 +470,58 @@ name "sec:Resumo"
 \end_layout
 
 \begin_layout Itemize
-Limite de 500 palavras,
- então seja bem direto!
+O presente projeto contempla o desenvolvimento de um Simulador de Janela Operacional de Perfuração (SJOP),
+ destinado à análise das geopressões e à determinação dos limites operacionais de densidade do fluido de perfuração ao longo de poços de petróleo.
 \end_layout
 
 \begin_layout Itemize
-Escreva no final,
- depois de escrever todo o resto.
+A metodologia integra modelos matemáticos de petrofísica e geomecânica,
+ utilizando dados de profundidade,
+ tempo de trânsito sônico,
+ tipos de camada e parâmetros físicos e operacionais.
+ A porosidade das formações será estimada pela equação tempo-médio de Wyllie,
+ seguida pelo cálculo da densidade bulk e da tensão de sobrecarga por integração incremental do peso das camadas.
+\end_layout
+
+\begin_layout Itemize
+A tendência normal de compactação será utilizada na estimativa da pressão de poro pelo método de Eaton.
+ O gradiente de fratura será determinado a partir de uma formulação geomecânica baseada na tensão efetiva vertical e no coeficiente de Poisson.
+ Os gradientes calculados permitirão estabelecer os limites inferior e superior da janela operacional de perfuração.
+\end_layout
+
+\begin_layout Itemize
+Complementarmente,
+ será calculada a densidade equivalente de circulação (ECD),
+ considerando a densidade do fluido de perfuração,
+ a perda de pressão por atrito informada pelo usuário e a profundidade de avaliação.
+ O resultado será comparado com os limites da janela operacional,
+ permitindo identificar condições associadas ao risco de influxo ou perdas de circulação.
+\end_layout
+
+\begin_layout Itemize
+O software será desenvolvido em linguagem C++17,
+ utilizando programação orientada a objetos e arquitetura modular,
+ com separação entre as classes responsáveis pelos dados de entrada,
+ modelos matemáticos,
+ controle da simulação,
+ resultados e interface gráfica.
+ A modelagem computacional será realizada utilizando UML e PlantUML.
+\end_layout
+
+\begin_layout Itemize
+A interface gráfica será desenvolvida em Qt 6,
+ permitindo o carregamento dos arquivos de entrada,
+ a configuração dos parâmetros,
+ a execução das simulações e a visualização dos resultados.
+ O Gnuplot será utilizado para a geração dos gráficos,
+ enquanto os resultados poderão ser exportados em formato CSV.
+\end_layout
+
+\begin_layout Itemize
+Espera-se obter uma ferramenta computacional de finalidade acadêmica,
+ capaz de integrar os principais modelos matemáticos relacionados à janela operacional de perfuração,
+ facilitando a análise dos resultados,
+ a verificação dos algoritmos e a continuidade do desenvolvimento em versões futuras.
 \end_layout
 
 \begin_layout Section
@@ -508,34 +536,72 @@ name "sec:Escopo-do-Problema"
 \end_layout
 
 \begin_layout Itemize
-Definir o escopo do problema de engenharia
-\begin_inset Foot
-status open
-
-\begin_layout Itemize
-problemas vinculados à:
- i) engenharia de petróleo,
- ii) algoritmos computacionais,
- iii) sistemas de software
-\end_layout
-
-\end_inset
-
-,
- a ideia geral.
- Destacar sua importância/relevância.
+O projeto tem como escopo o desenvolvimento de um sistema computacional destinado à análise das geopressões e à determinação da janela operacional de perfuração de poços de petróleo,
+ utilizando modelos matemáticos fundamentados em conceitos de petrofísica,
+ geomecânica e Engenharia de Poços.
 \end_layout
 
 \begin_layout Itemize
-Definir a abrangência,
- delimintando o assunto (para que caiba no prazo de até 24 meses).
- 
+O problema de engenharia está relacionado à necessidade de determinar os limites operacionais de densidade do fluido de perfuração ao longo da profundidade do poço.
+ A pressão exercida pelo fluido deve ser suficiente para evitar o influxo de fluidos da formação,
+ sem ultrapassar o limite de fratura da rocha.
 \end_layout
 
 \begin_layout Itemize
-Situá-lo no tempo e no espaço.
- Situá-lo em relação a outros concorrentes (sistemas similares,
- como softwares similares).
+O sistema realizará o carregamento de arquivos CSV contendo informações de profundidade,
+ tempo de trânsito sônico e tipo de camada.
+ Também serão utilizados parâmetros petrofísicos,
+ geomecânicos e operacionais,
+ definidos em arquivos de entrada ou configurados pelo usuário na interface gráfica.
+\end_layout
+
+\begin_layout Itemize
+O processamento será organizado em uma sequência integrada de cálculos,
+ contemplando a estimativa da porosidade,
+ da densidade bulk,
+ da tensão de sobrecarga,
+ da tendência normal de compactação,
+ da pressão de poro e do gradiente de fratura.
+\end_layout
+
+\begin_layout Itemize
+A partir dos resultados obtidos,
+ serão determinadas as janelas operacionais ao longo da profundidade do poço,
+ considerando como limite inferior o gradiente de pressão de poro e como limite superior o gradiente de fratura.
+\end_layout
+
+\begin_layout Itemize
+A avaliação da densidade equivalente de circulação (ECD) será realizada considerando a densidade do fluido de perfuração,
+ a perda de pressão por atrito informada pelo usuário e a profundidade de avaliação.
+ O resultado será comparado com os limites operacionais da camada selecionada pelo algoritmo.
+\end_layout
+
+\begin_layout Itemize
+A arquitetura computacional será fundamentada na programação orientada a objetos,
+ utilizando classes com responsabilidades específicas e separação entre os modelos matemáticos,
+ o gerenciamento dos dados,
+ o controle da simulação,
+ o armazenamento dos resultados e a interface gráfica.
+\end_layout
+
+\begin_layout Itemize
+Os resultados serão disponibilizados por meio de tabelas,
+ gráficos e arquivos CSV,
+ permitindo a análise das propriedades calculadas ao longo da profundidade do poço.
+\end_layout
+
+\begin_layout Itemize
+O escopo da primeira versão está limitado aos modelos matemáticos selecionados para o projeto.
+ Não estão contemplados modelos completos de estabilidade mecânica do poço,
+ cálculo detalhado das perdas de pressão por atrito,
+ simulações hidráulicas transientes ou validação em condições operacionais industriais.
+\end_layout
+
+\begin_layout Itemize
+Dessa forma,
+ o software não tem como finalidade substituir sistemas comerciais completos de planejamento de poços,
+ mas fornecer uma ferramenta acadêmica de análise integrada das geopressões e da janela operacional,
+ com possibilidade de expansão em ciclos posteriores de desenvolvimento.
 \end_layout
 
 \begin_layout Section
@@ -563,16 +629,11 @@ Objetivo geral:
 
 \begin_deeper
 \begin_layout Itemize
-Descreva aqui o objetivo geral do projeto de engenharia,
- incluindo vínculos com engenharia de petróleo e com modelagem matemática computacional (ideia de lógica,
- algoritmos,...).
-\end_layout
-
-\begin_layout Itemize
-Desenvolver um projeto de engenharia de software para ...[.....descrever de forma clara,
- direta,
- objetiva,
- o objetivo geral do software].
+Desenvolver um simulador computacional aplicado à Engenharia de Petróleo,
+ destinado à análise das geopressões e à determinação da janela operacional de perfuração de poços de petróleo,
+ integrando modelos matemáticos de petrofísica,
+ geomecânica e Engenharia de Poços por meio da programação orientada a objetos,
+ contemplando também o cálculo e a avaliação da densidade equivalente de circulação (ECD).
 \end_layout
 
 \end_deeper
@@ -586,63 +647,115 @@ Objetivos específicos:
 
 \begin_deeper
 \begin_layout Itemize
-Modelar física e matematicamente o problema.
+Modelar física e matematicamente o problema de engenharia relacionado à análise das geopressões e à determinação da janela operacional de perfuração.
 \end_layout
 
 \begin_layout Itemize
-Modelagem estática do software (diagramas de caso de uso,
- de pacotes,
- de classes).
+Identificar os requisitos funcionais e não funcionais necessários ao desenvolvimento do software.
 \end_layout
 
 \begin_layout Itemize
-Modelagem dinâmica do software (desenvolver algoritmos e diagramas exemplificando os fluxos de processamento).
+Desenvolver a modelagem estrutural do sistema por meio de diagramas UML de pacotes,
+ classes,
+ componentes e implantação.
 \end_layout
 
 \begin_layout Itemize
-Calcular XXX[.....descrever de forma clara,
- direta,
- objetiva,
- cada objetivo específico,
- cada parte do software].
+Desenvolver a modelagem comportamental do sistema por meio de diagramas UML de casos de uso,
+ sequência,
+ comunicação,
+ atividades e máquina de estados.
 \end_layout
 
 \begin_layout Itemize
-Calcular XXX[.....descrever de forma clara,
- direta,
- objetiva,
- cada objetivo específico,
- cada parte do software].
+Implementar a representação computacional das camadas do poço,
+ considerando as informações de profundidade,
+ perfil sônico e tipo de camada.
 \end_layout
 
 \begin_layout Itemize
-Simular (realizar simulações para teste do software desenvolvido).
+Implementar mecanismos de leitura,
+ tratamento e validação dos dados de entrada em formato CSV.
 \end_layout
 
 \begin_layout Itemize
-Implementar manual simplificado de uso do software.
+Estimar a porosidade das formações utilizando a equação tempo-médio de Wyllie.
 \end_layout
 
 \begin_layout Itemize
-\begin_inset Note Note
-status open
-
-\begin_layout Plain Layout
-No pré-projeto vocês colocaram os objetivos específicos;
- depois houve uma prazo para análise pelo coordenador e gerente técnico;
+Calcular a densidade bulk das camadas a partir das propriedades petrofísicas.
 \end_layout
 
-\begin_layout Plain Layout
-neste meio tempo novas análises foram feitas e os objetivos específicos puderão ser mais bem detalhados;
+\begin_layout Itemize
+Determinar a tensão de sobrecarga por integração incremental da densidade das camadas ao longo da profundidade.
 \end_layout
 
-\begin_layout Plain Layout
-Coloque aqui este detalhamento.
+\begin_layout Itemize
+Estabelecer a tendência normal de compactação utilizando um modelo matemático exponencial.
 \end_layout
 
-\end_inset
+\begin_layout Itemize
+Estimar a pressão de poro e o respectivo gradiente utilizando o método de Eaton aplicado ao perfil sônico.
+\end_layout
 
+\begin_layout Itemize
+Calcular a tensão horizontal mínima e determinar o gradiente de fratura a partir da tensão efetiva vertical e do coeficiente de Poisson.
+\end_layout
 
+\begin_layout Itemize
+Determinar os limites inferior e superior da janela operacional de perfuração,
+ bem como sua largura ao longo da profundidade.
+\end_layout
+
+\begin_layout Itemize
+Calcular a densidade equivalente de circulação (ECD),
+ considerando os parâmetros operacionais informados pelo usuário.
+\end_layout
+
+\begin_layout Itemize
+Comparar a ECD calculada com os limites da janela operacional,
+ identificando condições dentro da janela ou associadas ao risco de influxo e perdas de circulação.
+\end_layout
+
+\begin_layout Itemize
+Implementar uma arquitetura computacional modular em linguagem C++17,
+ utilizando os conceitos da programação orientada a objetos.
+\end_layout
+
+\begin_layout Itemize
+Desenvolver uma interface gráfica utilizando Qt 6 para carregamento dos dados,
+ configuração dos parâmetros,
+ execução das simulações e visualização dos resultados.
+\end_layout
+
+\begin_layout Itemize
+Implementar a geração de gráficos utilizando Gnuplot para representação das propriedades calculadas ao longo da profundidade.
+\end_layout
+
+\begin_layout Itemize
+Implementar a apresentação dos resultados em tabelas e a exportação dos dados calculados em formato CSV.
+\end_layout
+
+\begin_layout Itemize
+Avaliar a complexidade computacional dos algoritmos implementados,
+ considerando o tempo de processamento e a utilização de memória.
+\end_layout
+
+\begin_layout Itemize
+Realizar cinco casos de teste computacionais,
+ contemplando a verificação dos modelos matemáticos,
+ a validação dos dados e a integração das funcionalidades do sistema.
+\end_layout
+
+\begin_layout Itemize
+Elaborar a documentação técnica,
+ o manual do usuário e as instruções necessárias à compilação,
+ execução e manutenção do software.
+\end_layout
+
+\begin_layout Itemize
+Utilizar Git e GitHub para controle de versões,
+ organização do código-fonte e acompanhamento da evolução do projeto.
 \end_layout
 
 \end_deeper
