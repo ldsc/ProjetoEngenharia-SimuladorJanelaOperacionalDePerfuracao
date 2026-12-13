@@ -45,28 +45,36 @@ Para executar o software, o usuário deverá iniciar o programa disponibilizado 
 
 4. TESTES COMPUTACIONAIS
 
-Serão considerados cinco casos de teste para verificar o funcionamento do software:
+Foram definidos cinco casos de teste computacionais utilizando diferentes conjuntos de dados de poços, com o objetivo de verificar o funcionamento dos modelos matemáticos e a integração das funcionalidades do Simulador de Janela Operacional de Perfuração.
 
-Teste 01 — Carregamento e validação dos dados de entrada.
+- Teste 01 — Poço Abigail.
+- Teste 02 — Poço Arthur.
+- Teste 03 — Poço Augusto.
+- Teste 04 — Poço Fellip.
+- Teste 05 — Poço Laysla.
 
-Verificação da leitura dos arquivos CSV, da quantidade de camadas e da profundidade máxima do poço.
+Cada caso de teste contempla as seguintes verificações:
 
-Teste 02 — Modelo petrofísico.
+- Carregamento e validação dos dados de entrada;
+- Cálculo da porosidade e da densidade bulk;
+- Cálculo da tensão de sobrecarga;
+- Estimativa da pressão de poro e do gradiente de fratura;
+- Determinação da janela operacional de perfuração;
+- Cálculo e classificação da densidade equivalente de circulação (ECD);
+- Exportação dos resultados em arquivos CSV;
+- Geração e visualização dos gráficos.
 
-Verificação dos resultados de porosidade e densidade bulk das formações.
+Para permitir a comparação entre os resultados, foram utilizados os mesmos parâmetros de simulação para os cinco poços.
 
-Teste 03 — Modelos de geopressões e fratura.
+Parâmetros operacionais:
 
-Verificação dos resultados de tensão de sobrecarga, pressão de poro, gradiente de pressão de poro e gradiente de fratura.
+- Densidade da lama: 13,90 lb/gal;
+- Perda de pressão: 980 psi;
+- Profundidade de avaliação da ECD: 4180 m.
 
-Teste 04 — Janela operacional e ECD.
+Os arquivos de entrada encontram-se no diretório data, enquanto os resultados computacionais são armazenados individualmente no diretório output, em pastas identificadas de acordo com cada caso de teste.
 
-Verificação dos limites da janela operacional, do cálculo da densidade equivalente de circulação e da classificação das condições operacionais.
-
-Teste 05 — Integração das funcionalidades.
-
-Verificação da execução completa do simulador, da apresentação dos resultados, da geração dos gráficos e da exportação dos arquivos CSV.
-
+As cinco simulações numéricas foram executadas utilizando o núcleo computacional do software desenvolvido em C++17. A verificação pela interface gráfica e a geração dos gráficos complementam a avaliação funcional do sistema.
 
 5. CRITÉRIOS DE AVALIAÇÃO
 

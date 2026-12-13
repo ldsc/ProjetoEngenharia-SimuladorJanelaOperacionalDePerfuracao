@@ -1,0 +1,7 @@
+SJOP 1.0 - Resultados das cinco simulacoes
+
+Execucao do programa CLI original, compilado com g++ -std=c++17 -O2, a partir do pacote SJOP_Etapa3_src_pronto.zip. Nenhum algoritmo ou arquivo-fonte foi alterado. Entradas do pacote SJOP_Etapa3_test.zip. Cada execucao ocorreu em diretorio independente, com a base correspondente copiada como data/dados_poco.csv e o mesmo arquivo de parametros.
+
+Parametros operacionais: densidade da lama 13.90 lb/gal, perda de pressao 980 psi e profundidade solicitada 4180 m. A profundidade registrada em resultado_ecd.csv e a profundidade media da janela selecionada pelo programa.
+
+Cada caso contem os tres CSVs originais de exportacao, os parametros utilizados e o registro do terminal. O CSV resultados_completos.csv usa a mesma rotina de exportacao da aba Resultados da interface Qt. Os cinco casos produziram 40 linhas de camadas e 37 janelas. Os calculos e as exportacoes foram executados; a interface Qt e a geracao de graficos nao foram verificadas (Gnuplot indisponivel). A execucao nao equivale a validacao independente dos modelos nem a certificacao operacional.

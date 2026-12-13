@@ -1,0 +1,46 @@
+
+SIMULADOR DE JANELA OPERACIONAL DE PERFURACAO
+========================================================
+
+Parametros carregados com sucesso.
+Dados do poco carregados com sucesso.
+Numero de camadas: 40
+Profundidade maxima: 6106.99 m
+
+PARAMETROS DA SIMULACAO
+========================================================
+Densidade da matriz     : 2.650000 g/cm3
+Densidade do fluido     : 1.074000 g/cm3
+Delta t matriz          : 55.000000 us/ft
+Delta t fluido          : 207.000000 us/ft
+Expoente de Eaton       : 3.000000
+Coeficiente de Poisson  : 0.250000
+Constante compactacao   : 0.000100
+Densidade da lama       : 13.900000 lb/gal
+Perda de pressao ECD    : 980.000000 psi
+Profundidade ECD        : 4180.000000 m
+
+Petrofisica ........ OK
+Geopressoes ........ OK
+Gradiente fratura .. OK
+Janela operacional . OK
+
+ANALISE DE ECD
+========================================================
+Profundidade solicitada : 4180.000000 m
+Camada avaliada         : 4100.573283 m
+Densidade da lama       : 13.900000 lb/gal
+Perda de pressao        : 980.000000 psi
+ECD calculada           : 15.274236 lb/gal
+Gp                      : 16.662448 lb/gal
+Gf                      : 16.998681 lb/gal
+Classificacao           : ECD abaixo de Gp (risco de influxo/kick)
+
+Gerando graficos...
+Nao foi possivel gerar os graficos.
+Verifique se o Gnuplot esta instalado.
+
+SIMULACAO CONCLUIDA COM SUCESSO.
+
+--- Saida de diagnostico ---
+sh: 1: gnuplot: not found
