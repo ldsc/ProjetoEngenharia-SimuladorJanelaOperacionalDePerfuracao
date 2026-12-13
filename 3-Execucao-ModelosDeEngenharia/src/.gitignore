@@ -1,0 +1,17 @@
+# Compilação e configuração local
+build/
+.vscode/
+*.exe
+*.o
+*.obj
+*.dll
+CMakeCache.txt
+CMakeFiles/
+
+# Documentação gerada automaticamente
+/html/
+/latex/
+
+# Resultados da simulação
+/output/*
+!/output/.gitkeep

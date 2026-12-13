@@ -1,54 +1,49 @@
-Neste diretório irá colocar os arquivos da modelagem UML de seu projeto.
+SIMULADOR DE JANELA OPERACIONAL DE PERFURAÇÃO (SJOP)
+Versão 1.0 — Modelagem UML
 
-1) Para instalar o umbrello no Fedora:
+Autores: Arthur Versiani Gomes da Silva e Augusto Caio Rotte Fernandes Oliveira
+Professor: André Duarte Bueno
+Disciplina: Projeto de Software Aplicado à Engenharia — UENF/LENEP
 
-dnf install umbrello
+1. OBJETIVO
+Este diretório contém os arquivos-fonte editáveis dos diagramas do SJOP, elaborados em PlantUML. Os modelos descrevem o funcionamento, os casos de uso, a organização das classes, a interação entre objetos e a arquitetura do software.
 
-Para instalar o umbrello no Windows:
-https://uml.sourceforge.io/installation.php#install-windows
+Os arquivos XMI de Aquisição de Dados de Balança, HP15C, Integração Numérica, Interpolação Linear e Modelo do Umbrello são exemplos do modelo da disciplina e não integram a modelagem específica do SJOP. Podem ser guardados fora deste diretório como material de consulta.
 
+2. ORGANIZAÇÃO DOS ARQUIVOS
+Os 14 arquivos .puml correspondem às figuras da documentação de Modelos de Engenharia. Os números de figuras abaixo referem-se à organização original do relatório; podem mudar se houver nova paginação ou reorganização.
 
-3) Após instalar, vá no diretório:
+Figura 1.1 — Visão geral do funcionamento: 01_Visao_Geral_do_Funcionamento_do_Simulador.puml
+Figura 1.2 — Caso de uso geral: 02_CasoDeUsoGeral.puml
+Figura 1.3 — Caso de uso específico: 03_CasoDeUsoEspecifico.puml
+Figura 2.1 — Assuntos e pacotes: 04_DiagramaPacotes.puml
+Figura 3.1 — Classes: controle e dados: 04a_classes_controle_dados.puml
+Figura 3.2 — Classes: modelos e resultados: 04b_classes_modelos_resultados.puml
+Figura 3.3 — Sequência geral: 05_sequencia_geral.puml
+Figura 3.4 — Sequência específica: 06_sequencia_especifica.puml
+Figura 3.5 — Comunicação/colaboração: 07_comunicacao.puml
+Figura 3.6 — Estados da calculadora ECD: 08_estado_calculadora_ecd.puml
+Figura 3.7 — Atividades do cálculo da ECD: 09_atividades_calcular_ecd.puml
+Figura 4.1 — Classes revisadas no projeto: 10_classes_projeto.puml
+Figura 4.2 — Componentes: 11_componentes.puml
+Figura 4.3 — Implantação: 12_implantacao.puml
 
-NOME-DO-PROJETO/3-Execucao-ModelosDeEngenharia/uml
+3. VISUALIZAÇÃO E EDIÇÃO
+Abra um arquivo .puml no Visual Studio Code. Para visualizar, utilize uma extensão PlantUML configurada ou copie o conteúdo para o editor PlantUML:
+https://www.plantuml.com/plantuml/uml/
 
-e crie uma cópia do arquivo Modelo.umbrello.xmi.
+Para uso local, instale Java e disponibilize plantuml.jar; Graphviz também pode ser necessário. A partir deste diretório, no PowerShell, por exemplo:
+java -jar C:\Ferramentas\plantuml.jar -charset UTF-8 -tpng *.puml
 
-Renomeie esta cópia com o nome do seu projeto.
-ProjetoEngenharia-Titulo.umbrello.xmi.
+Adapte o caminho do JAR à instalação local. Não é necessário compilar o simulador para editar ou exportar diagramas. Não renomeie arquivos .puml como .xmi: são formatos distintos.
 
-4) Faça backup com frequência (copiar e colar) pois o umbrello as vezes trava e você perde o que fez.
-Estes backups não devem ser adicionados no repositório do git, ou seja, são arquivos que ficam apenas na sua máquina.
+4. INTEGRAÇÃO COM O LYX
+As imagens utilizadas no relatório estão no diretório ../lyx/imagens. Preserve os arquivos já existentes e os nomes usados nos vínculos do LyX. Após uma revisão do diagrama, exporte o PNG diretamente pelo PlantUML, sem captura de tela, e substitua somente a imagem correspondente (com o mesmo nome). Os fontes usam dpi 150.
 
-5) Monte seus diagramas de projeto.
-Os nomes dos diagramas devem ter o seguinte padrão:
-NomeDoDiagrama.png
-jamais coloque espaços ou acentos em nomes de arquivos.
+Nesta organização, foram mantidos os 14 fontes recuperados dos diagramas do relatório, com duas atualizações para refletir a sexta aba Sobre do software: 02_CasoDeUsoGeral.puml e 10_classes_projeto.puml. Para sincronizar o relatório com a versão atual, exporte novamente 02_CasoDeUsoGeral.png e 10_classes_projeto.png e copie-os para ../lyx/imagens. Os outros 12 fontes foram preservados. Nenhum algoritmo C++ foi alterado.
 
-Dicas importantes:
-- Faça os diagramas segundo o que foi visto em sala de aula.
-- A título de exemplo colocamos neste diretórios arquivos de projetos apresentados em sala de aula.
-Use como referência caso necessário.
-- Siga a sequência apresentada no modelo, pois é a mais natural e simples de entender.
-- Não invente pois é seu primeiro projeto!
+5. CONTROLE DE VERSÕES
+Mantenha os arquivos .puml e este Leiame.txt no Git. Não inclua backups temporários. O código principal do simulador permanece em seu diretório de desenvolvimento. As alterações na modelagem devem ser acompanhadas, quando aplicável, pela atualização das figuras e da documentação.
 
-6) Depois de fazer os diagramas no umbrello vá no menu "Arquivo", selecione "Exportar diagramas como imagens", selecione "Todos diagramas", e então pressione ok.
-Em "Pasta onde salvar os diagramas" selecione a pasta "3-Execucao-ModelosDeEngenharia/lyx/imagens".
-Em tipo de imagem selecione: imagem/png.
-Em resolução selecione: 150dpi ou 300dpi
-
-Com isso teremos todas as imagens salvas no diretório de imagens e com boa resolução.
-As imagens serão recarregadas no lyx automaticamente pois o lyx não armazena imagens, ele armazena links para as imagens.
-
-7)
-Não é para capturar as imagens dos diagramas usando "pring screen" pois ficam com baixa qualidade.
-Lembre-se disso. Imagens devem ser exportadas. Evite captura de tela.
-
-8) Se tiver dúvidas?
-
-- Tem muitos vídeos na internet sobre UML.
-- Temos livros específicos de UML na biblioteca.
-- Nas provas e no material de aula tem diversos exemplos.
-- Nos projetos tem diversos exemplos.
-- Na mesma pasta irá encontrar alguns exemplos de arquivos de projeto.
-- Procure o professor.
+6. VERIFICAÇÃO E LIMITAÇÕES
+Os arquivos foram conferidos quanto à estrutura @startuml / @enduml e à ausência de dependências externas de estilo. As alterações da aba Sobre foram baseadas no MainWindow.h e MainWindow.cpp da versão preparada para a etapa 3. A nova renderização dos diagramas alterados deve ser conferida no PlantUML antes de substituir as figuras do LyX. Não foram gerados novos arquivos XMI; o formato adotado é PlantUML, conforme os diagramas já desenvolvidos no projeto. Caso a disciplina exija especificamente Umbrello/XMI, confirme essa exigência com o professor.

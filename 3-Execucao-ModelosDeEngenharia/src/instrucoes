@@ -1,5 +1,31 @@
-Coloque aqui os arquivos fonte de seu programa, arquivos .h e .cpp.
+INSTRUÇÕES – ETAPA 3 – MODELOS DE ENGENHARIA
 
-Não coloque aqui arquivos de teste; os arquivos para testar o programa devem estar no diretório test.
+1. Código-fonte
+Os arquivos .h e .cpp estão organizados nas pastas include, src e gui. Os arquivos de testes devem permanecer no diretório ../test, separado do código-fonte. Os dados CSV utilizados no caso de referência estão em data.
 
-Não adicione nos arquivos do git os diretórios html e/ou latex gerados pelo Doxygen;
+2. Compilação e execução (Windows / PowerShell)
+Pré-requisitos: MSYS2 UCRT64, compilador GCC com C++17, CMake, Ninja, Qt 6 Widgets e Gnuplot para os gráficos.
+Abra o terminal nesta pasta (3-Execucao-ModelosDeEngenharia/src). Use uma pasta de build diferente da implementação principal. Feche os executáveis antes de recompilar.
+
+$env:PATH = "C:\msys64\ucrt64\bin;C:\msys64\usr\bin;$env:PATH"
+$build = "D:\build_sjop_etapa3"
+cmake -S . -B $build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="C:/msys64/ucrt64"
+cmake --build $build
+
+Após confirmar que a compilação foi concluída com sucesso, execute a interface gráfica:
+& "$build\simulador_gui.exe"
+
+Para executar a versão em linha de comando:
+& "$build\simulador_cli.exe"
+
+Mantenha o terminal nesta pasta durante a execução para que os caminhos relativos de data e output funcionem. Se o computador não possuir a unidade D:, escolha outro diretório de build, sem reutilizar o build do software principal.
+
+3. Documentação do código-fonte
+Com o Doxygen instalado e disponível no PATH, execute nesta pasta:
+doxygen Doxyfile
+Start-Process .\html\index.html
+
+O Doxygen gera a documentação HTML a partir dos arquivos existentes. A configuração não altera os algoritmos e não substitui os manuais do usuário e do desenvolvedor. Não adicione ao Git os diretórios html ou latex gerados automaticamente.
+
+4. Controle de versão
+Esta pasta é uma cópia documental da implementação principal. Ao atualizar o software, mantenha a cópia sincronizada. Não inclua executáveis, arquivos de build, resultados gerados automaticamente ou dependências compiladas no Git.

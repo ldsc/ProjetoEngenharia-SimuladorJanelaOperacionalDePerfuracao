@@ -1,0 +1,26 @@
+@startuml 01_Visao_Geral_do_Funcionamento_do_Simulador
+' Visão geral do funcionamento do simulador (Figura 1.1 do relatório)
+' Estilo próprio dos diagramas iniciais (Capítulos 1 e 2).
+left to right direction
+skinparam dpi 150
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam roundcorner 15
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowColor #181818
+
+title Visão Geral do Funcionamento do Simulador
+
+rectangle "<b>1. DADOS DE ENTRADA</b>\n\n- Profundidade das camadas (m)\n- Perfil sônico Δt (µs/ft)\n- Tipo das camadas\n  (água, sedimento, formação)\n- Parâmetros petrofísicos\n- Parâmetros geomecânicos\n- Parâmetros de ECD (MW, ΔPf, H)\n\n<i>arquivos CSV ou interface</i>" as Entrada #D9EAF7
+
+rectangle "<b>2. PROCESSAMENTO</b>\n\n- Porosidade (Wyllie)\n- Densidade bulk\n- Tensão de sobrecarga (σv)\n- Tendência normal de compactação\n- Pressão de poro (Eaton)\n- Gradiente de poro (Gp)\n- Gradiente de fratura (Gf)" as Processamento #DDF1DF
+
+rectangle "<b>3. JANELA OPERACIONAL</b>\n\nGp < MW < Gf\nLargura: J = Gf − Gp\n\nAvaliação da ECD:\nECD = MW + ΔPf / (0,052·H)\nGp < ECD < Gf" as Janela #FFF4B8
+
+rectangle "<b>4. SAÍDAS E DIAGNÓSTICO</b>\n\n- Tabela de resultados por camada\n- Classificação da ECD:\n  dentro da janela,\n  risco de influxo (kick) ou\n  risco de fratura/perdas\n- Exportação CSV\n- Sete gráficos técnicos (Gnuplot)\n- Visualização na interface Qt" as Saida #E8E0F7
+
+Entrada --> Processamento
+Processamento --> Janela
+Janela --> Saida
+@enduml

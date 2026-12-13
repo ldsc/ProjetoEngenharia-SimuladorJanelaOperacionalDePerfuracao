@@ -1,5 +1,55 @@
-Neste diretório irá encontar os arquivos da versão, incluindo os subdiretórios:
-doc - documentação
-src - códigos
-test- testes dos códigos com arquivos de entrada e saída
-uml - diagramas uml
+SIMULADOR DE JANELA OPERACIONAL DE PERFURAÇÃO (SJOP)
+
+Versão: 1.0
+
+Autores: Arthur Versiani Gomes da Silva e Augusto Caio Rotte Fernandes Oliveira.
+
+Professor: André Duarte Bueno.
+
+Instituição: UENF/LENEP.
+
+Disciplina: Projeto de Software Aplicado à Engenharia.
+
+
+1. OBJETIVO DO DIRETÓRIO
+
+Este diretório reúne os arquivos referentes à etapa de modelagem de engenharia do Simulador de Janela Operacional de Perfuração, contemplando a documentação técnica, os modelos matemáticos e computacionais, o código-fonte, os testes e os diagramas UML.
+
+
+2. ORGANIZAÇÃO DOS SUBDIRETÓRIOS
+
+lyx — Documentação de modelagem de engenharia, incluindo a concepção, os requisitos funcionais e não funcionais, a elaboração, a análise orientada a objetos, o projeto do sistema, o projeto orientado a objetos e a lista de funcionalidades.
+
+src — Código-fonte do simulador desenvolvido em C++17, incluindo os arquivos de declaração (.h), implementação (.cpp), interface gráfica em Qt 6, dados de entrada e configurações de compilação.
+
+test — Diretório destinado à execução dos cinco casos de teste computacionais, incluindo o programa executável, os arquivos necessários à execução, as instruções de utilização e os registros dos resultados.
+
+uml — Arquivos-fonte dos 14 diagramas desenvolvidos em PlantUML, representando a estrutura, o comportamento, a arquitetura e os fluxos de processamento do software.
+
+
+3. TECNOLOGIAS UTILIZADAS
+
+- Linguagem C++17.
+- Programação Orientada a Objetos.
+- Unified Modeling Language (UML).
+- PlantUML.
+- Qt 6.
+- Gnuplot.
+- Visual Studio Code.
+- MSYS2.
+- CMake e Ninja.
+- Doxygen.
+- LyX e LaTeX.
+- Git e GitHub.
+
+
+4. REPOSITÓRIO DO PROJETO
+
+https://github.com/ldsc/ProjetoEngenharia-SimuladorJanelaOperacionalDePerfuracao
+
+
+5. CONSIDERAÇÕES FINAIS
+
+Os arquivos deste diretório estabelecem a integração entre a fundamentação teórica, os modelos matemáticos de Engenharia de Poços, a modelagem orientada a objetos e a implementação computacional do simulador.
+
+O software possui finalidade acadêmica e foi desenvolvido como parte das atividades da disciplina de Projeto de Software Aplicado à Engenharia da UENF/LENEP.

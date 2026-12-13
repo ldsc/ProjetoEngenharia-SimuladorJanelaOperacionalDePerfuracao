@@ -1,13 +1,89 @@
-Coloque aqui:
-- Uma cópia do programa executável
-- Uma cópia de todos os arquivos necessários para rodar o programa
-A ideia é que o usuário, lê a documentação de como usar o software e então executa os testes neste diretório;
-Note que ele vai testar o programa sem ler nada relacionado a como o software foi desenvolvido;
-ele age como usuário e não como desenvolvedor;
-Se gostar do programa e quiser melhorar o mesmo, então vai ler a documentação de desenvolvedor e fazer as modificações que achar pertinente.
+SIMULADOR DE JANELA OPERACIONAL DE PERFURAÇÃO (SJOP)
 
-Enfim, tenha em mente que ele pode atuar de duas formas:
-- Apenas Usuário
-- Usuário e Desenvolvedor.
+Versão: 1.0
 
-Neste diretório test as instruções para o usuário final, sem detalhes de desenvolvedor.
+Autores: Arthur Versiani Gomes da Silva e Augusto Caio Rotte Fernandes Oliveira.
+
+Professor: André Duarte Bueno.
+
+Instituição: UENF/LENEP.
+
+Disciplina: Projeto de Software Aplicado à Engenharia.
+
+
+1. OBJETIVO DO DIRETÓRIO
+
+Este diretório destina-se à execução dos testes computacionais do Simulador de Janela Operacional de Perfuração, permitindo ao usuário verificar o funcionamento das principais funcionalidades do software sem a necessidade de modificar ou consultar o código-fonte.
+
+
+2. ARQUIVOS NECESSÁRIOS
+
+O diretório deverá conter:
+
+- Programa executável do simulador;
+- Bibliotecas necessárias à execução da interface gráfica;
+- Arquivos CSV contendo os dados do poço;
+- Arquivo CSV contendo os parâmetros de simulação;
+- Arquivos e recursos necessários à geração dos gráficos;
+- Instruções para execução dos testes;
+- Registros dos resultados esperados e obtidos.
+
+
+3. EXECUÇÃO DO SOFTWARE
+
+Para executar o software, o usuário deverá iniciar o programa disponibilizado neste diretório e realizar os seguintes procedimentos:
+
+- Acessar a aba Dados do Poço;
+- Carregar o arquivo CSV contendo os dados do poço;
+- Acessar a aba Parâmetros e carregar os parâmetros de simulação;
+- Acessar a aba ECD e informar os parâmetros operacionais;
+- Executar a simulação;
+- Consultar os resultados calculados;
+- Gerar e visualizar os gráficos;
+- Exportar os resultados em formato CSV, quando necessário.
+
+
+4. TESTES COMPUTACIONAIS
+
+Serão considerados cinco casos de teste para verificar o funcionamento do software:
+
+Teste 01 — Carregamento e validação dos dados de entrada.
+
+Verificação da leitura dos arquivos CSV, da quantidade de camadas e da profundidade máxima do poço.
+
+Teste 02 — Modelo petrofísico.
+
+Verificação dos resultados de porosidade e densidade bulk das formações.
+
+Teste 03 — Modelos de geopressões e fratura.
+
+Verificação dos resultados de tensão de sobrecarga, pressão de poro, gradiente de pressão de poro e gradiente de fratura.
+
+Teste 04 — Janela operacional e ECD.
+
+Verificação dos limites da janela operacional, do cálculo da densidade equivalente de circulação e da classificação das condições operacionais.
+
+Teste 05 — Integração das funcionalidades.
+
+Verificação da execução completa do simulador, da apresentação dos resultados, da geração dos gráficos e da exportação dos arquivos CSV.
+
+
+5. CRITÉRIOS DE AVALIAÇÃO
+
+Os testes deverão considerar:
+
+- Dados de entrada utilizados;
+- Procedimentos de execução;
+- Resultados esperados;
+- Resultados obtidos;
+- Consistência física e dimensional;
+- Conformidade dos resultados.
+
+
+6. CONSIDERAÇÕES FINAIS
+
+Os testes têm como objetivo verificar a implementação dos modelos matemáticos e o funcionamento integrado das funcionalidades do software.
+
+O Simulador de Janela Operacional de Perfuração possui finalidade acadêmica, não substituindo ferramentas comerciais certificadas ou procedimentos industriais de planejamento e execução de operações de perfuração.
+
+O código-fonte e a documentação técnica destinada aos desenvolvedores encontram-se nos demais diretórios do projeto.

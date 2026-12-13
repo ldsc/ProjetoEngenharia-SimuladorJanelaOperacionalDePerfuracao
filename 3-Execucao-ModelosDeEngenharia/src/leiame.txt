@@ -1,6 +1,20 @@
+SIMULADOR DE JANELA OPERACIONAL DE PERFURAÇÃO (SJOP) – VERSÃO 1.0
+UENF / CCT / LENEP – Projeto de Software Aplicado à Engenharia
+Autores: Arthur Versiani Gomes da Silva e Augusto Caio Rotte Fernandes Oliveira
+Professor: André Duarte Bueno
 
-Colocar aqui códigos desenvolvidos, arquivos .hy .cpp.
+Este diretório reúne os arquivos-fonte associados à etapa 3 – Modelos de Engenharia. A implementação principal do projeto é mantida no diretório ../../ProjetoEngenharia-SimuladorJanelaOperacionalDePerfuracao_Inicial.
 
-Aqui não entram arquivos usados em testes;
-Arquivos usados para testar o funcionamento do programa ficam no diretório test.
+ORGANIZAÇÃO
+include/ – declarações das classes do núcleo do simulador (.h).
+src/ – implementações dos modelos e controle da simulação (.cpp); main.cpp e main_gui.cpp são pontos de entrada distintos.
+gui/ – declaração e implementação da interface gráfica Qt 6, incluindo a aba Sobre.
+data/ – arquivos CSV de entrada do caso de referência.
+output/ – diretório destinado aos resultados e gráficos gerados.
+CMakeLists.txt – configuração original de compilação em C++17.
+Doxyfile – configuração da documentação automática do código-fonte.
+README.md e instrucoes – orientações de compilação, execução e documentação.
 
+Os arquivos de teste devem ser armazenados em ../test; os diagramas UML em ../uml e a documentação de engenharia em ../lyx. Os diretórios html e latex produzidos pelo Doxygen não devem ser adicionados ao Git.
+
+A cópia deve permanecer consistente com a implementação principal. Não é uma segunda versão independente. O software tem finalidade acadêmica.

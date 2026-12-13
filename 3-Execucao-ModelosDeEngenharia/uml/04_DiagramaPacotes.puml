@@ -1,0 +1,87 @@
+@startuml 04_DiagramaPacotes
+' Diagrama de assuntos/pacotes (Figura 2.1 do relatório)
+' Estilo próprio dos diagramas iniciais (Capítulos 1 e 2).
+'
+' Convenção UML: a seta tracejada A ..> B é uma DEPENDÊNCIA ("A utiliza B").
+' Os dados percorrem o sentido oposto (Dados do Poço -> ... -> Resultados).
+skinparam dpi 150
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowColor #181818
+skinparam ArrowFontSize 12
+skinparam nodesep 40
+skinparam ranksep 45
+skinparam packageStyle folder
+skinparam package {
+  BackgroundColor #FFF2CC
+  BorderColor #8A7A00
+  FontColor black
+}
+skinparam class {
+  BackgroundColor #F1F1F1
+  BorderColor #181818
+}
+skinparam note {
+  BackgroundColor #FFF8E1
+  BorderColor #C9A227
+  FontSize 12
+}
+hide members
+hide circle
+
+title Diagrama de Assuntos / Pacotes
+
+package "Resultados" as PkgResultados {
+  class "Resultados" as CResultados
+}
+
+package "ECD" as PkgECD {
+  class "CalculadoraECD" as CECD
+}
+
+package "Janela Operacional" as PkgJanela {
+  class "JanelaOperacional" as CJanela
+}
+
+package "Gradiente de Fratura" as PkgFratura {
+  class "ModeloFratura" as CFratura
+}
+
+package "Geopressões" as PkgGeo {
+  class "ModeloGeopressoes" as CGeo
+}
+
+package "Petrofísica" as PkgPetro {
+  class "ModeloPetrofisico" as CPetro
+}
+
+package "Dados do Poço" as PkgDados {
+  class "Poco" as CPoco
+  class "Camada" as CCamada
+  class "ParametrosSimulacao" as CParametros
+}
+
+PkgResultados ..> PkgJanela : organiza as janelas
+PkgResultados ..> PkgECD : organiza a ECD
+PkgResultados ..> PkgDados : exporta dados\npor camada
+PkgECD ..> PkgJanela : compara com a janela
+PkgJanela ..> PkgGeo : utiliza Gp
+PkgJanela ..> PkgFratura : utiliza Gf
+PkgFratura ..> PkgGeo : utiliza σv e Pp
+PkgFratura ..> PkgDados : utiliza ν\n(coef. de Poisson)
+PkgGeo ..> PkgPetro : utiliza ρb
+PkgGeo ..> PkgDados : utiliza camadas\ne parâmetros
+PkgPetro ..> PkgDados : utiliza Δt\ne parâmetros
+
+note as N1
+  <b>Leitura das setas</b>
+  A ..> B: o pacote A <b>depende</b> do pacote B (A utiliza B).
+  O fluxo de dados segue o sentido oposto:
+  Dados do Poço → Petrofísica → Geopressões →
+  Gradiente de Fratura → Janela Operacional → ECD → Resultados.
+  A classe SimuladorJanelaOperacional coordena a execução
+  dos pacotes (Capítulo 3).
+end note
+@enduml
