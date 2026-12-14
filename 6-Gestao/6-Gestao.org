@@ -1,12 +1,93 @@
-A ideia é que o usuário entre primeiro aqui e tenha acesso a documentação básica de Uso do software;
+#+TITLE: Gestão do projeto — Simulador de Janela Operacional de Perfuração (SJOP)
+#+AUTHOR: Arthur Versiani Gomes da Silva e Augusto Caio Rotte Fernandes Oliveira
+#+LANGUAGE: pt_BR
+#+DATE: 14/12/2026
 
-Arquivos e diretórios:
-=======================
+* Identificação e objetivo
+- Instituição: UENF / LENEP
+- Disciplina: Projeto de Software Aplicado à Engenharia (LEP01449)
+- Professor: André Duarte Bueno
 
-ManualDoDesenvolvedor.pdf: 
-	Cópia do manual do desenvolvedor (como foi desenvolvido o software).
-ManualDoUsuario.pdf: 
-	Cópia do manual do usuário (como usar o software).
-ManualTecnico.pdf:
-	Cópia do manual técnico (detalhes técnicos, equações)	
-	
+O SJOP calcula os gradientes de pressão de poros (Gp) e de fratura
+(Gf) ao longo do poço. Na profundidade de interesse, o simulador
+compara a densidade equivalente de circulação (ECD) com esses limites
+para indicar se a condição simulada está dentro da janela operacional.
+
+* Organização do projeto
+A equipe organizou os documentos e o código por etapa. A numeração
+abaixo acompanha os diretórios do repositório.
+
+| Etapa | Atividade         | Registro principal                              |
+|-------+-------------------+-------------------------------------------------|
+|     0 | Proposta          | Problema de engenharia e escopo do simulador    |
+|     1 | Pré-projeto       | Objetivos, etapas e cronograma inicial          |
+|     2 | Projeto detalhado | Requisitos e planejamento do desenvolvimento    |
+|     3 | Modelagem         | Modelos de cálculo, diagramas UML e dados       |
+|     4 | Construção        | Código, testes e documentação das versões 1 e 2 |
+|     5 | Entrega           | Manuais, código-fonte e casos de teste          |
+|     6 | Gestão            | Histórico das versões e verificação da entrega  |
+
+* Histórico das versões
+** Versão 1.0 — Simulação individual
+A primeira versão processa um perfil de poço e os parâmetros de
+simulação. Os arquivos =resultados_completos.csv=, =resultados_janela.csv=
+e =resultado_ecd.csv= registram os cálculos por camada, os intervalos
+da janela e a classificação da ECD na profundidade analisada.
+
+** Versão 2.0 — Comparação de cenários
+A segunda versão mantém as três saídas anteriores e acrescenta a
+classe =ComparadorECD=. Com o arquivo =cenarios.csv=, o usuário pode
+comparar diferentes condições de circulação para o mesmo perfil.
+O arquivo =comparacao.csv= apresenta a ECD, as margens em relação a
+Gp e Gf e a classificação de cada cenário.
+
+* Verificação da entrega
+Em 14/12/2026, a compilação da versão 2.0 em Linux passou nos seis
+testes automatizados do CTest. Um teste reúne as verificações
+unitárias e os outros cinco comparam os quatro arquivos CSV de cada
+perfil com os resultados de referência em =test/esperado/=.
+
+| Teste | Perfil  | Posição da ECD no cenário de referência |
+|-------+---------+-----------------------------------------|
+|    01 | Abigail | Acima de Gf                             |
+|    02 | Arthur  | Abaixo de Gp                            |
+|    03 | Augusto | Entre Gp e Gf                           |
+|    04 | Fellip  | Abaixo de Gp                            |
+|    05 | Laysla  | Abaixo de Gp                            |
+
+Os cinco perfis usam a mesma ECD de referência, de 15,274236 lb/gal.
+Os limites variam com o perfil. No teste 03, por exemplo, Gp é
+14,608955 lb/gal e Gf é 15,568016 lb/gal. A ECD fica dentro da janela,
+com margem de 0,293780 lb/gal até o limite superior.
+
+A aprovação nos testes indica que o programa reproduziu os resultados
+esperados, inclusive nos casos em que a ECD ficou fora da janela.
+Os testes também verificam se o programa rejeita um lote com perda
+de pressão negativa sem gerar o arquivo de comparação.
+
+** Como repetir a verificação
+Na pasta =5-Entrega-PosVenda/src/=, com CMake 3.20 ou superior e um
+compilador C++17, execute os comandos abaixo.
+
+#+begin_src sh
+cmake -S . -B build
+cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure
+#+end_src
+
+** Pendências de verificação
+- [ ] Executar os cinco casos no Windows com =test/Executar.bat= e
+  comparar as saídas com os arquivos de referência.
+- [ ] Conferir na interface gráfica se o perfil do teste 03 apresenta
+  a mesma classificação obtida na linha de comando.
+
+* Controle de alterações e manutenção
+Para cada alteração, registrar no Git o motivo da mudança e os
+arquivos afetados. Repetir os testes antes de atualizar a entrega.
+Se um resultado mudar, conferir os dados de entrada, as unidades e
+as equações antes de substituir os arquivos de referência.
+
+Atualizar o manual correspondente ao tipo de alteração.
+- [[file:../5-Entrega-PosVenda/ManualDoUsuario.pdf][Manual do Usuário]] — instalação, execução e leitura dos resultados.
+- [[file:../5-Entrega-PosVenda/ManualTecnico.pdf][Manual Técnico]] — equações, unidades e hipóteses dos modelos.
+- [[file:../5-Entrega-PosVenda/ManualDoDesenvolvedor.pdf][Manual do Desenvolvedor]] — classes, implementação e compilação.
