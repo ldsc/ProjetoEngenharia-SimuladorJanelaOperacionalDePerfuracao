@@ -1,395 +1,163 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
-"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<!DOCTYPE html>
+<html lang="pt-BR">
 <head>
-<!-- 2023-12-25 seg 08:55 -->
-<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>ProjetoEngenharia-Titulo</title>
-<meta name="author" content="&lt;André Duarte Bueno&gt;" />
-<meta name="generator" content="Org Mode" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulador de Janela Operacional de Perfuração (SJOP)</title>
 <style>
-  #content { max-width: 60em; margin: auto; }
-  .title  { text-align: center;
-             margin-bottom: .2em; }
-  .subtitle { text-align: center;
-              font-size: medium;
-              font-weight: bold;
-              margin-top:0; }
-  .todo   { font-family: monospace; color: red; }
-  .done   { font-family: monospace; color: green; }
-  .priority { font-family: monospace; color: orange; }
-  .tag    { background-color: #eee; font-family: monospace;
-            padding: 2px; font-size: 80%; font-weight: normal; }
-  .timestamp { color: #bebebe; }
-  .timestamp-kwd { color: #5f9ea0; }
-  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
-  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
-  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
-  .underline { text-decoration: underline; }
-  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
-  p.verse { margin-left: 3%; }
-  pre {
-    border: 1px solid #e6e6e6;
-    border-radius: 3px;
-    background-color: #f2f2f2;
-    padding: 8pt;
-    font-family: monospace;
-    overflow: auto;
-    margin: 1.2em;
-  }
-  pre.src {
-    position: relative;
-    overflow: auto;
-  }
-  pre.src:before {
-    display: none;
-    position: absolute;
-    top: -8px;
-    right: 12px;
-    padding: 3px;
-    color: #555;
-    background-color: #f2f2f299;
-  }
-  pre.src:hover:before { display: inline; margin-top: 14px;}
-  /* Languages per Org manual */
-  pre.src-asymptote:before { content: 'Asymptote'; }
-  pre.src-awk:before { content: 'Awk'; }
-  pre.src-authinfo::before { content: 'Authinfo'; }
-  pre.src-C:before { content: 'C'; }
-  /* pre.src-C++ doesn't work in CSS */
-  pre.src-clojure:before { content: 'Clojure'; }
-  pre.src-css:before { content: 'CSS'; }
-  pre.src-D:before { content: 'D'; }
-  pre.src-ditaa:before { content: 'ditaa'; }
-  pre.src-dot:before { content: 'Graphviz'; }
-  pre.src-calc:before { content: 'Emacs Calc'; }
-  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
-  pre.src-fortran:before { content: 'Fortran'; }
-  pre.src-gnuplot:before { content: 'gnuplot'; }
-  pre.src-haskell:before { content: 'Haskell'; }
-  pre.src-hledger:before { content: 'hledger'; }
-  pre.src-java:before { content: 'Java'; }
-  pre.src-js:before { content: 'Javascript'; }
-  pre.src-latex:before { content: 'LaTeX'; }
-  pre.src-ledger:before { content: 'Ledger'; }
-  pre.src-lisp:before { content: 'Lisp'; }
-  pre.src-lilypond:before { content: 'Lilypond'; }
-  pre.src-lua:before { content: 'Lua'; }
-  pre.src-matlab:before { content: 'MATLAB'; }
-  pre.src-mscgen:before { content: 'Mscgen'; }
-  pre.src-ocaml:before { content: 'Objective Caml'; }
-  pre.src-octave:before { content: 'Octave'; }
-  pre.src-org:before { content: 'Org mode'; }
-  pre.src-oz:before { content: 'OZ'; }
-  pre.src-plantuml:before { content: 'Plantuml'; }
-  pre.src-processing:before { content: 'Processing.js'; }
-  pre.src-python:before { content: 'Python'; }
-  pre.src-R:before { content: 'R'; }
-  pre.src-ruby:before { content: 'Ruby'; }
-  pre.src-sass:before { content: 'Sass'; }
-  pre.src-scheme:before { content: 'Scheme'; }
-  pre.src-screen:before { content: 'Gnu Screen'; }
-  pre.src-sed:before { content: 'Sed'; }
-  pre.src-sh:before { content: 'shell'; }
-  pre.src-sql:before { content: 'SQL'; }
-  pre.src-sqlite:before { content: 'SQLite'; }
-  /* additional languages in org.el's org-babel-load-languages alist */
-  pre.src-forth:before { content: 'Forth'; }
-  pre.src-io:before { content: 'IO'; }
-  pre.src-J:before { content: 'J'; }
-  pre.src-makefile:before { content: 'Makefile'; }
-  pre.src-maxima:before { content: 'Maxima'; }
-  pre.src-perl:before { content: 'Perl'; }
-  pre.src-picolisp:before { content: 'Pico Lisp'; }
-  pre.src-scala:before { content: 'Scala'; }
-  pre.src-shell:before { content: 'Shell Script'; }
-  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
-  /* additional language identifiers per "defun org-babel-execute"
-       in ob-*.el */
-  pre.src-cpp:before  { content: 'C++'; }
-  pre.src-abc:before  { content: 'ABC'; }
-  pre.src-coq:before  { content: 'Coq'; }
-  pre.src-groovy:before  { content: 'Groovy'; }
-  /* additional language identifiers from org-babel-shell-names in
-     ob-shell.el: ob-shell is the only babel language using a lambda to put
-     the execution function name together. */
-  pre.src-bash:before  { content: 'bash'; }
-  pre.src-csh:before  { content: 'csh'; }
-  pre.src-ash:before  { content: 'ash'; }
-  pre.src-dash:before  { content: 'dash'; }
-  pre.src-ksh:before  { content: 'ksh'; }
-  pre.src-mksh:before  { content: 'mksh'; }
-  pre.src-posh:before  { content: 'posh'; }
-  /* Additional Emacs modes also supported by the LaTeX listings package */
-  pre.src-ada:before { content: 'Ada'; }
-  pre.src-asm:before { content: 'Assembler'; }
-  pre.src-caml:before { content: 'Caml'; }
-  pre.src-delphi:before { content: 'Delphi'; }
-  pre.src-html:before { content: 'HTML'; }
-  pre.src-idl:before { content: 'IDL'; }
-  pre.src-mercury:before { content: 'Mercury'; }
-  pre.src-metapost:before { content: 'MetaPost'; }
-  pre.src-modula-2:before { content: 'Modula-2'; }
-  pre.src-pascal:before { content: 'Pascal'; }
-  pre.src-ps:before { content: 'PostScript'; }
-  pre.src-prolog:before { content: 'Prolog'; }
-  pre.src-simula:before { content: 'Simula'; }
-  pre.src-tcl:before { content: 'tcl'; }
-  pre.src-tex:before { content: 'TeX'; }
-  pre.src-plain-tex:before { content: 'Plain TeX'; }
-  pre.src-verilog:before { content: 'Verilog'; }
-  pre.src-vhdl:before { content: 'VHDL'; }
-  pre.src-xml:before { content: 'XML'; }
-  pre.src-nxml:before { content: 'XML'; }
-  /* add a generic configuration mode; LaTeX export needs an additional
-     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
-  pre.src-conf:before { content: 'Configuration File'; }
-
-  table { border-collapse:collapse; }
-  caption.t-above { caption-side: top; }
-  caption.t-bottom { caption-side: bottom; }
-  td, th { vertical-align:top;  }
-  th.org-right  { text-align: center;  }
-  th.org-left   { text-align: center;   }
-  th.org-center { text-align: center; }
-  td.org-right  { text-align: right;  }
-  td.org-left   { text-align: left;   }
-  td.org-center { text-align: center; }
-  dt { font-weight: bold; }
-  .footpara { display: inline; }
-  .footdef  { margin-bottom: 1em; }
-  .figure { padding: 1em; }
-  .figure p { text-align: center; }
-  .equation-container {
-    display: table;
-    text-align: center;
-    width: 100%;
-  }
-  .equation {
-    vertical-align: middle;
-  }
-  .equation-label {
-    display: table-cell;
-    text-align: right;
-    vertical-align: middle;
-  }
-  .inlinetask {
-    padding: 10px;
-    border: 2px solid gray;
-    margin: 10px;
-    background: #ffffcc;
-  }
-  #org-div-home-and-up
-   { text-align: right; font-size: 70%; white-space: nowrap; }
-  textarea { overflow-x: auto; }
-  .linenr { font-size: smaller }
-  .code-highlighted { background-color: #ffff00; }
-  .org-info-js_info-navigation { border-style: none; }
-  #org-info-js_console-label
-    { font-size: 10px; font-weight: bold; white-space: nowrap; }
-  .org-info-js_search-highlight
-    { background-color: #ffff00; color: #000000; font-weight: bold; }
-  .org-svg { }
+body{max-width:850px;padding:1rem 5vw 4rem;margin:auto;color:#20354a;font:17px/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+h1,h2{line-height:1.3}h1{font-size:1.45rem;border-bottom:1px solid #cddae1;padding-bottom:.4rem;margin-top:1.8em}h2{font-size:1.16rem}
+a{color:#075e85;text-underline-offset:3px}li{margin:.3rem 0}header{font-size:1.65rem;font-weight:700;color:#075e67}
+nav{background:#f1f6f8;padding:1px 1em 1em;margin-top:1em}nav h1{margin-top:.6em}
 </style>
 </head>
 <body>
-<div id="content" class="content">
-<h1 class="title">ProjetoEngenharia-Titulo</h1>
-<div id="table-of-contents" role="doc-toc">
-<h2>Table of Contents</h2>
-<div id="text-table-of-contents" role="doc-toc">
+<header>Simulador de Janela Operacional de Perfuração (SJOP)</header>
+<nav><h1 id="table-of-contents">Table of Contents</h1>
+<ol type="1">
+<li><a href="#orga63642c">Nome do Desafio Tecnológico</a>
+<ol type="1">
+<li><a href="#org2ebec41">Determinação da janela operacional de perfuração e avaliação da densidade equivalente de circulação</a></li>
+<li><a href="#org855260d">Documentos relacionados ao desafio tecnológico</a></li>
+</ol></li>
+<li><a href="#org8132f6f">Nome do Software (ou Biblioteca):</a></li>
+<li><a href="#org72ffa40">Resumo e/ou informação extra:</a></li>
+<li><a href="#org10111d4">Versão:</a></li>
+<li><a href="#orgf581e60">Data:</a></li>
+<li><a href="#org50824d1">Autor de Contato:</a></li>
+<li><a href="#orgdcfbf20">Lista dos Autores:</a></li>
+<li><a href="#org3e9046d">Áreas de pesquisa vinculadas:</a></li>
+<li><a href="#org3a88e7c">Vinculo com:</a></li>
+<li><a href="#orgbece9a4">Paradigmas:</a></li>
+<li><a href="#orgdcc4e41">Tipo de Interface:</a></li>
+<li><a href="#org5edb591">Plataformas Suportadas:</a></li>
+<li><a href="#orgb633128">Linguagens Utilizadas:</a></li>
+<li><a href="#org22706d5">Bibliotecas Utilizadas (dependências):</a></li>
+<li><a href="#orga7939eb">Softwares utilizados (dependências)</a></li>
+<li><a href="#orga5804b1">Tipo de Licença:</a></li>
+<li><a href="#orgf4e6c94">Novas Versões</a></li>
+<li><a href="#org3498266">Links:</a></li>
+<li><a href="#org7997b0d">Vinculo com:</a></li>
+<li><a href="#org1611c19">Links:</a></li>
+<li><a href="#org0b6cfa5">Todo</a>
+<ol type="1">
+<li><a href="#org1c7467e">Atividades a serem desenvolvidas</a></li>
+</ol></li>
+</ol>
+</nav>
+<main><h1 id="orga63642c">Nome do Desafio Tecnológico</h1>
+<h2 id="org2ebec41">Determinação da janela operacional de perfuração e avaliação da densidade equivalente de circulação</h2>
+<h2 id="org855260d">Documentos relacionados ao desafio tecnológico</h2>
 <ul>
-<li><a href="#orgb4e15be">1. Nome do Software (ou Biblioteca):</a></li>
-<li><a href="#org5e87b6c">2. Resumo e/ou informação extra:</a></li>
-<li><a href="#org76fb1b0">3. Versão:</a></li>
-<li><a href="#orgb7d96e3">4. Data:</a></li>
-<li><a href="#org1201437">5. Autor de Contato:</a></li>
-<li><a href="#orge1c9db6">6. Lista dos Autores:</a></li>
-<li><a href="#org755a627">7. Áreas de pesquisa vinculadas:</a></li>
-<li><a href="#org00bab4a">8. Vinculo com:</a></li>
-<li><a href="#org6ec2453">9. Paradigmas:</a></li>
-<li><a href="#org7c847a1">10. Tipo de Interface:</a></li>
-<li><a href="#orgd4895c2">11. Plataformas Suportadas:</a></li>
-<li><a href="#org681145c">12. Linguagens Utilizadas:</a></li>
-<li><a href="#org1de4efb">13. Bibliotecas Utilizadas (dependências):</a></li>
-<li><a href="#org78c60a6">14. Softwares utilizados (dependências)</a></li>
-<li><a href="#org8c249e5">15. Tipo de Licença:</a></li>
-<li><a href="#org8f1db06">16. Novas Versões</a></li>
-<li><a href="#org0726904">17. Links:</a></li>
+<li><a href="5-Entrega-PosVenda/ManualTecnico.pdf">Manual Técnico</a> — modelos e equações da janela operacional.</li>
+<li><a href="5-Entrega-PosVenda/ManualDoUsuario.pdf">Manual do Usuário</a> — dados de entrada, simulação e interpretação dos resultados.</li>
+<li><a href="5-Entrega-PosVenda/ManualDoDesenvolvedor.pdf">Manual do Desenvolvedor</a> — arquitetura e implementação do simulador.</li>
 </ul>
-</div>
-</div>
-
-<div id="outline-container-orgb4e15be" class="outline-2">
-<h2 id="orgb4e15be"><span class="section-number-2">1.</span> Nome do Software (ou Biblioteca):</h2>
-<div class="outline-text-2" id="text-1">
-<ul class="org-ul">
-<li></li>
+<h1 id="org8132f6f">Nome do Software (ou Biblioteca):</h1>
+<ul>
+<li>Simulador de Janela Operacional de Perfuração (SJOP).</li>
 </ul>
-</div>
-</div>
-
-<div id="outline-container-org5e87b6c" class="outline-2">
-<h2 id="org5e87b6c"><span class="section-number-2">2.</span> Resumo e/ou informação extra:</h2>
-<div class="outline-text-2" id="text-2">
-<ul class="org-ul">
-<li></li>
+<h1 id="org72ffa40">Resumo e/ou informação extra:</h1>
+<ul>
+<li>O SJOP permite estudar como a janela operacional de perfuração varia com a profundidade. A partir de dados de poço em formato CSV, o simulador calcula os gradientes de pressão de poros e de fratura, que definem os limites inferior e superior da janela. Na profundidade escolhida, o usuário pode verificar se a densidade equivalente de circulação (ECD) está abaixo, dentro ou acima desse intervalo.</li>
+<li>A versão 1.0 analisa uma condição de circulação por vez. A versão 2.0 permite comparar, para o mesmo poço, diferentes valores de densidade do fluido e perda de carga. Para cada cenário, o simulador informa a ECD e a margem até cada limite da janela.</li>
 </ul>
-</div>
-</div>
-
-<div id="outline-container-org76fb1b0" class="outline-2">
-<h2 id="org76fb1b0"><span class="section-number-2">3.</span> Versão:</h2>
-<div class="outline-text-2" id="text-3">
-<ul class="org-ul">
-<li>1.0.</li>
+<h1 id="org10111d4">Versão:</h1>
+<ul>
+<li>2.0.</li>
 </ul>
-</div>
-</div>
-
-<div id="outline-container-orgb7d96e3" class="outline-2">
-<h2 id="orgb7d96e3"><span class="section-number-2">4.</span> Data:</h2>
-<div class="outline-text-2" id="text-4">
-<ul class="org-ul">
-<li>2024/2 - segundo semestre.</li>
+<h1 id="orgf581e60">Data:</h1>
+<ul>
+<li>Dezembro de 2026.</li>
 </ul>
-</div>
-</div>
-
-<div id="outline-container-org1201437" class="outline-2">
-<h2 id="org1201437"><span class="section-number-2">5.</span> Autor de Contato:</h2>
-<div class="outline-text-2" id="text-5">
-<ul class="org-ul">
-<li>André Duarte Bueno &lt;andreduartebueno@gmail.com&gt;</li>
+<h1 id="org50824d1">Autor de Contato:</h1>
+<ul>
+<li>Arthur Versiani Gomes da Silva <a href="mailto:arthursilva@lenep.uenf.br" class="email">arthursilva@lenep.uenf.br</a></li>
+<li>Augusto Caio Rotte Fernandes Oliveira <a href="mailto:augustooliveira@lenep.uenf.br" class="email">augustooliveira@lenep.uenf.br</a></li>
+<li>André Duarte Bueno <a href="mailto:andreduartebueno@gmail.com" class="email">andreduartebueno@gmail.com</a></li>
 </ul>
-</div>
-</div>
-
-<div id="outline-container-orge1c9db6" class="outline-2">
-<h2 id="orge1c9db6"><span class="section-number-2">6.</span> Lista dos Autores:</h2>
-<div class="outline-text-2" id="text-6">
-<ul class="org-ul">
-<li>&#x2026;</li>
-<li>André Duarte Bueno &lt;andreduartebueno@gmail.com&gt;</li>
+<h1 id="orgdcfbf20">Lista dos Autores:</h1>
+<ul>
+<li>Arthur Versiani Gomes da Silva <a href="mailto:arthursilva@lenep.uenf.br" class="email">arthursilva@lenep.uenf.br</a></li>
+<li>Augusto Caio Rotte Fernandes Oliveira <a href="mailto:augustooliveira@lenep.uenf.br" class="email">augustooliveira@lenep.uenf.br</a></li>
+<li>André Duarte Bueno <a href="mailto:andreduartebueno@gmail.com" class="email">andreduartebueno@gmail.com</a></li>
 </ul>
-</div>
-</div>
-
-<div id="outline-container-org755a627" class="outline-2">
-<h2 id="org755a627"><span class="section-number-2">7.</span> Áreas de pesquisa vinculadas:</h2>
-<div class="outline-text-2" id="text-7">
-<ul class="org-ul">
+<h1 id="org3e9046d">Áreas de pesquisa vinculadas:</h1>
+<ul>
 <li>Modelagem Matemática Computacional</li>
-<li>Engenharia de Reservatório</li>
-<li>&#x2026;</li>
+<li>Engenharia de Poço e Perfuração</li>
+<li>Geomecânica e Geopressões</li>
+<li>Petrofísica</li>
+<li>Hidráulica de Perfuração</li>
 </ul>
-</div>
-</div>
-
-<div id="outline-container-org00bab4a" class="outline-2">
-<h2 id="org00bab4a"><span class="section-number-2">8.</span> Vinculo com:</h2>
-<div class="outline-text-2" id="text-8">
-<ul class="org-ul">
+<h1 id="org3a88e7c">Vinculo com:</h1>
+<ul>
 <li><a href="https://sites.google.com/view/professorandreduartebueno/ensino/projeto-de-software-aplicado">Trabalho da disciplina Projeto de Software Aplicado à Engenharia</a>.</li>
+<li>A metodologia utilizada é descrita <a href="https://github.com/ldsc/LDSC-ProjetoEngenharia-0-Metodologia-Instrucoes-Etapas">aqui</a>.</li>
+<li>Uma lista de outros projetos desenvolvidos no LDSC é disponibilizado <a href="https://github.com/ldsc/LDSC-ProjetoEngenharia-0-Metodologia-Instrucoes-Etapas">aqui</a>.</li>
 </ul>
-</div>
-</div>
-
-<div id="outline-container-org6ec2453" class="outline-2">
-<h2 id="org6ec2453"><span class="section-number-2">9.</span> Paradigmas:</h2>
-<div class="outline-text-2" id="text-9">
-<ul class="org-ul">
+<h1 id="orgbece9a4">Paradigmas:</h1>
+<ul>
 <li>POO - Programação Orientada a Objeto (códigos em C++)</li>
 </ul>
-</div>
-</div>
-
-<div id="outline-container-org7c847a1" class="outline-2">
-<h2 id="org7c847a1"><span class="section-number-2">10.</span> Tipo de Interface:</h2>
-<div class="outline-text-2" id="text-10">
-<ul class="org-ul">
-<li>Terminal e gráfica (gnuplot).</li>
-<li>Qt?</li>
+<h1 id="orgdcc4e41">Tipo de Interface:</h1>
+<ul>
+<li>Terminal, com geração de gráficos pelo gnuplot.</li>
+<li>Interface gráfica opcional em Qt 6 Widgets.</li>
 </ul>
-</div>
-</div>
-
-<div id="outline-container-orgd4895c2" class="outline-2">
-<h2 id="orgd4895c2"><span class="section-number-2">11.</span> Plataformas Suportadas:</h2>
-<div class="outline-text-2" id="text-11">
-<ul class="org-ul">
-<li>Windows e GNU/Linux e Mac OS X (não testada).</li>
+<h1 id="org5edb591">Plataformas Suportadas:</h1>
+<ul>
+<li>GNU/Linux e Windows de 64 bits. Compilação e testes automatizados verificados em GNU/Linux.</li>
 </ul>
-</div>
-</div>
-
-<div id="outline-container-org681145c" class="outline-2">
-<h2 id="org681145c"><span class="section-number-2">12.</span> Linguagens Utilizadas:</h2>
-<div class="outline-text-2" id="text-12">
-<ul class="org-ul">
-<li>C++ 23.</li>
+<h1 id="orgb633128">Linguagens Utilizadas:</h1>
+<ul>
+<li>C++17.</li>
 </ul>
-</div>
-</div>
-
-<div id="outline-container-org1de4efb" class="outline-2">
-<h2 id="org1de4efb"><span class="section-number-2">13.</span> Bibliotecas Utilizadas (dependências):</h2>
-<div class="outline-text-2" id="text-13">
-<ul class="org-ul">
-<li>CGnuplot - <a href="https://github.com/ldsc/CGnuplot">https://github.com/ldsc/CGnuplot</a></li>
+<h1 id="org22706d5">Bibliotecas Utilizadas (dependências):</h1>
+<ul>
+<li>Biblioteca padrão do C++17, incluindo <code>std::filesystem</code>.</li>
+<li>Qt 6 Widgets (apenas para a interface gráfica) - <a href="https://www.qt.io/" class="uri">https://www.qt.io/</a>.</li>
 </ul>
-</div>
-</div>
-
-<div id="outline-container-org78c60a6" class="outline-2">
-<h2 id="org78c60a6"><span class="section-number-2">14.</span> Softwares utilizados (dependências)</h2>
-<div class="outline-text-2" id="text-14">
-<ul class="org-ul">
-<li>gnuplot <a href="http://www.gnuplot.info/">http://www.gnuplot.info/</a></li>
+<h1 id="orga7939eb">Softwares utilizados (dependências)</h1>
+<ul>
+<li>Compilador compatível com C++17 e CMake 3.20 ou superior para compilação.</li>
+<li>gnuplot <a href="http://www.gnuplot.info/" class="uri">http://www.gnuplot.info/</a> para geração dos gráficos.</li>
 </ul>
-</div>
-</div>
-
-<div id="outline-container-org8c249e5" class="outline-2">
-<h2 id="org8c249e5"><span class="section-number-2">15.</span> Tipo de Licença:</h2>
-<div class="outline-text-2" id="text-15">
-<ul class="org-ul">
-<li>GPL</li>
+<h1 id="orga5804b1">Tipo de Licença:</h1>
+<ul>
+<li>GNU General Public License, versão 3 (GPLv3).</li>
 </ul>
-</div>
-</div>
-<div id="outline-container-org8f1db06" class="outline-2">
-<h2 id="org8f1db06"><span class="section-number-2">16.</span> Novas Versões</h2>
-<div class="outline-text-2" id="text-16">
-<ul class="org-ul">
-<li>Entre em contato com o Prof. André Duarte Bueno
-andreduartebueno@gmail.com
-para que o mesmo gere um novo projeto no github do ldsc para que você (e sua equipe) possam trabalhar na nova versão.</li>
+<h1 id="orgf4e6c94">Novas Versões</h1>
+<ul>
+<li>Entre em contato com o Prof. André Duarte Bueno <a href="mailto:bueno@lenep.uenf.br" class="email">bueno@lenep.uenf.br</a> para que o mesmo gere um novo projeto no github do ldsc para que você (e sua equipe) possam trabalhar na nova versão.</li>
 <li>Se este projeto tem como número de versão 1.0 a nova versão deverá ser 2.0 e assim sucessivamente.</li>
 <li>Os nomes dos autores originais deve ser preservada na nova versão, ou seja, adicione a informação do número da versão, os nomes dos membros da nova equipe, mas jamais apague os nomes dos autores originais (isto seria plágio).</li>
 <li>Na descrição do projeto informe que trata-se de uma nova versão, que tem como base a versão anterior e DESTAQUE COM CLAREZA E OBJETIVIDADE QUAIS AS NOVIDADES DA NOVA VERSÃO.</li>
 </ul>
-</div>
-</div>
-
-<div id="outline-container-org0726904" class="outline-2">
-<h2 id="org0726904"><span class="section-number-2">17.</span> Links:</h2>
-<div class="outline-text-2" id="text-17">
-<ul class="org-ul">
+<h1 id="org3498266">Links:</h1>
+<ul>
 <li><a href="https://sites.google.com/view/professorandreduartebueno/">Site do Professor André Duarte Bueno</a>.</li>
 <li><a href="https://github.com/ldsc">Site do LDSC no github</a>.</li>
 <li><a href="https://uenf.br/cct/lenep">Site do LENEP</a>.</li>
-<li>.</li>
 </ul>
-</div>
-</div>
-</div>
-<div id="postamble" class="status">
-<p class="author">Author: &lt;André Duarte Bueno&gt;</p>
-<p class="date">Created: 2023-12-25 seg 08:55</p>
-<p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
-</div>
+<h1 id="org7997b0d">Vinculo com:</h1>
+<ul>
+<li>Em alguns casos a versão 1 foi desenvolvida utilizando a metodologia antiga. Nestes casos é necessário copiar os dados da nova versão para a versão antiga. De forma que as próximas versões devem usar a metodologia descrita <a href="https://github.com/ldsc/LDSC-ProjetoEngenharia-0-Metodologia-Instrucoes-Etapas">aqui</a>. Havendo dúvidas consulte o professor.</li>
+<li><a href="https://sites.google.com/view/professorandreduartebueno/ensino/projeto-de-software-aplicado">Trabalho da disciplina Projeto de Software Aplicado à Engenharia</a>.</li>
+<li>Uma lista de outros projetos desenvolvidos no LDSC é disponibilizado <a href="https://github.com/ldsc/LDSC-ProjetoEngenharia-0-Metodologia-Instrucoes-Etapas">aqui</a>.</li>
+</ul>
+<h1 id="org1611c19">Links:</h1>
+<ul>
+<li><a href="https://sites.google.com/view/professorandreduartebueno/">Site do Professor André Duarte Bueno</a>.</li>
+<li><a href="https://github.com/ldsc">Site do LDSC no github</a>.</li>
+<li><a href="https://uenf.br/cct/lenep">Site do LENEP</a>.</li>
+</ul>
+<h1 id="org0b6cfa5">Todo</h1>
+<h2 id="org1c7467e">TODO Atividades a serem desenvolvidas</h2>
+<ul>
+<li>Validar os cinco casos de teste no Windows e comparar os resultados com os arquivos de referência.</li>
+<li>Conferir se a interface gráfica e o terminal apresentam a mesma classificação da ECD para os mesmos dados de entrada.</li>
+</ul>
+</main>
 </body>
 </html>

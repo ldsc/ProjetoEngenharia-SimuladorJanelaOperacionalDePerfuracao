@@ -80,16 +80,17 @@
 
 # Autor de Contato:
 
+-   Arthur Versiani Gomes da Silva <arthursilva@lenep.uenf.br>
+-   Augusto Caio Rotte Fernandes Oliveira <augustooliveira@lenep.uenf.br>
 -   André Duarte Bueno <andreduartebueno@gmail.com>
--   Augusto Caio Rotte Fernandes Oliveira <contato.augustorotte@gmail.com>
 
 
 <a id="orgdcfbf20"></a>
 
 # Lista dos Autores:
 
--   Arthur Versiani Gomes da Silva
--   Augusto Caio Rotte Fernandes Oliveira
+-   Arthur Versiani Gomes da Silva <arthursilva@lenep.uenf.br>
+-   Augusto Caio Rotte Fernandes Oliveira <augustooliveira@lenep.uenf.br>
 -   André Duarte Bueno <andreduartebueno@gmail.com>
 
 

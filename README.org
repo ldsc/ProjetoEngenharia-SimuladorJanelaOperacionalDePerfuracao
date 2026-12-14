@@ -1,89 +1,167 @@
-#+TITLE: ProjetoEngenharia-Titulo
+#+TITLE: Simulador de Janela Operacional de Perfuração (SJOP)
+#+LANGUAGE: pt_BR
+#+OPTIONS: num:nil toc:2
 
 * Nome do Desafio Tecnológico
-** Coloque aqui o nome do desafio tecnológico
-** Coloque aqui link para documentos relacionados ao desafio tecnológico (links para detalhes do desafio)
+:PROPERTIES:
+:CUSTOM_ID: orga63642c
+:END:
+** Determinação da janela operacional de perfuração e avaliação da densidade equivalente de circulação
+:PROPERTIES:
+:CUSTOM_ID: org2ebec41
+:END:
+** Documentos relacionados ao desafio tecnológico
+:PROPERTIES:
+:CUSTOM_ID: org855260d
+:END:
+- [[file:5-Entrega-PosVenda/ManualTecnico.pdf][Manual Técnico]] --- modelos e equações da janela operacional.
+- [[file:5-Entrega-PosVenda/ManualDoUsuario.pdf][Manual do Usuário]] --- dados de entrada, simulação e interpretação dos resultados.
+- [[file:5-Entrega-PosVenda/ManualDoDesenvolvedor.pdf][Manual do Desenvolvedor]] --- arquitetura e implementação do simulador.
 
 * Nome do Software (ou Biblioteca):
-- Coloque aqui o nome do simulador desenvolvido.
+:PROPERTIES:
+:CUSTOM_ID: org8132f6f
+:END:
+- Simulador de Janela Operacional de Perfuração (SJOP).
 
 * Resumo e/ou informação extra:
--
+:PROPERTIES:
+:CUSTOM_ID: org72ffa40
+:END:
+- O SJOP permite estudar como a janela operacional de perfuração varia com a profundidade. A partir de dados de poço em formato CSV, o simulador calcula os gradientes de pressão de poros e de fratura, que definem os limites inferior e superior da janela. Na profundidade escolhida, o usuário pode verificar se a densidade equivalente de circulação (ECD) está abaixo, dentro ou acima desse intervalo.
+- A versão 1.0 analisa uma condição de circulação por vez. A versão 2.0 permite comparar, para o mesmo poço, diferentes valores de densidade do fluido e perda de carga. Para cada cenário, o simulador informa a ECD e a margem até cada limite da janela.
 
 * Versão:
-- 1.0 (Versão atual finalizada utilizando a nova metodologia).
+:PROPERTIES:
+:CUSTOM_ID: org10111d4
+:END:
+- 2.0.
 
 * Data:
-- 2025/1 - primeiro semestre.
+:PROPERTIES:
+:CUSTOM_ID: orgf581e60
+:END:
+- Dezembro de 2026.
 
 * Autor de Contato:
-- André Duarte Bueno <andreduartebueno@gmail.com>
-- Coloque aqui nome e contato do líder da equipe
+:PROPERTIES:
+:CUSTOM_ID: org50824d1
+:END:
+- Arthur Versiani Gomes da Silva [[mailto:arthursilva@lenep.uenf.br][arthursilva@lenep.uenf.br]]
+- Augusto Caio Rotte Fernandes Oliveira [[mailto:augustooliveira@lenep.uenf.br][augustooliveira@lenep.uenf.br]]
+- André Duarte Bueno [[mailto:andreduartebueno@gmail.com][andreduartebueno@gmail.com]]
 
 * Lista dos Autores:
-- ...
-- André Duarte Bueno <andreduartebueno@gmail.com>
+:PROPERTIES:
+:CUSTOM_ID: orgdcfbf20
+:END:
+- Arthur Versiani Gomes da Silva [[mailto:arthursilva@lenep.uenf.br][arthursilva@lenep.uenf.br]]
+- Augusto Caio Rotte Fernandes Oliveira [[mailto:augustooliveira@lenep.uenf.br][augustooliveira@lenep.uenf.br]]
+- André Duarte Bueno [[mailto:andreduartebueno@gmail.com][andreduartebueno@gmail.com]]
 
 * Áreas de pesquisa vinculadas:
+:PROPERTIES:
+:CUSTOM_ID: org3e9046d
+:END:
 - Modelagem Matemática Computacional
-- ...Engenharia de Reservatório?
-- ...Geofísica?
-- ...Petrofísica?
-- ...Geologia e geoquímica?
+- Engenharia de Poço e Perfuração
+- Geomecânica e Geopressões
+- Petrofísica
+- Hidráulica de Perfuração
+
+* Vinculo com:
+:PROPERTIES:
+:CUSTOM_ID: org3a88e7c
+:END:
+- [[https://sites.google.com/view/professorandreduartebueno/ensino/projeto-de-software-aplicado][Trabalho da disciplina Projeto de Software Aplicado à Engenharia]].
+- A metodologia utilizada é descrita [[https://github.com/ldsc/LDSC-ProjetoEngenharia-0-Metodologia-Instrucoes-Etapas][aqui]].
+- Uma lista de outros projetos desenvolvidos no LDSC é disponibilizado [[https://github.com/ldsc/LDSC-ProjetoEngenharia-0-Metodologia-Instrucoes-Etapas][aqui]].
 
 * Paradigmas:
+:PROPERTIES:
+:CUSTOM_ID: orgbece9a4
+:END:
 - POO - Programação Orientada a Objeto (códigos em C++)
 
 * Tipo de Interface:
-- Terminal e gráfica (gnuplot).
-- Qt? [opcional/Em desenvolvimento (v0.4)]
+:PROPERTIES:
+:CUSTOM_ID: orgdcc4e41
+:END:
+- Terminal, com geração de gráficos pelo gnuplot.
+- Interface gráfica opcional em Qt 6 Widgets.
 
 * Plataformas Suportadas:
-- Windows e GNU/Linux e Mac OS X (não testada).
+:PROPERTIES:
+:CUSTOM_ID: org5edb591
+:END:
+- GNU/Linux e Windows de 64 bits. Compilação e testes automatizados verificados em GNU/Linux.
 
 * Linguagens Utilizadas:
-- C++.
+:PROPERTIES:
+:CUSTOM_ID: orgb633128
+:END:
+- C++17.
 
 * Bibliotecas Utilizadas (dependências):
-- CGnuplot - https://github.com/ldsc/CGnuplot
-- QCustomPlot - https://www.qcustomplot.com/
-- ?
+:PROPERTIES:
+:CUSTOM_ID: org22706d5
+:END:
+- Biblioteca padrão do C++17, incluindo =std::filesystem=.
+- Qt 6 Widgets (apenas para a interface gráfica) - [[https://www.qt.io/]].
 
 * Softwares utilizados (dependências)
-- gnuplot http://www.gnuplot.info/
+:PROPERTIES:
+:CUSTOM_ID: orga7939eb
+:END:
+- Compilador compatível com C++17 e CMake 3.20 ou superior para compilação.
+- gnuplot [[http://www.gnuplot.info/]] para geração dos gráficos.
 
 * Tipo de Licença:
-- GPL
+:PROPERTIES:
+:CUSTOM_ID: orga5804b1
+:END:
+- GNU General Public License, versão 3 (GPLv3).
 
-* Documentação e Manuais (Metodologia de Engenharia)
-- **Manual do Usuário:** Instruções de instalação, interface e exemplos de uso. (Local: [[file:manual/ManualUsuario.pdf][manual/ManualUsuario.pdf]])
-- **Manual do Desenvolvedor:** Detalhes de códigos, ferramentas, bibliotecas e padrões utilizados. (Local: [[file:manual/ManualDesenvolvedor.pdf][manual/ManualDesenvolvedor.pdf]])
-- **Manual Técnico Científico:** Detalhes dos modelos de engenharia, matemática, física e modelos numéricos. (Local: [[file:manual/ManualTecnicoCientifico.pdf][manual/ManualTecnicoCientifico.pdf]])
-- A documentação de cada versão (v0.1, v0.2, etc.) pode ser encontrada em seus respectivos diretórios: [[file:ETAPA-4-Execucao-Detalhamento-Construcao-Versao-0.1][ETAPA-4-Execucao-Detalhamento-Construcao-Versao-0.1]], etc.
-
-* Vinculo com Projetos LDSC e Metodologia:
-- Trabalho da disciplina Projeto de Software Aplicado à Engenharia.
-- **Metodologia de Desenvolvimento:** A estrutura de diretórios deste projeto (Etapas 0 a 5) e a metodologia iterativa (v0.1, v0.2, v0.3, etc.) seguem o modelo LDSC.
-- Uma lista de outros projetos desenvolvidos no LDSC é disponibilizado [[https://github.com/ldsc/LDSC-ProjetoEngenharia-0-Metodologia-Instrucoes-Etapas][aqui]].
-
-* Novas Versões e Contribuições
-- O desenvolvimento do projeto é feito em iterações incrementais (vX.X). O código de cada versão está disponível no diretório [[file:src/vX.X][src/vX.X]].
+* Novas Versões
+:PROPERTIES:
+:CUSTOM_ID: orgf4e6c94
+:END:
+- Entre em contato com o Prof. André Duarte Bueno [[mailto:bueno@lenep.uenf.br][bueno@lenep.uenf.br]] para que o mesmo gere um novo projeto no github do ldsc para que você (e sua equipe) possam trabalhar na nova versão.
 - Se este projeto tem como número de versão 1.0 a nova versão deverá ser 2.0 e assim sucessivamente.
-- Na descrição do projeto informe que trata-se de uma nova versão, que tem como base a versão anterior e **DESTAQUE COM CLAREZA E OBJETIVIDADE QUAIS AS NOVIDADES DA NOVA VERSÃO**.
-- Os nomes dos autores originais deve ser preservada na nova versão.
-- Entre em contato com o Prof. André Duarte Bueno <bueno@lenep.uenf.br> para que o mesmo gere um novo projeto no GitHub do LDSC para que você (e sua equipe) possam trabalhar na nova versão.
+- Os nomes dos autores originais deve ser preservada na nova versão, ou seja, adicione a informação do número da versão, os nomes dos membros da nova equipe, mas jamais apague os nomes dos autores originais (isto seria plágio).
+- Na descrição do projeto informe que trata-se de uma nova versão, que tem como base a versão anterior e DESTAQUE COM CLAREZA E OBJETIVIDADE QUAIS AS NOVIDADES DA NOVA VERSÃO.
 
 * Links:
+:PROPERTIES:
+:CUSTOM_ID: org3498266
+:END:
+- [[https://sites.google.com/view/professorandreduartebueno/][Site do Professor André Duarte Bueno]].
+- [[https://github.com/ldsc][Site do LDSC no github]].
+- [[https://uenf.br/cct/lenep][Site do LENEP]].
+
+* Vinculo com:
+:PROPERTIES:
+:CUSTOM_ID: org7997b0d
+:END:
+- Em alguns casos a versão 1 foi desenvolvida utilizando a metodologia antiga. Nestes casos é necessário copiar os dados da nova versão para a versão antiga. De forma que as próximas versões devem usar a metodologia descrita [[https://github.com/ldsc/LDSC-ProjetoEngenharia-0-Metodologia-Instrucoes-Etapas][aqui]]. Havendo dúvidas consulte o professor.
+- [[https://sites.google.com/view/professorandreduartebueno/ensino/projeto-de-software-aplicado][Trabalho da disciplina Projeto de Software Aplicado à Engenharia]].
+- Uma lista de outros projetos desenvolvidos no LDSC é disponibilizado [[https://github.com/ldsc/LDSC-ProjetoEngenharia-0-Metodologia-Instrucoes-Etapas][aqui]].
+
+* Links:
+:PROPERTIES:
+:CUSTOM_ID: org1611c19
+:END:
 - [[https://sites.google.com/view/professorandreduartebueno/][Site do Professor André Duarte Bueno]].
 - [[https://github.com/ldsc][Site do LDSC no github]].
 - [[https://uenf.br/cct/lenep][Site do LENEP]].
 
 * Todo
-** As atividades a serem desenvolvidas devem ser anotadas e monitoradas no arquivo [[file:CHECKLIST.org][CHECKLIST.org]].
-
-* Vinculo com:
-- Em alguns casos a versão 1 foi desenvolvida utilizando a metodologia antiga. Nestes casos é necessário copiar os dados da nova versão para a versão antiga. De forma que as próximas versões devem usar a metodologia descrita [[https://github.com/ldsc/LDSC-ProjetoEngenharia-0-Metodologia-Instrucoes-Etapas][aqui]].
-  Havendo dúvidas consulte o professor.
-- [[https://sites.google.com/view/professorandreduartebueno/ensino/projeto-de-software-aplicado][Trabalho da disciplina Projeto de Software Aplicado à Engenharia]].
-- Uma lista de outros projetos desenvolvidos no LDSC é disponibilizado
-  [[https://github.com/ldsc/LDSC-ProjetoEngenharia-0-Metodologia-Instrucoes-Etapas][aqui]].
+:PROPERTIES:
+:CUSTOM_ID: org0b6cfa5
+:END:
+** TODO Atividades a serem desenvolvidas
+:PROPERTIES:
+:CUSTOM_ID: org1c7467e
+:END:
+- Validar os cinco casos de teste no Windows e comparar os resultados com os arquivos de referência.
+- Conferir se a interface gráfica e o terminal apresentam a mesma classificação da ECD para os mesmos dados de entrada.
