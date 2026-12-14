@@ -1,0 +1,4 @@
+cenario,lama_ppg,perda_psi,profundidade_m,camada_m,ecd_ppg,gp_ppg,gf_ppg,margem_gp_ppg,margem_gf_ppg,classificacao
+1,12.900000,980.000000,4180.000000,4115.762607,14.274236,16.275660,16.680790,-2.001424,2.406554,ECD abaixo de Gp (risco de influxo/kick)
+2,13.900000,980.000000,4180.000000,4115.762607,15.274236,16.275660,16.680790,-1.001424,1.406554,ECD abaixo de Gp (risco de influxo/kick)
+3,14.900000,980.000000,4180.000000,4115.762607,16.274236,16.275660,16.680790,-0.001424,0.406554,ECD abaixo de Gp (risco de influxo/kick)

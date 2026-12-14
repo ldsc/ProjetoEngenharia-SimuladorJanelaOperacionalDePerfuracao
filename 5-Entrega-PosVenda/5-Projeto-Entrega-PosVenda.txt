@@ -1,0 +1,57 @@
+SIMULADOR DE JANELA OPERACIONAL DE PERFURAÇÃO (SJOP)
+====================================================
+
+5 - ENTREGA E PÓS-VENDA
+========================
+
+Este diretório reúne a documentação e os arquivos necessários
+para a utilização, compreensão e manutenção do Simulador de
+Janela Operacional de Perfuração (SJOP).
+
+O software tem como objetivo auxiliar na determinação da
+janela operacional de perfuração, permitindo a análise dos
+gradientes de pressão de poros e de fratura, bem como a
+avaliação da densidade equivalente de circulação (ECD).
+
+Arquivos e diretórios
+=====================
+
+ManualDoDesenvolvedor.pdf
+    Apresenta a estrutura do software, a organização das
+    classes, os diagramas UML e os detalhes de implementação
+    em C++.
+
+ManualDoUsuario.pdf
+    Apresenta as instruções de instalação, configuração e
+    utilização do simulador, incluindo a entrada de dados
+    e a interpretação dos resultados.
+
+ManualTecnico.pdf
+    Apresenta a fundamentação teórica, as equações, os
+    modelos matemáticos e as metodologias utilizadas nos
+    cálculos realizados pelo simulador.
+
+manual/
+    Contém os manuais de documentação do software.
+
+src/
+    Contém os códigos-fonte, arquivos de cabeçalho e
+    arquivos necessários para a compilação do software.
+
+test/
+    Contém os executáveis, arquivos de entrada, casos de
+    teste e resultados esperados para a verificação do
+    funcionamento do simulador.
+
+LICENSE
+    Contém os termos de licenciamento do software.
+
+
+Orientações iniciais
+====================
+
+Recomenda-se iniciar a utilização do simulador pela leitura
+do Manual do Usuário. Para informações sobre os modelos
+matemáticos e os critérios de cálculo, consulte o Manual
+Técnico. Para alterações, manutenção ou implementação de
+novas funcionalidades, consulte o Manual do Desenvolvedor.

@@ -1,0 +1,9 @@
+SJOP 2.0 | Testes de uso
+No Windows de 64 bits, extraia a pasta inteira e abra Executar.bat. Os resultados ficam em saida/01 a saida/05. Use um diretório novo para preservar execuções anteriores.
+Para executar só o terceiro caso no PowerShell, abra esta pasta e digite
+.\simulador_cli.exe Teste-03.in data/parametros_simulacao.csv saida/03 data/cenarios.csv
+
+Teste-01.in a Teste-05.in são perfis CSV de Abigail, Arthur, Augusto, Fellip e Laysla, nessa ordem. A pasta data contém os perfis também com seus nomes originais para a interface Qt e o arquivo de parâmetros compartilhado.
+Abra resultado_ecd.csv e confira a classificação com a pasta esperado de mesmo número. Confira também as 40 camadas em resultados_completos.csv e as 37 janelas em resultados_janela.csv.
+A ECD de referência é 15,274236 lb/gal nos cinco casos. Apenas o caso 03 fica entre Gp e Gf. O caso 01 supera Gf e os demais ficam abaixo de Gp.
+Na versão 2, comparacao.csv traz três cenários por perfil. A linha central repete a ECD de referência. Para provocar uma falha, troque data/cenarios.csv por invalido.csv usando uma pasta de saída nova. A perda negativa na linha 3 interrompe o lote e os três CSVs de referência permanecem disponíveis.
