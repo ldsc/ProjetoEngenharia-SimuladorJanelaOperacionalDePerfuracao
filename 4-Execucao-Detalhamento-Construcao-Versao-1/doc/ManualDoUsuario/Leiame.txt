@@ -1,5 +1,3 @@
-Aqui temos os arquivos do editor de texto LyX.
-
-Para editar abra o arquivo ProjetoEngenharia-ManualDoUsuario.lyx no editor lyx,
-selecione o arquivo que quer editar, faça as modificações salve.
-Depois use o master para gerar o pdf da documentação.
+SJOP 1.0 — ManualDoUsuario
+Abra ProjetoEngenharia-ManualDoUsuario.lyx no LyX. A data da capa acompanha a data do sistema.
+Preserve a pasta imagens e o arquivo bibliografia.bib. Para gerar o PDF, use Visualizar ou Exportar (PDF via pdflatex).

@@ -26,11 +26,11 @@
 \usepackage{listings}
 \end_preamble
 \use_default_options false
-\master DocumentoMestre-Trabalho-ProgramacaoPratica.lyx
+\master LENEP-ProjetoEngenharia-Master-Apresentacao.lyx
 \maintain_unincluded_children false
 \language brazilian
 \language_package auto
-\inputencoding auto
+\inputencoding utf8
 \fontencoding global
 \font_roman "default" "default"
 \font_sans "default" "default"
@@ -135,41 +135,41 @@ thechapter - Teste}
 \end_layout
 
 \begin_layout Standard
-Todo projeto de engenharia passa por uma etapa de testes.
- Neste capítulo apresentamos alguns testes do software desenvolvido.
- Estes testes devem dar resposta aos diagramas de caso de uso inicialmente
- apresentados (diagramas de caso de uso geral e específicos).
+Os exemplos utilizam os mesmos parâmetros de circulação e três perfis diferentes. A primeira versão analisa uma condição de circulação por execução e separa os resultados por poço.
+
+
+
 \end_layout
 
 \begin_layout Section
-Teste 1
+Teste 1 - Abigail — ECD acima de Gf
 \begin_inset CommandInset label
 LatexCommand label
 name "sec:Teste-1"
 
 \end_inset
 
-: Descrição
+
 \end_layout
 
 \begin_layout Standard
-No início apresente texto explicativo do teste:
+O ensaio verifica a classificação para o perfil de Abigail.
 \end_layout
 
 \begin_layout Itemize
-O que esta sendo testado?
+Conferir a posição da ECD em relação aos gradientes.
 \end_layout
 
 \begin_layout Itemize
-Como o teste vai ser realizado?
+Executar o terminal com Teste-01.in e os parâmetros compartilhados.
 \end_layout
 
 \begin_layout Itemize
-Como o programa será validado?
+Comparar os três CSVs com a pasta esperado/01.
 \end_layout
 
 \begin_layout Itemize
-Resultados e análises
+A camada selecionada tem centro em 4.203,426548 m. Gp vale 13,585467 lb/gal e Gf vale 14,992722 lb/gal.
 \end_layout
 
 \begin_layout Subsection
@@ -177,8 +177,8 @@ Arquivo de entrada de dados
 \end_layout
 
 \begin_layout Standard
-A seguir apresente texto explicando a sequência do teste.
- Fale dos dados de entrada e mostre o arquivo usado.
+A primeira coluna informa a base em metros. A segunda contém o tempo de trânsito em microssegundos por pé. A terceira distingue água, sedimento e formação.
+
 \end_layout
 
 \begin_layout Standard
@@ -204,7 +204,7 @@ Arquivo de saída de dados (resultados da tela)
 \end_layout
 
 \begin_layout Standard
-A seguir o arquivo com a saída de dados.
+O programa calcula uma ECD de 15,274236 lb/gal. O resultado individual é salvo em resultado_ecd.csv.
 \end_layout
 
 \begin_layout Standard
@@ -230,16 +230,18 @@ Figuras
 \end_layout
 
 \begin_layout Standard
-Coloque aqui figura mostrando resultados.
- Veja Figura 
+A Figura 
+
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "fig:Teste-TelaPrograma-Captura1"
 
 \end_inset
 
-.
- Comente a Figura.
+ mostra a classificação acima de Gf para o perfil de Abigail.
+
+
+
 \end_layout
 
 \begin_layout Standard
@@ -252,8 +254,12 @@ status open
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename imagens/Interface-Simulador-Transcal-Guilherme2.png
+
+	filename imagens/PoCo1Aba2.png
 	width 100text%
+
+	height 70theight%
+	keepAspectRatio
 
 \end_inset
 
@@ -264,7 +270,7 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Tela do programa mostrando xxx
+Tela de ECD — Abigail — ECD acima de Gf
 \begin_inset CommandInset label
 LatexCommand label
 name "fig:Teste-TelaPrograma-Captura1"
@@ -285,34 +291,34 @@ name "fig:Teste-TelaPrograma-Captura1"
 \end_layout
 
 \begin_layout Section
-Teste 2
+Teste 2 - Arthur — ECD abaixo de Gp
 \begin_inset CommandInset label
 LatexCommand label
 name "sec:Teste-2"
 
 \end_inset
 
-: Descrição
+
 \end_layout
 
 \begin_layout Standard
-No início apresente texto explicativo do teste:
+O ensaio verifica a classificação para o perfil de Arthur.
 \end_layout
 
 \begin_layout Itemize
-O que esta sendo testado?
+Conferir a posição da ECD em relação aos gradientes.
 \end_layout
 
 \begin_layout Itemize
-Como o teste vai ser realizado?
+Executar o terminal com Teste-02.in e os parâmetros compartilhados.
 \end_layout
 
 \begin_layout Itemize
-Como o programa será validado?
+Comparar os três CSVs com a pasta esperado/02.
 \end_layout
 
 \begin_layout Itemize
-Resultados e análises
+A camada selecionada tem centro em 4.100,573283 m. Gp vale 16,662448 lb/gal e Gf vale 16,998681 lb/gal.
 \end_layout
 
 \begin_layout Subsection
@@ -320,8 +326,8 @@ Arquivo de entrada de dados
 \end_layout
 
 \begin_layout Standard
-A seguir apresente texto explicando a sequência do teste.
- Fale dos dados de entrada e mostre o arquivo usado.
+A primeira coluna informa a base em metros. A segunda contém o tempo de trânsito em microssegundos por pé. A terceira distingue água, sedimento e formação.
+
 \end_layout
 
 \begin_layout Standard
@@ -347,7 +353,7 @@ Arquivo de saída de dados (resultados da tela)
 \end_layout
 
 \begin_layout Standard
-A seguir o arquivo com a saída de dados.
+O programa calcula uma ECD de 15,274236 lb/gal. O resultado individual é salvo em resultado_ecd.csv.
 \end_layout
 
 \begin_layout Standard
@@ -373,17 +379,19 @@ Figuras
 \end_layout
 
 \begin_layout Standard
-Coloque aqui figura mostrando resultados.
- Veja Figura 
+A Figura 
+
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "fig:Teste-TelaPrograma-1"
 
 \end_inset
 
-.
- Comente a Figura.
- 
+ mostra a classificação abaixo de Gp para o perfil de Arthur.
+
+
+
+
 \begin_inset Note Note
 status open
 
@@ -406,8 +414,12 @@ status open
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename imagens/Interface-Simulador-Tiago.png
+
+	filename imagens/PoCo2Aba2.png
 	width 100text%
+
+	height 70theight%
+	keepAspectRatio
 
 \end_inset
 
@@ -418,7 +430,7 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Tela do programa mostrando xxx
+Tela de ECD — Arthur — ECD abaixo de Gp
 \begin_inset CommandInset label
 LatexCommand label
 name "fig:Teste-TelaPrograma-1"
@@ -439,34 +451,34 @@ name "fig:Teste-TelaPrograma-1"
 \end_layout
 
 \begin_layout Section
-Teste 3
+Teste 3 - Augusto — ECD dentro da janela
 \begin_inset CommandInset label
 LatexCommand label
 name "sec:Teste-3"
 
 \end_inset
 
-: Descrição
+
 \end_layout
 
 \begin_layout Standard
-No início apresente texto explicativo do teste:
+O ensaio verifica a classificação para o perfil de Augusto.
 \end_layout
 
 \begin_layout Itemize
-O que esta sendo testado?
+Conferir a posição da ECD em relação aos gradientes.
 \end_layout
 
 \begin_layout Itemize
-Como o teste vai ser realizado?
+Executar o terminal com Teste-03.in e os parâmetros compartilhados.
 \end_layout
 
 \begin_layout Itemize
-Como o programa será validado?
+Comparar os três CSVs com a pasta esperado/03.
 \end_layout
 
 \begin_layout Itemize
-Resultados e análises
+A camada selecionada tem centro em 4.178,423905 m. Gp vale 14,608955 lb/gal e Gf vale 15,568016 lb/gal.
 \end_layout
 
 \begin_layout Subsection
@@ -474,8 +486,8 @@ Arquivo de entrada de dados
 \end_layout
 
 \begin_layout Standard
-A seguir apresente texto explicando a sequência do teste.
- Fale dos dados de entrada e mostre o arquivo usado.
+A primeira coluna informa a base em metros. A segunda contém o tempo de trânsito em microssegundos por pé. A terceira distingue água, sedimento e formação.
+
 \end_layout
 
 \begin_layout Standard
@@ -501,7 +513,7 @@ Arquivo de saída de dados (resultados da tela)
 \end_layout
 
 \begin_layout Standard
-A seguir o arquivo com a saída de dados.
+O programa calcula uma ECD de 15,274236 lb/gal. O resultado individual é salvo em resultado_ecd.csv.
 \end_layout
 
 \begin_layout Standard
@@ -527,17 +539,19 @@ Figuras
 \end_layout
 
 \begin_layout Standard
-Coloque aqui figura mostrando resultados.
- Veja Figura 
+A Figura 
+
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "fig:Teste-TelaPrograma-Captura1-1"
 
 \end_inset
 
-.
- Comente a Figura.
- 
+ mostra a classificação dentro da janela para o perfil de Augusto.
+
+
+
+
 \end_layout
 
 \begin_layout Standard
@@ -550,9 +564,13 @@ status open
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename imagens/Interface-SimuladorTranscal-Nicholas.png
+
+	filename imagens/PoCo3Aba2.png
 	lyxscale 25
 	width 100text%
+
+	height 70theight%
+	keepAspectRatio
 
 \end_inset
 
@@ -563,7 +581,7 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Tela do programa mostrando xxx
+Tela de ECD — Augusto — ECD dentro da janela
 \begin_inset CommandInset label
 LatexCommand label
 name "fig:Teste-TelaPrograma-Captura1-1"
@@ -584,7 +602,7 @@ name "fig:Teste-TelaPrograma-Captura1-1"
 \end_layout
 
 \begin_layout Description
-Nota: 
+Nota: Os perfis Fellip e Laysla completam a regressão. Ambos resultam em ECD abaixo de Gp.
 \begin_inset space ~
 \end_inset
 
@@ -592,11 +610,11 @@ Nota:
 \begin_inset Newline newline
 \end_inset
 
-Não perca de vista a visão do todo; do projeto de engenharia como um todo.
- Cada capítulo, cada seção, cada parágrafo deve se encaixar.
- Este é um diferencial fundamental do engenheiro em relação ao técnico,
- a capacidade de desenvolver projetos, de ver o todo e suas diferentes partes,
- de modelar processos/sistemas/produtos de engenharia.
+
+
+
+
+
 \begin_inset Note Note
 status open
 

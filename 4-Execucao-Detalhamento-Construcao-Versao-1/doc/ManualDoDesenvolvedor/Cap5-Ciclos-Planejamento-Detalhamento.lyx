@@ -26,11 +26,11 @@
 \usepackage{listings}
 \end_preamble
 \use_default_options false
-\master DocumentoMestre-Trabalho-ProgramacaoPratica.lyx
+\master ProjetoEngenharia-ManualDoDesenvolvedor.lyx
 \maintain_unincluded_children false
 \language brazilian
 \language_package auto
-\inputencoding auto
+\inputencoding utf8
 \fontencoding global
 \font_roman "default" "default"
 \font_sans "default" "default"
@@ -127,44 +127,46 @@ name "chap: Ciclos de Planejamento/Detalhamento"
 \end_layout
 
 \begin_layout Standard
-Apresenta-se neste capítulo os ciclos de planejamento/detalhamento para
- as diferentes versões desenvolvidas.
+Os dois ciclos detalham os dados necessários, os resultados esperados e os critérios de aceitação da versão 1.0.
+
 \end_layout
 
 \begin_layout Section
-Versão 0.1
+Versão 0.1 - Preparação das camadas
 \begin_inset CommandInset label
 LatexCommand label
 name "sec:Versão-0.1"
 
 \end_inset
 
- - xxx
+
 \end_layout
 
 \begin_layout Standard
-Na primeira versão foi 
+O primeiro ciclo organiza os parâmetros físicos e valida a leitura das 40 camadas do perfil Augusto. A tela de parâmetros permite conferir os valores efetivamente usados.
 \shape italic
-...
+
 \end_layout
 
 \begin_layout Standard
-Note que é um 
+Os parâmetros do ensaio aparecem na Figura 
 \shape italic
-software
+
 \shape default
- simples, .
- Veja Figura 
+
+
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "fig:Versão-0.1 - simples"
 plural "false"
-caps "false"
-noprefix "false"
+
+
 
 \end_inset
 
 .
+
+
 \begin_inset Note Note
 status open
 
@@ -184,9 +186,13 @@ status open
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename imagens/Interface-Simulador-Transcal-Guilherme1.png
+
+	filename imagens/PoCo3Aba1.png
 	lyxscale 60
 	width 100text%
+
+	height 70theight%
+	keepAspectRatio
 
 \end_inset
 
@@ -197,10 +203,10 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Versão 0.1, 
+Parâmetros de referência do perfil Augusto
 \shape italic
 \emph on
-imagem do programa rodando
+
 \emph default
 
 \begin_inset CommandInset label
@@ -223,18 +229,18 @@ name "fig:Versão-0.1 - simples"
 \end_layout
 
 \begin_layout Section
-Versão 0.2
+Versão 1.0 - Integração da janela e da ECD
 \begin_inset CommandInset label
 LatexCommand label
 name "sec:Versão-0.2"
 
 \end_inset
 
- - xxx
+
 \end_layout
 
 \begin_layout Standard
-Nesta segunda versão ...
+O segundo ciclo integra os modelos e as interfaces. O critério de aceitação é reproduzir as 37 janelas do perfil e classificar a ECD de 15,274236 lb/gal entre Gp e Gf.
 \end_layout
 
 \begin_layout Standard
@@ -247,9 +253,13 @@ status open
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename imagens/Interface-Simulador-Transcal-Guilherme2.png
+
+	filename imagens/PoCo3Aba2.png
 	lyxscale 60
 	width 100text%
+
+	height 70theight%
+	keepAspectRatio
 
 \end_inset
 
@@ -260,10 +270,10 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Versão 0.2, 
+Avaliação da ECD no SJOP.
 \shape italic
 \emph on
-imagem do programa rodando
+
 \emph default
 
 \begin_inset CommandInset label

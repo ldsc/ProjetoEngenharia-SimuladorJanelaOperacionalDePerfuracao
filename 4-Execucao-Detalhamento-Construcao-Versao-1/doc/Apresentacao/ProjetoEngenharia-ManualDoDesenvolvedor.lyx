@@ -35,13 +35,21 @@
 \renewcommand{\lstlistingname}{Código}
 % Altera o rótulo a ser usando no elemento pré-textual "Lista de código"
 %\renewcommand{\lstlistlistingname}{Lista de códigos}
+\usepackage{graphicx}
+\usepackage{url}
+\providecommand{\azulclaro}{}
+\definecolor{azulclaro}{rgb}{0.6,1,1}
+\setlength{\emergencystretch}{3em}
+\usepackage{listings}
+\lstset{literate={ç}{{\c c}}1 {ã}{{\~a}}1 {á}{{\'a}}1 {í}{{\'i}}1 {â}{{\^a}}1 {é}{{\'e}}1 {ê}{{\^e}}1 {ô}{{\^o}}1 {ó}{{\'o}}1 {õ}{{\~o}}1 {ú}{{\'u}}1 {Ç}{{\c C}}1 {Ã}{{\~A}}1 {Á}{{\'A}}1 {Í}{{\'I}}1 {Â}{{\^A}}1 {É}{{\'E}}1 {Ê}{{\^E}}1 {Ó}{{\'O}}1 {Ô}{{\^O}}1 {Õ}{{\~O}}1 {Ú}{{\'U}}1}
+\definecolor{olive}{rgb}{0.5,0.5,0}
+\setlength{\headheight}{18pt}
 \end_preamble
-\options normaltoc, sumarioincompleto
 \use_default_options false
 \maintain_unincluded_children false
 \language brazilian
 \language_package auto
-\inputencoding auto
+\inputencoding utf8
 \fontencoding global
 \font_roman "default" "default"
 \font_sans "default" "default"
@@ -64,10 +72,10 @@
 \paperfontsize 12
 \spacing onehalf
 \use_hyperref true
-\pdf_title "Projeto Engenharia: Desenvolvimento Software Aplicado XXXXX"
-\pdf_author "Nome do Autor"
-\pdf_subject "Descrever assunto"
-\pdf_keywords "Copiar do resumo"
+\pdf_title "Simulador de Janela Operacional de Perfuração"
+\pdf_author "Arthur Versiani Gomes da Silva e Augusto Caio Rotte Fernandes Oliveira"
+\pdf_subject "SJOP 1.0"
+\pdf_keywords "Geopressões, ECD, perfuração"
 \pdf_bookmarks true
 \pdf_bookmarksnumbered true
 \pdf_bookmarksopen true

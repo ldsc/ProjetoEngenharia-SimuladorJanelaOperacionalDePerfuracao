@@ -1,5 +1,10 @@
-Coloque aqui os arquivos fonte de seu programa, arquivos .h e .cpp.
+SJOP 1.0 | Compilação a partir desta pasta
+CMake 3.20 ou mais recente e compilador C++17 com filesystem.
+cmake -S . -B build
+cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure
 
-Não coloque aqui arquivos de teste; os arquivos para testar o programa devem estar no diretório test.
-
-Não adicione nos arquivos do git os diretórios html e/ou latex gerados pelo Doxygen;
+Para Qt 6 Widgets, acrescente -DSJOP_GUI=ON na configuração e, se necessário, indique -DCMAKE_PREFIX_PATH com a instalação Qt compatível com o compilador. Alvos simulador_cli e simulador_gui. Execute a partir desta pasta para usar data/. Em geradores de várias configurações, procure o executável em build/Release.
+Para gerar os sete PNGs no modo padrão, disponibilize gnuplot no PATH. Para o modo em lote, use os argumentos indicados em ../test/Leiame.txt. O terceiro argumento seleciona saída sem gráficos.
+Para a referência da API, execute doxygen Doxyfile. Abra build/api/html/index.html.
+O arquivo src/main.cpp substitui o exemplo Simulador-nome.cpp. A classe de controle está em include/SimuladorJanelaOperacional.h e src/SimuladorJanelaOperacional.cpp. Mantenha ../test ao compilar com BUILD_TESTING=ON.

@@ -1,0 +1,116 @@
+@startuml 09_atividades_calcular_ecd
+skinparam dpi 150
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 12
+skinparam titleFontSize 15
+skinparam titleFontStyle bold
+skinparam ArrowColor #34495E
+skinparam ArrowFontSize 11
+skinparam roundCorner 6
+skinparam linetype ortho
+skinparam nodesep 40
+skinparam ranksep 45
+skinparam wrapWidth 380
+skinparam classAttributeIconSize 0
+skinparam maxMessageSize 220
+
+skinparam note {
+  BackgroundColor #FFF8E1
+  BorderColor #C9A227
+  FontSize 11
+}
+skinparam class {
+  BackgroundColor #F7F9FB
+  BorderColor #34495E
+  HeaderBackgroundColor #DDE6F0
+  AttributeFontSize 11
+  StereotypeFontSize 10
+}
+skinparam package {
+  BackgroundColor #FAFBFC
+  BorderColor #5D6D7E
+  FontStyle bold
+}
+skinparam rectangle {
+  BackgroundColor #F7F9FB
+  BorderColor #5D6D7E
+}
+skinparam component {
+  BackgroundColor #EEF3F8
+  BorderColor #34495E
+}
+skinparam node {
+  BackgroundColor #F4F6F8
+  BorderColor #34495E
+}
+skinparam artifact {
+  BackgroundColor #FFFFFF
+  BorderColor #5D6D7E
+}
+skinparam object {
+  BackgroundColor #EEF3F8
+  BorderColor #34495E
+}
+skinparam card {
+  BackgroundColor #FFFFFF
+  BorderColor #5D6D7E
+}
+skinparam usecase {
+  BackgroundColor #EEF3F8
+  BorderColor #34495E
+}
+skinparam actor {
+  BackgroundColor #EEF3F8
+  BorderColor #34495E
+}
+skinparam activity {
+  BackgroundColor #EEF3F8
+  BorderColor #34495E
+  DiamondBackgroundColor #FFFFFF
+}
+skinparam state {
+  BackgroundColor #EEF3F8
+  BorderColor #34495E
+}
+skinparam sequence {
+  ParticipantBackgroundColor #EEF3F8
+  ParticipantBorderColor #34495E
+  LifeLineBorderColor #7F8C8D
+  BoxBackgroundColor #FAFBFC
+  BoxBorderColor #AAB7B8
+  GroupBackgroundColor #E8EEF4
+}
+skinparam legend {
+  BackgroundColor #FAFBFC
+  BorderColor #AAB7B8
+  FontSize 11
+}
+title Diagrama de atividades — CalculadoraECD::calcularECD()
+
+start
+:Obter densidade da lama MW (lb/gal);
+:Obter perda de pressão por atrito ΔPf (psi);
+:Obter profundidade de análise H (m);
+:validarParametros();
+if (MW > 0, ΔPf ≥ 0 e H > 0?) then (sim)
+  :Converter H para pés:
+  H(ft) = 3,28084 × H(m);
+  :Calcular a contribuição da perda de pressão:
+  ΔPf / (0,052 × H(ft));
+  :ECD = MW + ΔPf / (0,052 × H(ft));
+  :Retornar ECD (lb/gal);
+  stop
+else (não)
+  :Lançar std::invalid_argument
+  "Parametros invalidos para calculo da ECD.";
+  end
+endif
+
+note right
+  O método não armazena a ECD: o valor retornado
+  é registrado em Resultados por
+  SimuladorJanelaOperacional::avaliarECD().
+end note
+@enduml

@@ -26,11 +26,11 @@
 \usepackage{listings}
 \end_preamble
 \use_default_options false
-\master DocumentoMestre-Trabalho-ProgramacaoPratica.lyx
+\master ProjetoEngenharia-ManualDoDesenvolvedor.lyx
 \maintain_unincluded_children no
 \language brazilian
 \language_package auto
-\inputencoding auto-legacy
+\inputencoding utf8
 \fontencoding auto
 \font_roman "default" "default"
 \font_sans "default" "default"
@@ -114,6 +114,23 @@
 
 \begin_body
 
+\begin_layout Standard
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+setcounter{secnumdepth}{-1}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
 \begin_layout Chapter
 Introdução
 \begin_inset CommandInset label
@@ -133,11 +150,7 @@ status open
 
 
 \backslash
-lhead{
-\backslash
-thechapter
-\backslash
-space - Introdução}  
+lhead{Introdução}  
 \end_layout
 
 \end_inset
@@ -178,7 +191,7 @@ thepage}
 
 
 \backslash
-fancyfoot[L]{NomeProfessor-Cliente}
+fancyfoot[L]{André Duarte Bueno}
 \end_layout
 
 \begin_layout Plain Layout
@@ -211,7 +224,7 @@ pagenumbering{arabic}
 status open
 
 \begin_layout Plain Layout
-Substitua "SeuNomeAqui" por seu nome e sobrenome
+Substitua "SJOP" por seu nome e sobrenome
 \end_layout
 
 \end_inset
@@ -232,18 +245,18 @@ today ele vai colocar data no material impresso
 \end_layout
 
 \begin_layout Standard
-No presente projeto de engenharia desenvolve-se o software XXXX,
- um software aplicado a engenharia de petróleo e que utiliza o paradigma da orientação a objetos.
+O Simulador de Janela Operacional de Perfuração (SJOP) usa C++17 para estudar a relação entre as geopressões e a circulação durante a perfuração.
+
 \end_layout
 
 \begin_layout Itemize
-O primeiro parágrafo da introdução pode ser um super resumo do trabalho.
- A ideia é fazer um resumo do resumo.
+O programa transforma medidas de profundidade e tempo de trânsito em um perfil de gradientes equivalentes.
+
 \end_layout
 
 \begin_layout Itemize
-ESTE MODELO TEM TEXTOS EXPLICATVOS QUE DEVEM SER ELIMINADOS DA VERSÃO FINAL.
- O OBJETIVO DE COLOCAR AS EXPLICAÇÕES É FACILITAR O ENTENDIMENTO DO QUE DEVE ENTRAR EM CADA SEÇÃO.
+A primeira versão analisa uma condição de circulação por execução e separa os resultados por poço.
+
 \end_layout
 
 \begin_layout Section
@@ -258,37 +271,37 @@ name "sec:Escopo-do-Problema"
 \end_layout
 
 \begin_layout Standard
-Segundo o CREA/CONFEA um dos quesitos fundamentais que diferenciam a atuação de um tecnólogo da atuação de um engenheiro é a capacidade de desenvolver um projeto em engenharia;
- Neste trabalho,
- desenvolve-se um projeto em engenharia de software aplicado a solução de um problema específico de engenharia de petróleo.
- Trabalhando-se com todo ciclo de um projeto,
- isto é,
- especificação,
- elaboração,
- análise,
- projeto,
- desenvolvimento,
- teste e documentação.
- 
+O desafio consiste em avaliar uma condição de circulação ao longo de um poço discretizado em camadas. O perfil e os parâmetros são fornecidos em arquivos CSV.
+
+
+
+
+
+
+
+
+
+
+
 \end_layout
 
 \begin_layout Itemize
-Definir o escopo do projeto de engenharia,
- a ideia geral do software,
- acentuar sua importância,
- usos e aplicações em engenharia [de petróleo].
+O domínio abrange petrofísica, sobrecarga, pressão de poro, tensão horizontal mínima e densidade equivalente de circulação (ECD).
+
+
+
 \end_layout
 
 \begin_layout Itemize
-Delimitar o assunto.
- Situá-lo no tempo e no espaço.
- Situá-lo em relação a outros softwares.
+O modelo considera profundidades verticais e perda de pressão informada. Não calcula transientes ou trajetórias direcionais.
+
+
 \end_layout
 
 \begin_layout Itemize
-Neste capítulo podem entrar figuras que ilustram a ideia geral,
- o detalhamento será feito depois,
- na elaboração.
+Os casos didáticos permitem comparar poços sob as mesmas condições e identificar o limite que restringe cada cenário.
+
+
 \end_layout
 
 \begin_layout Section
@@ -316,16 +329,16 @@ Objetivo geral:
 
 \begin_deeper
 \begin_layout Itemize
-Descreva aqui o objetivo geral do projeto de engenharia,
- incluindo vínculos com engenharia de petróleo e com modelagem matemática computacional (ideia de lógica,
- algoritmos,...).
+Determinar a janela operacional de perfuração a partir do perfil sônico e das propriedades das camadas.
+
+
 \end_layout
 
 \begin_layout Itemize
-Desenvolver um projeto de engenharia de software para ...[.....descrever de forma clara,
- direta,
- objetiva,
- o objetivo geral do software].
+Relacionar a ECD aos gradientes de poro e de fratura na profundidade selecionada.
+
+
+
 \end_layout
 
 \end_deeper
@@ -339,41 +352,41 @@ Objetivos específicos:
 
 \begin_deeper
 \begin_layout Itemize
-Modelar física e matematicamente o problema.
+Modelar a porosidade, a densidade e a integração da sobrecarga.
 \end_layout
 
 \begin_layout Itemize
-Modelagem estática do software (diagramas de caso de uso,
- de pacotes,
- de classes).
+Identificar as classes de domínio, as associações e os casos de uso.
+
+
 \end_layout
 
 \begin_layout Itemize
-Modelagem dinâmica do software (desenvolver algoritmos e diagramas exemplificando os fluxos de processamento).
+Representar a sequência dos cálculos e a comunicação entre os objetos.
 \end_layout
 
 \begin_layout Itemize
-Calcular XXX[.....descrever de forma clara,
- direta,
- objetiva,
- cada objetivo específico,
- cada parte do software].
+Estimar Gp por Eaton e Gf a partir da tensão horizontal mínima.
+
+
+
+
 \end_layout
 
 \begin_layout Itemize
-Calcular XXX[.....descrever de forma clara,
- direta,
- objetiva,
- cada objetivo específico,
- cada parte do software].
+Calcular a ECD e classificar sua posição em relação aos limites.
+
+
+
+
 \end_layout
 
 \begin_layout Itemize
-Simular (realizar simulações para teste do software desenvolvido).
+Verificar as tabelas exportadas nos cinco perfis da etapa de modelagem.
 \end_layout
 
 \begin_layout Itemize
-Implementar manual simplificado de uso do software.
+Documentar a execução pelo terminal e pela interface gráfica.
 \end_layout
 
 \end_deeper
@@ -401,41 +414,49 @@ Metodologia utilizada
 \end_layout
 
 \begin_layout Standard
-O software a ser desenvolvido utiliza a metodologia de engenharia de software apresentada pelo Prof.
- André Bueno na disciplina de programação e ilustrado na Figura 
+O projeto segue a metodologia do professor André Duarte Bueno. A concepção identifica requisitos, a elaboração fixa os modelos e a construção integra os cálculos. A Figura 
+
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "fig:Etapas para o desenvolvimento do software"
-nolink "false"
+
 
 \end_inset
 
-.
- Note que o 
+ resume o fluxo do 
 \begin_inset Quotes eld
 \end_inset
 
-Ciclo de Concepção e Análise
+Simulador de Janela Operacional de Perfuração
 \begin_inset Quotes erd
 \end_inset
 
- é composto por diversas partes representadas neste trabalho em diferentes capítulos.
- Os ciclos de planejamento/detalhamento tem seu próprio capítulo,
- assim como o ciclo de construção - implementação.
+.
+
+
+
+
+
+
+
+
+
+
+
 \end_layout
 
 \begin_layout Standard
-Esta metodologia é utilizada nas disciplinas:
+Os conhecimentos aplicados incluem as seguintes disciplinas.
 \end_layout
 
 \begin_layout Itemize
-LEP01447 :
- Programação Orientada a Objeto em C++.
+Programação Orientada a Objeto em C++.
+
 \end_layout
 
 \begin_layout Itemize
-LEP01446 :
- Programação Prática.
+LEP01449 (A) — Projeto de Software Aplicado à Engenharia.
+
 \end_layout
 
 \begin_layout Standard
@@ -449,11 +470,15 @@ status open
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename imagens/EngenhariaSoftware-Geral.png
+
+	filename imagens/01_Visao_Geral_do_Funcionamento_do_Simulador.png
 	lyxscale 25
 	width 100text%
 	keepAspectRatio
 	special height=0.85\textheight
+
+	height 70theight%
+	keepAspectRatio
 
 \end_inset
 
@@ -464,9 +489,9 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Etapas para o desenvolvimento do software
+Fluxo de processamento do SJOP
 \shape italic
- - projeto de engenharia
+
 \begin_inset CommandInset label
 LatexCommand label
 name "fig:Etapas para o desenvolvimento do software"
@@ -486,5 +511,22 @@ name "fig:Etapas para o desenvolvimento do software"
 
 \end_layout
 
+
+\begin_layout Standard
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+setcounter{secnumdepth}{2}
+\end_layout
+
+\end_inset
+
+
+\end_layout
 \end_body
 \end_document

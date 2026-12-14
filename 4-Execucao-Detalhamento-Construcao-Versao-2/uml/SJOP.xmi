@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<XMI xmi.version="1.2" xmlns:UML="org.omg.xmi.namespace.UML">
+  <XMI.content>
+    <UML:Model xmi.id="sjop" name="SJOP 2.0">
+      <UML:Namespace.ownedElement>
+        <UML:Class xmi.id="CalculadoraECD" name="CalculadoraECD" namespace="sjop" visibility="public" />
+        <UML:Class xmi.id="Camada" name="Camada" namespace="sjop" visibility="public" />
+        <UML:Class xmi.id="ComparadorECD" name="ComparadorECD" namespace="sjop" visibility="public" />
+        <UML:Class xmi.id="JanelaOperacional" name="JanelaOperacional" namespace="sjop" visibility="public" />
+        <UML:Class xmi.id="ModeloFratura" name="ModeloFratura" namespace="sjop" visibility="public" />
+        <UML:Class xmi.id="ModeloGeopressoes" name="ModeloGeopressoes" namespace="sjop" visibility="public" />
+        <UML:Class xmi.id="ModeloPetrofisico" name="ModeloPetrofisico" namespace="sjop" visibility="public" />
+        <UML:Class xmi.id="ParametrosSimulacao" name="ParametrosSimulacao" namespace="sjop" visibility="public" />
+        <UML:Class xmi.id="Poco" name="Poco" namespace="sjop" visibility="public" />
+        <UML:Class xmi.id="Resultados" name="Resultados" namespace="sjop" visibility="public" />
+        <UML:Class xmi.id="SimuladorJanelaOperacional" name="SimuladorJanelaOperacional" namespace="sjop" visibility="public" />
+        <UML:Class xmi.id="MainWindow" name="MainWindow" namespace="sjop" visibility="public" />
+        <UML:Dependency xmi.id="rel0" client="MainWindow" supplier="SimuladorJanelaOperacional" name="usa" namespace="sjop" />
+        <UML:Dependency xmi.id="rel1" client="Poco" supplier="Camada" name="usa" namespace="sjop" />
+        <UML:Dependency xmi.id="rel2" client="Resultados" supplier="JanelaOperacional" name="usa" namespace="sjop" />
+        <UML:Dependency xmi.id="rel3" client="SimuladorJanelaOperacional" supplier="Poco" name="usa" namespace="sjop" />
+        <UML:Dependency xmi.id="rel4" client="SimuladorJanelaOperacional" supplier="ParametrosSimulacao" name="usa" namespace="sjop" />
+        <UML:Dependency xmi.id="rel5" client="SimuladorJanelaOperacional" supplier="Resultados" name="usa" namespace="sjop" />
+        <UML:Dependency xmi.id="rel6" client="SimuladorJanelaOperacional" supplier="ModeloPetrofisico" name="usa" namespace="sjop" />
+        <UML:Dependency xmi.id="rel7" client="SimuladorJanelaOperacional" supplier="ModeloGeopressoes" name="usa" namespace="sjop" />
+        <UML:Dependency xmi.id="rel8" client="SimuladorJanelaOperacional" supplier="ModeloFratura" name="usa" namespace="sjop" />
+        <UML:Dependency xmi.id="rel9" client="SimuladorJanelaOperacional" supplier="CalculadoraECD" name="usa" namespace="sjop" />
+        <UML:Dependency xmi.id="rel10" client="ComparadorECD" supplier="SimuladorJanelaOperacional" name="usa" namespace="sjop" />
+        <UML:Dependency xmi.id="rel11" client="ComparadorECD" supplier="Resultados" name="usa" namespace="sjop" />
+      </UML:Namespace.ownedElement>
+    </UML:Model>
+  </XMI.content>
+</XMI>

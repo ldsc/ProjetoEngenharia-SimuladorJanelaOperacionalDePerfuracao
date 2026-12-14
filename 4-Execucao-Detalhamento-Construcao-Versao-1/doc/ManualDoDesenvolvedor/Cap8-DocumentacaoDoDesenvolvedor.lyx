@@ -26,11 +26,11 @@
 \usepackage{listings}
 \end_preamble
 \use_default_options false
-\master /home2/andreduartebueno/workdir/ModeloDocumento-ProjetoEngenharia-ProgramacaoPratica/doc/manualDesenvolvedor-lyx/DocumentoMestre-Trabalho-ProgramacaoPratica.lyx
+\master ProjetoEngenharia-ManualDoDesenvolvedor.lyx
 \maintain_unincluded_children no
 \language brazilian
 \language_package auto
-\inputencoding auto-legacy
+\inputencoding utf8
 \fontencoding auto
 \font_roman "default" "default"
 \font_sans "default" "default"
@@ -137,11 +137,11 @@ thechapter - Documentação}
 \end_layout
 
 \begin_layout Standard
-Todo projeto de engenharia precisa ser bem documentado.
- Neste sentido,
- apresenta-se neste capítulo documentações extras para o desenvolvedor.
- Ou seja,
- instruções para pessoas que venham a dar continuidade a este projeto de engenharia.
+Este capítulo descreve a compilação do SJOP e a geração da referência de classes.
+
+
+
+
 \end_layout
 
 \begin_layout Description
@@ -159,7 +159,7 @@ Para compilar o software é necessário atender as seguintes dependências:
 \end_layout
 
 \begin_layout Itemize
-Instalar o compilador g++ da GNU disponível em 
+Use um compilador compatível com C++17, como o GCC disponível em 
 \begin_inset CommandInset href
 LatexCommand href
 name "http://gcc.gnu.org"
@@ -169,25 +169,27 @@ literal "false"
 \end_inset
 
 .
- Para instalar no GNU/Linux use o comando 
+
+
+
 \family typewriter
-dnf install gcc
+
 \family default
-.
+
 \end_layout
 
 \begin_layout Itemize
-Biblioteca CGnuplot;
- os arquivos para acesso a biblioteca CGnuplot devem estar no diretório com os códigos do software;
+CMake 3.20 ou superior configura a biblioteca sjop, os executáveis e o CTest.
+
 \end_layout
 
 \begin_layout Itemize
-O software 
+Instale o Gnuplot de 
 \family typewriter
-gnuplot
+
 \family default
-,
- disponível no endereço 
+
+
 \begin_inset CommandInset href
 LatexCommand href
 target "http://www.gnuplot.info/"
@@ -195,14 +197,16 @@ literal "false"
 
 \end_inset
 
-,
- deve estar instalado.
- É possível que haja necessidade de setar o caminho para execução do 
+ e confira a variável PATH.
+
+
+
+
 \family typewriter
-gnuplot
+
 \family default
-.
- 
+
+
 \end_layout
 
 \begin_layout Itemize
@@ -215,7 +219,7 @@ Coloque aqui quaisquer dependências de arquivos com dados
 
 \end_inset
 
-.
+Qt 6 Widgets é necessário para o alvo simulador_gui.
 \end_layout
 
 \begin_layout Itemize
@@ -228,7 +232,7 @@ Coloque aqui quaisquer dependências de softwares ou sistemas externos
 
 \end_inset
 
-.
+Para gerar a referência HTML, instale o Doxygen.
 \end_layout
 
 \begin_layout Section
@@ -236,10 +240,10 @@ Como gerar a documentação usando doxygen
 \end_layout
 
 \begin_layout Standard
-A documentação do código do software deve ser feita usando o padrão JAVADOC,
- conforme apresentada no Capítulo - Documentação,
- do livro texto da disciplina.
- A seguir um extrato de código documentado para ter uma ideia.
+O arquivo Doxyfile inclui os diretórios include, src e gui. O exemplo mostra como documentar parâmetros, resultados e restrições dos métodos.
+
+
+
 \end_layout
 
 \begin_layout LyX-Code
@@ -261,190 +265,160 @@ inline false
 status open
 
 \begin_layout Plain Layout
-
 /**
+
 \end_layout
 
 \begin_layout Plain Layout
+ * @file CalculadoraECD.h
 
- * @file CRetangulo.h
 \end_layout
 
 \begin_layout Plain Layout
+ * @brief Densidade equivalente de circulacao.
 
- * @brief Definição da classe CRetangulo utilizando C++23 std::print.
 \end_layout
 
 \begin_layout Plain Layout
+ * @details Lama em lb/gal, perda em psi e profundidade em metros.
 
- * @details Versão moderna da classe CRetangulo que utiliza a biblioteca <print>
 \end_layout
 
 \begin_layout Plain Layout
-
- * para saída formatada de alto desempenho.
-\end_layout
-
-\begin_layout Plain Layout
-
- * @requires Compilador com suporte a C++23.
-\end_layout
-
-\begin_layout Plain Layout
-
  */
+
 \end_layout
 
 \begin_layout Plain Layout
+#ifndef CALCULADORAECD_H
 
-#include <iostream>
 \end_layout
 
 \begin_layout Plain Layout
+#define CALCULADORAECD_H
 
+\end_layout
+
+\begin_layout Plain Layout
+#include "JanelaOperacional.h"
+
+\end_layout
+
+\begin_layout Plain Layout
 #include <string>
+
+\end_layout
+
+\begin_layout Plain Layout
+/// @brief Calcula a ECD de uma condicao de circulacao.
+
+\end_layout
+
+\begin_layout Plain Layout
+class CalculadoraECD {
+
+\end_layout
+
+\begin_layout Plain Layout
+private:
+
+\end_layout
+
+\begin_layout Plain Layout
+    double densidadeLama;
+
 \end_layout
 
 \begin_layout Plain Layout
 
-#include <sstream>
+
+\end_layout
+
+\begin_layout Plain Layout
+    double perdaPressao;
+
 \end_layout
 
 \begin_layout Plain Layout
 
-#include <print>
+
+\end_layout
+
+\begin_layout Plain Layout
+    double profundidade;
+
 \end_layout
 
 \begin_layout Plain Layout
 
-using namespace std;
+
 \end_layout
 
 \begin_layout Plain Layout
 
-using namespace string_literals;
+
 \end_layout
 
 \begin_layout Plain Layout
-
-/**
-\end_layout
-
-\begin_layout Plain Layout
-
- * @class CRetangulo
-\end_layout
-
-\begin_layout Plain Layout
-
- * @brief Representa um retângulo (Versão std::print).
-\end_layout
-
-\begin_layout Plain Layout
-
- * @see CRetangulo-cout.h para a versão legada.
-\end_layout
-
-\begin_layout Plain Layout
-
- */
-\end_layout
-
-\begin_layout Plain Layout
-
-class CRetangulo {
-\end_layout
-
-\begin_layout Plain Layout
-
-    double base = 0.0;
-\end_layout
-
-\begin_layout Plain Layout
-
-    double altura = 0.0;
-\end_layout
-
-\begin_layout Plain Layout
-
 public:
-\end_layout
-
-\begin_layout Plain Layout
-
-    /** @brief Construtor padrão com log via std::println.
- */
-\end_layout
-
-\begin_layout Plain Layout
-
-    CRetangulo() { std::println("
-\backslash
-nConstrutor:
- CRetangulo().");
- };
-\end_layout
-
-\begin_layout Plain Layout
 
 \end_layout
 
 \begin_layout Plain Layout
 
-    /** @brief Construtor parametrizado.
- */
+
 \end_layout
 
 \begin_layout Plain Layout
-
-    CRetangulo(double _b,
- double _a):
- base(_b),
- altura(_a) {
-\end_layout
-
-\begin_layout Plain Layout
-
-        std::println( "
-\backslash
-nConstrutor:
- CRetangulo(double _b,
- double _a).");
-\end_layout
-
-\begin_layout Plain Layout
-
-    }
-\end_layout
-
-\begin_layout Plain Layout
+    CalculadoraECD();
 
 \end_layout
 
 \begin_layout Plain Layout
 
-    /** @brief Construtor de cópia.
- */
+
+
 \end_layout
 
 \begin_layout Plain Layout
 
-    CRetangulo(const CRetangulo& retangulo) :
- base(retangulo.base),
- altura(retangulo.altura)    {
+
+
+
+
+
 \end_layout
 
 \begin_layout Plain Layout
-
-        std::println( "
-\backslash
-nConstrutor:
- CRetangulo(const CRetangulo& retangulo).");
+    CalculadoraECD(
 \end_layout
 
 \begin_layout Plain Layout
+        double densidadeLama,
 
-    }
+
+\end_layout
+
+\begin_layout Plain Layout
+        double perdaPressao,
+
+
+
+
+\end_layout
+
+\begin_layout Plain Layout
+        double profundidade
+
+
+
+
+
+\end_layout
+
+\begin_layout Plain Layout
+    );
+
 \end_layout
 
 \begin_layout Plain Layout
@@ -453,164 +427,152 @@ nConstrutor:
 
 \begin_layout Plain Layout
 
-    virtual ~CRetangulo()      {
-\end_layout
 
-\begin_layout Plain Layout
-
-        std::println( "
-\backslash
-nDestrutor:
- ~CRetangulo().");
-\end_layout
-
-\begin_layout Plain Layout
-
-    }
-\end_layout
-
-\begin_layout Plain Layout
 
 \end_layout
 
 \begin_layout Plain Layout
 
-    void   Base(double _b)     { base = _b;
- }
-\end_layout
 
-\begin_layout Plain Layout
 
-    double Base()              { return base;
- }
-\end_layout
-
-\begin_layout Plain Layout
-
-    void   Altura(double _a)   { altura = _a;
- }
-\end_layout
-
-\begin_layout Plain Layout
-
-    double Altura()            { return altura;
- }
-\end_layout
-
-\begin_layout Plain Layout
 
 \end_layout
 
 \begin_layout Plain Layout
+    void definirDensidadeLama(
 
-    /** @brief Calcula área.
- */
+
+
+
+\end_layout
+
+\begin_layout Plain Layout
+        double valor
+
+\end_layout
+
+\begin_layout Plain Layout
+    );
 \end_layout
 
 \begin_layout Plain Layout
 
-    double Area()              { return base * altura;
- }
-\end_layout
-
-\begin_layout Plain Layout
-
-    /** @brief Calcula perímetro.
- */
-\end_layout
-
-\begin_layout Plain Layout
-
-    double Perimetro()         { return 2.0 * (base + altura);
- }
-\end_layout
-
-\begin_layout Plain Layout
 
 \end_layout
 
 \begin_layout Plain Layout
 
-    /**
+
+
+
+
 \end_layout
 
 \begin_layout Plain Layout
+    void definirPerdaPressao(
 
-     * @brief Retorna informações formatadas.
 \end_layout
 
 \begin_layout Plain Layout
-
-     * @param nome Identificador do objeto.
+        double valor
 \end_layout
 
 \begin_layout Plain Layout
+    );
 
-     */
-\end_layout
-
-\begin_layout Plain Layout
-
-    string Informacoes(string nome = "")  {
-\end_layout
-
-\begin_layout Plain Layout
-
-        string s = "
-\backslash
-nObjeto CRetangulo - "s + nome + InformacoesBaseAltura() + InformacoesAreaPerimetro() + " "s;
-\end_layout
-
-\begin_layout Plain Layout
-
-        return s;
-\end_layout
-
-\begin_layout Plain Layout
-
-    }
-\end_layout
-
-\begin_layout Plain Layout
 
 \end_layout
 
 \begin_layout Plain Layout
 
-    string InformacoesBaseAltura()    {
+
+
 \end_layout
 
 \begin_layout Plain Layout
 
-        return "
-\backslash
-n
-\backslash
-tbase = "s + to_string(base) + " altura = " + to_string(altura);
+
+
+\end_layout
+
+\begin_layout Plain Layout
+    void definirProfundidade(
+
+
+\end_layout
+
+\begin_layout Plain Layout
+        double valor
+\end_layout
+
+\begin_layout Plain Layout
+    );
+
+
 \end_layout
 
 \begin_layout Plain Layout
 
-    }
+
+
 \end_layout
 
 \begin_layout Plain Layout
 
-    string InformacoesAreaPerimetro()    {
+
+
 \end_layout
 
 \begin_layout Plain Layout
 
-        return "
-\backslash
-n
-\backslash
-tArea() = "s + to_string(Area()) + " Perimetro() = " + to_string(Perimetro());
+
+
+\end_layout
+
+\begin_layout Plain Layout
+    double getDensidadeLama() const;
 \end_layout
 
 \begin_layout Plain Layout
 
-    }
+
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+    double getPerdaPressao() const;
+
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+    double getProfundidade() const;
+
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+
 \end_layout
 
 \begin_layout Plain Layout
@@ -618,56 +580,98 @@ tArea() = "s + to_string(Area()) + " Perimetro() = " + to_string(Perimetro());
 \end_layout
 
 \begin_layout Plain Layout
+/// @brief Exige lama e profundidade positivas e perda nao negativa.
 
-    /** * @brief Entrada de dados híbrida.
+\end_layout
+
+\begin_layout Plain Layout
+    bool validarParametros() const;
+
+
+
+
+
 \end_layout
 
 \begin_layout Plain Layout
 
-     * @note Utiliza std::println para prompt e std::cin para leitura.
+
 \end_layout
 
 \begin_layout Plain Layout
 
-     */
+
+\end_layout
+
+\begin_layout Plain Layout
+/// @brief Retorna a densidade equivalente em lb/gal.
+
+
+
+
+
+\end_layout
+
+\begin_layout Plain Layout
+    double calcularECD() const;
+
 \end_layout
 
 \begin_layout Plain Layout
 
-    void EntradaDados()    {
 \end_layout
 
 \begin_layout Plain Layout
 
-        std::println( "
-\backslash
-nEntre com a base :
- ");
-         cin >> base;
+
 \end_layout
 
 \begin_layout Plain Layout
+/// @brief Compara a ECD com os dois limites da janela.
 
-        std::println( "
-\backslash
-nEntre com a altura :
- ");
-       cin >> altura;
 \end_layout
 
 \begin_layout Plain Layout
+    std::string avaliarJanela(
 
-        cin.get();
 \end_layout
 
 \begin_layout Plain Layout
+        const JanelaOperacional& janela
 
-    }
 \end_layout
 
 \begin_layout Plain Layout
+    ) const;
 
+
+
+
+
+\end_layout
+
+\begin_layout Plain Layout
 };
+
+
+
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+#endif
+
 \end_layout
 
 \end_inset
@@ -702,7 +706,7 @@ Veja informações sobre uso do formato JAVADOC em:
 \begin_layout Itemize
 \begin_inset CommandInset href
 LatexCommand href
-target "http://www.stack.nl/~dimitri/doxygen/manual/docblocks.html"
+target "https://www.doxygen.nl/manual/docblocks.html"
 literal "false"
 
 \end_inset
@@ -738,7 +742,7 @@ doxygen
 \begin_layout Itemize
 \begin_inset CommandInset href
 LatexCommand href
-target "http://www.stack.nl/~dimitri/doxygen/"
+target "https://www.doxygen.nl/"
 literal "false"
 
 \end_inset
@@ -756,25 +760,25 @@ doxygen
 \end_layout
 
 \begin_layout Itemize
-Documente o código usando o formato JAVADOC.
- Um bom exemplo de código documentado é apresentado nos arquivos da biblioteca CGnuplot,
- abra os arquivos 
+Registre no cabeçalho as unidades, as restrições de entrada e o significado do retorno.
+
+
 \family typewriter
-CGnuplot.h
+
 \family default
- e 
+
 \family typewriter
-CGnuplot.cpp
+
 \family default
- no editor de texto e veja como o código foi documentado.
+
 \end_layout
 
 \begin_layout Itemize
-Abra um terminal.
+Abra o terminal no diretório da versão.
 \end_layout
 
 \begin_layout Itemize
-Vá para o diretório onde esta o código.
+Entre na pasta que contém CMakeLists.txt e Doxyfile.
 \begin_inset Separator latexpar
 \end_inset
 
@@ -785,16 +789,16 @@ Vá para o diretório onde esta o código.
 \begin_layout LyX-Code
 
 \family typewriter
-cd /caminho/para/seu/codigo
+cd src
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Peça para o 
+Verifique a instalação antes de usar a configuração do SJOP.
 \family typewriter
-doxygen
+
 \family default
- gerar o arquivo de definições (arquivo que diz para o doxygem como deve ser a documentação).
+
 \begin_inset Note Note
 status open
 
@@ -820,16 +824,16 @@ No GNU/Linux o doxywizard pode ser instaldo com o comando yum install doxygen-do
 \begin_layout LyX-Code
 
 \family typewriter
-dogygen -g
+doxygen --version
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Peça para o 
+Execute o Doxygen com o arquivo fornecido.
 \family typewriter
-doxygen
+
 \family default
- gerar a documentação.
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -840,12 +844,12 @@ doxygen
 \begin_layout LyX-Code
 
 \family typewriter
-doxygen
+doxygen Doxyfile
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Verifique a documentação gerada abrindo o arquivo html/index.html.
+Abra a página inicial e consulte a lista de classes.
 \begin_inset Separator latexpar
 \end_inset
 
@@ -854,7 +858,7 @@ Verifique a documentação gerada abrindo o arquivo html/index.html.
 
 \begin_deeper
 \begin_layout LyX-Code
-firefox html/index.html
+firefox build/api/html/index.html
 \end_layout
 
 \begin_layout Standard
@@ -862,21 +866,21 @@ ou
 \end_layout
 
 \begin_layout LyX-Code
-chrome html/index.html
+chrome build/api/html/index.html
 \end_layout
 
 \end_deeper
 \begin_layout Standard
-Apresenta-se a seguir algumas imagens com as telas das saídas geradas pelo software 
+Na página de CalculadoraECD, confira a declaração de calcularECD e a assinatura de avaliarJanela.
 \family typewriter
-doxygen
+
 \family default
-.
+
 \end_layout
 
 \begin_layout Description
-Nota:
- 
+Nota: Mantenha o código e o Doxyfile sob controle de versão. Os arquivos HTML podem ser gerados localmente.
+
 \begin_inset space ~
 \end_inset
 
@@ -884,15 +888,15 @@ Nota:
 \begin_inset Newline newline
 \end_inset
 
-Não perca de vista a visão do todo;
- do projeto de engenharia como um todo.
- Cada capítulo,
- cada seção,
- cada parágrafo deve se encaixar.
- Este é um diferencial fundamental do engenheiro em relação ao técnico,
- a capacidade de desenvolver projetos,
- de ver o todo e suas diferentes partes,
- de modelar processos/sistemas/produtos de engenharia.
+
+
+
+
+
+
+
+
+
 \end_layout
 
 \end_body

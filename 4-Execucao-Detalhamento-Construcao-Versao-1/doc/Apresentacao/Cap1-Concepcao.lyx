@@ -27,11 +27,11 @@
 \usepackage{listings}
 \end_preamble
 \use_default_options false
-\master DocumentoMestre-Trabalho-ProgramacaoPratica.lyx
+\master LENEP-ProjetoEngenharia-Master-Apresentacao.lyx
 \maintain_unincluded_children false
 \language brazilian
 \language_package auto
-\inputencoding auto
+\inputencoding utf8
 \fontencoding global
 \font_roman "default" "default"
 \font_sans "default" "default"
@@ -286,6 +286,8 @@ Nome
 
 \begin_layout Plain Layout
 
+
+Simulador de Janela Operacional de Perfuração (SJOP)
 \end_layout
 
 \end_inset
@@ -308,6 +310,8 @@ Componentes principais
 
 \begin_layout Plain Layout
 
+
+Núcleo C++17, terminal, interface Qt 6 e gráficos com Gnuplot.
 \end_layout
 
 \end_inset
@@ -330,6 +334,8 @@ Missão
 
 \begin_layout Plain Layout
 
+
+Comparar a ECD aos limites de poro e de fratura.
 \end_layout
 
 \end_inset
@@ -378,13 +384,35 @@ Apresenta-se a seguir a especificação do software.
 \end_layout
 
 \begin_layout Standard
-....coloque aqui a especificação...
+O SJOP recebe um perfil de poço e os parâmetros da simulação. Para cada intervalo com informação sônica, calcula a porosidade, a densidade e as geopressões. A análise associa a ECD à janela válida com ponto médio mais próximo da profundidade solicitada.
 \end_layout
 
 \begin_layout Standard
-...eventualmente coloque imagem ilustrativa geral, mostrando o que se pretente
- (primeira ideia) do software; normalmente esta figura já será mais detalhada
- que aquela apresentada no escopo...
+A primeira versão analisa uma condição de circulação por execução e separa os resultados por poço. 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+par
+\end_layout
+
+\end_inset
+
+
+\begin_inset Graphics
+	filename imagens/01_Visao_Geral_do_Funcionamento_do_Simulador.png
+	width 95text%
+	height 68theight%
+	keepAspectRatio
+
+\end_inset
+
+
+
+
 \end_layout
 
 \begin_layout Section
@@ -469,8 +497,8 @@ RF-01
 \begin_inset Text
 
 \begin_layout Plain Layout
-O sistema deve conter uma base de dados xxx.
- O usuário deve ser capaz de xxx.
+Permitir a leitura e consulta de profundidades, tempos de trânsito, tipos de camada e parâmetros do poço.
+
 \end_layout
 
 \end_inset
@@ -509,7 +537,7 @@ RF-02
 \begin_inset Text
 
 \begin_layout Plain Layout
-O usuário deverá ter liberdade para xxxx.
+Permitir alterar as propriedades petrofísicas, o coeficiente de Poisson e os parâmetros de Eaton.
 \end_layout
 
 \end_inset
@@ -548,7 +576,7 @@ RF-03
 \begin_inset Text
 
 \begin_layout Plain Layout
-Deve permitir o carregamento de arquivos criados pelo software.
+Ler os dados em CSV e exportar o perfil completo, as janelas e o resultado de ECD.
 \end_layout
 
 \end_inset
@@ -590,7 +618,7 @@ RF-04
 \begin_inset Text
 
 \begin_layout Plain Layout
-Deve permitir a escolha da equação xxx.
+Aplicar Eaton para estimar a pressão de poro. A seleção entre correlações depende da inclusão de um segundo modelo.
 \end_layout
 
 \end_inset
@@ -632,7 +660,7 @@ RF-05
 \begin_inset Text
 
 \begin_layout Plain Layout
-O usuário deve ter tal liberdade para escolher xxx.
+Permitir escolher a profundidade, a densidade da lama e a perda de pressão para avaliar a ECD.
 \end_layout
 
 \end_inset
@@ -671,9 +699,9 @@ RF-06
 \begin_inset Text
 
 \begin_layout Plain Layout
-O usuário poderá plotar seus resultados em um gráfico.
- O gráfico poderá ser salvo como imagem ou ter seus dados exportados como
- texto.
+Gerar sete gráficos no Gnuplot e disponibilizar as tabelas de resultados em CSV.
+
+
 \end_layout
 
 \end_inset
@@ -736,7 +764,7 @@ RNF-01
 \begin_inset Text
 
 \begin_layout Plain Layout
-Os cálculos devem ser feitos utilizando-se xxxx.
+Aplicar Wyllie e Eaton com unidades consistentes e preservar seis casas decimais nos CSVs de referência.
 \end_layout
 
 \end_inset
@@ -778,19 +806,19 @@ RNF-02
 \begin_inset Text
 
 \begin_layout Plain Layout
-O programa deverá ser multi-plataforma, podendo ser executado em 
+Manter o núcleo em C++17 independente de Qt e permitir a compilação com CMake em diferentes plataformas.
 \emph on
-Windows
+
 \emph default
-, 
+
 \emph on
-GNU/Linux
+
 \emph default
- ou 
+
 \emph on
-Mac
+
 \emph default
-.
+
 \end_layout
 
 \end_inset
@@ -983,7 +1011,7 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Caso de uso 1
+Caso de uso 1 — Avaliar a ECD
 \begin_inset CommandInset label
 LatexCommand label
 name "cap:Exemplo-de-um-caso-de-uso (tabela)"
@@ -1027,6 +1055,8 @@ Nome do caso de uso:
 
 \begin_layout Plain Layout
 
+
+Avaliar a densidade equivalente de circulação.
 \end_layout
 
 \end_inset
@@ -1047,6 +1077,8 @@ Resumo/descrição:
 
 \begin_layout Plain Layout
 
+
+Comparar a ECD à janela de uma camada do poço.
 \end_layout
 
 \end_inset
@@ -1067,6 +1099,8 @@ Etapas:
 
 \begin_layout Plain Layout
 
+
+Carregar o perfil e os parâmetros, executar os modelos, selecionar a janela e consultar os limites.
 \end_layout
 
 \end_inset
@@ -1087,6 +1121,8 @@ Cenários alternativos:
 
 \begin_layout Plain Layout
 
+
+Sem janela válida, interromper a análise. Em caso de dados inválidos, corrigir a entrada e repetir.
 \end_layout
 
 \end_inset
@@ -1126,24 +1162,26 @@ status open
 \end_layout
 
 \begin_layout Standard
-....coloque aqui caso de uso geral, descrição + figura(s)...
+O usuário prepara os arquivos, define as condições de circulação e solicita a simulação.
 \end_layout
 
 \begin_layout Standard
-exemplo...
+O núcleo de cálculo atende ao terminal e à interface gráfica.
 \end_layout
 
 \begin_layout Standard
-O diagrama de caso de uso geral da Figura 
+A Figura 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cap:Diagrama-caso-uso-geral"
 
 \end_inset
 
- mostra o usuário acessando os sistemas de ajuda do software, calculando
- a área de uma função ou analisando resultados.
- 
+ relaciona o usuário às operações de entrada, cálculo, consulta e exportação.
+
+
+
+
 \end_layout
 
 \begin_layout Standard
@@ -1155,7 +1193,8 @@ status open
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename imagens/DiagramaDeCasoUso-Geral.png
+
+	filename imagens/02_CasoDeUsoGeral.png
 	lyxscale 50
 	width 100text%
 	height 80theight%
@@ -1212,43 +1251,49 @@ do software
 \end_layout
 
 \begin_layout Standard
-....coloque aqui casos de uso específicos, descrição + figura(s)...
+O caso específico detalha a avaliação da ECD após a construção das janelas.
 \end_layout
 
 \begin_layout Standard
-exemplo...O caso de uso Calcular área função descrito na Figura 
+A avaliação indicada na Figura 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cap:Diagrama-caso-uso-geral"
 
 \end_inset
 
- e na Tabela 
+ e descrita na Tabela 
+
+
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cap:Exemplo-de-um-caso-de-uso (tabela)"
 
 \end_inset
 
- é detalhado na Figura 
+ aparece em detalhe na Figura 
+
+
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cap:Diagrama-de-caso-de-uso-especifico:Titulo"
 
 \end_inset
 
-.
- O usuário criará um objeto função matemática, um objeto para sua integração;
- em seguida, definirá o intervalo de integração, calculará a área da função
- criada e,  por fim, analisará os resultados (eventualmente gerará gráficos
- com os resultados obtidos utilizando um sistema externo, como o software
- 
+. O teste 03 usa o perfil Augusto, lama de 13,90 lb/gal, perda de 980 psi e profundidade de 4.180 m.
+
+
+
+
+
+
+
 \emph on
-gnuplot
+
 \emph default
-).
- Este diagrama de caso de uso ilustra as etapas a serem executadas pelo
- usuário ou sistema, a iteração do usuário com o sistema.
+
+
+
 \end_layout
 
 \begin_layout Standard
@@ -1260,8 +1305,12 @@ status open
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename imagens/DiagramaDeCasoDeUso-Especifico-AnaliseDosResultados.png
+
+	filename imagens/03_CasoDeUsoEspecifico.png
 	width 100text%
+
+	height 70theight%
+	keepAspectRatio
 
 \end_inset
 
@@ -1272,7 +1321,7 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Diagrama de caso de uso específico – Título
+Diagrama de caso de uso específico — Avaliar a ECD
 \begin_inset CommandInset label
 LatexCommand label
 name "cap:Diagrama-de-caso-de-uso-especifico:Titulo"
@@ -1293,7 +1342,7 @@ name "cap:Diagrama-de-caso-de-uso-especifico:Titulo"
 \end_layout
 
 \begin_layout Description
-Nota: 
+Nota: O programa registra a profundidade média da janela escolhida. A profundidade solicitada é a utilizada na fórmula da ECD.
 \begin_inset space ~
 \end_inset
 
@@ -1301,11 +1350,11 @@ Nota:
 \begin_inset Newline newline
 \end_inset
 
-Não perca de vista a visão do todo; do projeto de engenharia como um todo.
- Cada capítulo, cada seção, cada parágrafo deve se encaixar.
- Este é um diferencial fundamental do engenheiro em relação ao técnico,
- a capacidade de desenvolver projetos, de ver o todo e suas diferentes partes,
- de modelar processos/sistemas/produtos de engenharia.
+
+
+
+
+
 \end_layout
 
 \end_body

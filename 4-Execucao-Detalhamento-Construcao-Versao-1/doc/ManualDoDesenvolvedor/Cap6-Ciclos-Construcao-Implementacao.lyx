@@ -26,11 +26,11 @@
 \usepackage{listings}
 \end_preamble
 \use_default_options false
-\master DocumentoMestre-Trabalho-ProgramacaoPratica.lyx
+\master ProjetoEngenharia-ManualDoDesenvolvedor.lyx
 \maintain_unincluded_children false
 \language brazilian
 \language_package auto
-\inputencoding auto
+\inputencoding utf8
 \fontencoding global
 \font_roman "default" "default"
 \font_sans "default" "default"
@@ -162,21 +162,21 @@ thechapter - Implementação}
 \end_layout
 
 \begin_layout Standard
-Neste capítulo, são apresentados os códigos fonte implementados.
+Os arquivos de cabeçalho declaram o contrato das classes. Os arquivos de implementação definem os algoritmos e o programa principal organiza a execução.
 \end_layout
 
 \begin_layout Description
-Nota: os códigos devem ser documentados usando padrão 
+Nota: Os comentários de API seguem a sintaxe reconhecida pelo Doxygen.
 \series bold
-javadoc
+
 \series default
-.
- Posteriormente usar o programa 
+
+
 \series bold
-doxygen 
+
 \series default
-para gerar a documentação no formato html.
- 
+
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -200,7 +200,7 @@ literal "false"
 Veja exemplo aqui 
 \begin_inset CommandInset href
 LatexCommand href
-target "http://www.stack.nl/~dimitri/doxygen/manual/docblocks.html"
+target "https://www.doxygen.nl/manual/docblocks.html"
 literal "false"
 
 \end_inset
@@ -210,15 +210,15 @@ literal "false"
 
 \end_deeper
 \begin_layout Description
-Nota: ao longo deste capítulo usamos inclusão direta de arquivos externos
- usando o pacote 
+Nota: As listagens usam caminhos relativos à pasta deste documento. Mantenha a estrutura de src e test.
+
 \emph on
-listings
+
 \emph default
- do \SpecialChar LaTeX
-.
- Maiores detalhes de como a saída pode ser gerada estão disponíveis nos
- links abaixo.
+
+
+
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -293,16 +293,16 @@ Se o arquivo já existe, você pode mudar a codificação no Kate/Gedit indo
 \end_layout
 
 \begin_layout Standard
-Apresenta-se a seguir um conjunto de classes (arquivos .h e .cpp) além do
- programa 
+O CMake compila a biblioteca sjop e liga os executáveis ao mesmo núcleo. Para compilar a interface Qt 6, configure o projeto com -DSJOP_GUI=ON.
+
 \family typewriter
-main
+
 \family default
-.
+
 \end_layout
 
 \begin_layout Standard
-Apresenta-se na listagem 
+A listagem 
 \begin_inset ERT
 status open
 
@@ -310,7 +310,7 @@ status open
 
 
 \backslash
-ref{CSimulador-nome.h}
+ref{SimuladorJanelaOperacional.h}
 \end_layout
 
 \end_inset
@@ -322,15 +322,15 @@ status open
 \begin_layout Plain Layout
 note que dentro de 
 \backslash
-ref{CAplicacao-h} temos o label; o mesmo deve ser igual ao que se encontra
- abaixo label={CSimulador-nome}
+ref{SimuladorJanelaOperacional-h} temos o label; o mesmo deve ser igual ao que se encontra
+ abaixo label={SimuladorJanelaOperacional}
 \end_layout
 
 \end_inset
 
- o arquivo com código da classe 
+ declara 
 \family typewriter
-CSimulador-nome
+SimuladorJanelaOperacional
 \family default
 .
 \end_layout
@@ -343,10 +343,14 @@ status open
 
 
 \backslash
-lstset{style=C++} 
+lstset{style=C++,basicstyle=
 \backslash
-lstinputlisting[ caption={Arquivo de cabeçalho da classe CSimulador-nome},
- label={CSimulador-nome.h}] {../../src/CSimulador-nome.h}
+footnotesize
+\backslash
+ttfamily} 
+\backslash
+lstinputlisting[ caption={Arquivo de cabeçalho da classe SimuladorJanelaOperacional},
+ label={SimuladorJanelaOperacional.h}] {../../src/include/SimuladorJanelaOperacional.h}
 \end_layout
 
 \end_inset
@@ -355,7 +359,7 @@ lstinputlisting[ caption={Arquivo de cabeçalho da classe CSimulador-nome},
 \end_layout
 
 \begin_layout Standard
-Apresenta-se na listagem 
+A listagem 
 \begin_inset ERT
 status open
 
@@ -363,51 +367,14 @@ status open
 
 
 \backslash
-ref{CSimulador-nome.cpp}
+ref{SimuladorJanelaOperacional.cpp}
 \end_layout
 
 \end_inset
 
- o arquivo de implementação da classe 
+ implementa 
 \family typewriter
-CAplicacao
-\family default
-.
- 
-\end_layout
-
-\begin_layout Standard
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-lstset{style=C++} 
-\backslash
-lstinputlisting[ caption={Arquivo de implementação da classe CSimulador-nome},
- label={CSimulador-nome.cpp}] {../../src/CSimulador-nome.cpp}
-\end_layout
-
-\end_inset
-
-Apresenta-se na listagem 
-\begin_inset ERT
-status open
-
-\begin_layout Plain Layout
-
-
-\backslash
-ref{Simulador-nome.cpp}
-\end_layout
-
-\end_inset
-
- o programa que usa a classe 
-\family typewriter
-CSimulador-nome
+SimuladorJanelaOperacional
 \family default
 .
  
@@ -421,7 +388,52 @@ status open
 
 
 \backslash
-lstset{style=C++} 
+lstset{style=C++,basicstyle=
+\backslash
+footnotesize
+\backslash
+ttfamily} 
+\backslash
+lstinputlisting[ caption={Arquivo de implementação da classe SimuladorJanelaOperacional},
+ label={SimuladorJanelaOperacional.cpp}] {../../src/src/SimuladorJanelaOperacional.cpp}
+\end_layout
+
+\end_inset
+
+A listagem 
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+ref{main.cpp}
+\end_layout
+
+\end_inset
+
+ mostra o uso de 
+\family typewriter
+SimuladorJanelaOperacional
+\family default
+.
+ 
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+lstset{style=C++,basicstyle=
+\backslash
+footnotesize
+\backslash
+ttfamily} 
 \backslash
 lstinputlisting[ caption={
 \end_layout
@@ -430,7 +442,7 @@ lstinputlisting[ caption={
 
 Arquivo de implementação da função 
 \backslash
-texttt{main()}}, label={Simulador-nome.cpp}] {../../src/Simulador-nome.cpp}
+texttt{main()}}, label={main.cpp}] {../../src/src/main.cpp}
 \end_layout
 
 \end_inset
@@ -462,7 +474,7 @@ status open
 \backslash
 lstset{style=out}   
 \backslash
-lstinputlisting[caption=] {../../src/Simulador-nome.out}
+lstinputlisting[caption=] {../../test/Teste-03.out}
 \end_layout
 
 \end_inset
@@ -471,7 +483,7 @@ lstinputlisting[caption=] {../../src/Simulador-nome.out}
 \end_layout
 
 \begin_layout Description
-Nota: 
+Nota: A execução por argumentos grava os CSVs em diretórios separados.
 \begin_inset space ~
 \end_inset
 
@@ -479,11 +491,11 @@ Nota:
 \begin_inset Newline newline
 \end_inset
 
-Não perca de vista a visão do todo; do projeto de engenharia como um todo.
- Cada capítulo, cada seção, cada parágrafo deve se encaixar.
- Este é um diferencial fundamental do engenheiro em relação ao técnico,
- a capacidade de desenvolver projetos, de ver o todo e suas diferentes partes,
- de modelar processos/sistemas/produtos de engenharia.
+
+
+
+
+
 \end_layout
 
 \end_body

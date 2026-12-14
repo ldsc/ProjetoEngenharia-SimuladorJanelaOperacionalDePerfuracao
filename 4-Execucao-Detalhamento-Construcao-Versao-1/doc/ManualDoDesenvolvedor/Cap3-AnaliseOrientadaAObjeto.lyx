@@ -37,10 +37,11 @@
 %\renewcommand{\lstlistlistingname}{Lista de códigos}
 \end_preamble
 \use_default_options false
+\master ProjetoEngenharia-ManualDoDesenvolvedor.lyx
 \maintain_unincluded_children false
 \language brazilian
 \language_package auto
-\inputencoding auto
+\inputencoding utf8
 \fontencoding global
 \font_roman "default" "default"
 \font_sans "default" "default"
@@ -174,18 +175,18 @@ name "sec:AOO"
 \end_layout
 
 \begin_layout Standard
-A terceira etapa do desenvolvimento de um projeto de engenharia, no nosso
- caso um software aplicado a engenharia de petróleo, é a AOO – Análise Orientada
- a Objeto.
- A AOO utiliza algumas regras para identificar os objetos de interesse,
- as relacões entre os pacotes, as classes, os atributos, os métodos, as
- heranças, as associações, as agregações, as composições e as dependências.
- 
+A análise orientada a objeto identifica os dados que descrevem o poço e as operações que os transformam em uma janela de circulação.
+
+
+
+
+
+
 \end_layout
 
 \begin_layout Standard
-O modelo de análise deve ser conciso, simplificado e deve mostrar o que
- deve ser feito, não se preocupando como isso será realizado.
+A distinção entre propriedades da camada e condições de circulação permite alterar a ECD sem mudar o perfil geológico.
+
 \end_layout
 
 \begin_layout Standard
@@ -215,8 +216,8 @@ algumas notas tem lembretes para mim mesmo.
 
 \end_inset
 
-O resultado da análise é um conjunto de diagramas que identificam os objetos
- e seus relacionamentos.
+Os diagramas representam a estrutura dos objetos e as mensagens necessárias para executar o cálculo.
+
 \end_layout
 
 \begin_layout Section
@@ -251,9 +252,13 @@ status open
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename imagens/DiagramaDeClasses.png
+
+	filename imagens/04a_classes_controle_dados.png
 	lyxscale 50
 	width 100text%
+
+	height 70theight%
+	keepAspectRatio
 
 \end_inset
 
@@ -264,7 +269,7 @@ status open
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Diagrama de classes
+Classes de controle e dados do poço
 \begin_inset CommandInset label
 LatexCommand label
 name "cap:Diagrama-de-classes"
@@ -285,17 +290,39 @@ name "cap:Diagrama-de-classes"
 \end_layout
 
 \begin_layout Standard
-Nota: 
+O segundo grupo mostra a dependência dos modelos em relação aos parâmetros e às camadas. 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+par
+\end_layout
+
+\end_inset
+
+
+\begin_inset Graphics
+	filename imagens/04b_classes_modelos_resultados.png
+	width 95text%
+	height 68theight%
+	keepAspectRatio
+
+\end_inset
+
+
 \begin_inset space ~
 \end_inset
 
- 
+
 \begin_inset Newline newline
 \end_inset
 
-deve ocupar toda a página impressa! se necessário rotacionar 90 graus; SE
- NECESSÁRIO DIVIDIR EM 2 PÁGINAS; o importante é que toda figura/tabela
- deve ser bem legível (fonte mínima = 10).
+
+
+
 \end_layout
 
 \begin_layout Subsection
@@ -310,15 +337,15 @@ name "subsec:Dicionário-de-classes"
 \end_layout
 
 \begin_layout Itemize
-Classe CNomeClasse: representa.....
+Poco reúne as camadas. Camada armazena topo, base, tempo de trânsito e propriedades calculadas. ParametrosSimulacao contém as constantes do ensaio.
 \end_layout
 
 \begin_layout Itemize
-Classe CNomeClasse: representa.....
+ModeloPetrofisico calcula a porosidade e a densidade. ModeloGeopressoes estima a sobrecarga e a pressão de poro. ModeloFratura determina a tensão horizontal mínima.
 \end_layout
 
 \begin_layout Itemize
-Classe CNomeClasse: representa.....
+SimuladorJanelaOperacional coordena os modelos. JanelaOperacional guarda Gp e Gf. CalculadoraECD classifica a circulação e Resultados registra os valores.
 \end_layout
 
 \begin_layout Section
@@ -406,8 +433,8 @@ reference "cap:Diagrama-de-sequencia"
 \end_layout
 
 \begin_layout Itemize
-[Aqui a ênfase é o entendimento da sequência com que as mensagens são trocadas,
- a ordem temporal.]
+O carregamento precede os modelos de formação. A avaliação dinâmica exige que as janelas já estejam disponíveis.
+
 \end_layout
 
 \begin_layout Standard
@@ -420,9 +447,13 @@ status open
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename imagens/DiagramaDeSequencia-Eventos.png
+
+	filename imagens/05_sequencia_geral.png
 	lyxscale 50
 	width 100text%
+
+	height 70theight%
+	keepAspectRatio
 
 \end_inset
 
@@ -478,16 +509,38 @@ name "subsec: Diagrama de sequência específico"
 \end_layout
 
 \begin_layout Standard
-...
+Para avaliar uma condição de circulação, o controlador recebe a densidade da lama, a perda anular e a profundidade solicitada.
 \end_layout
 
 \begin_layout Itemize
-[deve mostrar uma sequência específica; NÃO É PARA REPETIR O GERAL COM 1-2
- coisas diferentes!
+CalculadoraECD converte metros em pés. O controlador procura o ponto médio válido mais próximo e passa a janela ao classificador.
+
 \end_layout
 
 \begin_layout Standard
-é um novo diagrama; detalhando algo! ]
+Resultados conserva a profundidade selecionada e os gradientes usados. 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+par
+\end_layout
+
+\end_inset
+
+
+\begin_inset Graphics
+	filename imagens/06_sequencia_especifica.png
+	width 95text%
+	height 68theight%
+	keepAspectRatio
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Section
@@ -545,21 +598,23 @@ No diagrama de comunicação o foco é a interação e a troca de mensagens e
 \end_layout
 
 \begin_layout Itemize
-[Pode ser a repetição de um diagrama de sequência; mas note que o formato
- do gráfico é diferente, aqui a ênfase é o entendimento das mensagens que
- chegam e saem de cada objeto.]
+Os objetos trocam os valores de profundidade, pressão e densidade por chamadas locais.
+
+
 \end_layout
 
 \begin_layout Standard
-Veja na Figura 
+A Figura 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "subsec:Diagrama-de-Comunicação"
 
 \end_inset
 
- o diagrama de comunicação mostrando a sequência de blablabla.
- Observe que ....
+ mostra as mensagens entre o controlador, os modelos e a coleção de resultados.
+
+
+
 \end_layout
 
 \begin_layout Standard
@@ -572,9 +627,13 @@ status open
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename imagens/DiagramaDeComunicacao.png
+
+	filename imagens/07_comunicacao.png
 	lyxscale 85
 	width 100text%
+
+	height 70theight%
+	keepAspectRatio
 
 \end_inset
 
@@ -644,30 +703,32 @@ Um diagrama de máquina de estado representa os diversos estados que o objeto
 \end_layout
 
 \begin_layout Standard
-Veja na Figura 
+A Figura 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cap:Diagrama-de-maquina-de-estado"
 
 \end_inset
 
- o diagrama de máquina de estado para o objeto XXX.
- Observe que....
+ apresenta os estados da CalculadoraECD durante a preparação e a avaliação dos dados.
+
+
+
 \end_layout
 
 \begin_layout Itemize
-Lembre-se, são os estados de um objeto específico e não uma sequência de
- cálculo; as sequência já foram mostrados nos diagramas de sequência e comunicaç
-ão!!
+Antes da avaliação, a calculadora deve ter lama e profundidade positivas.
+
+
 \end_layout
 
 \begin_layout Itemize
-Vou repetir; Não faça o diagrama de máquina de estado como sendo uma repetição
- dos diagramas de sequência! 
+Com perda nula, a ECD coincide com a densidade da lama.
+
 \end_layout
 
 \begin_layout Itemize
-Este diagrama trata dos estados de um objeto único/específico!
+Se a entrada for inválida, calcularECD lança uma exceção.
 \end_layout
 
 \begin_layout Standard
@@ -680,9 +741,13 @@ status open
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename imagens/DiagramaDeEstado-ClasseSimulador.png
+
+	filename imagens/08_estado_calculadora_ecd.png
 	lyxscale 85
 	width 100text%
+
+	height 70theight%
+	keepAspectRatio
 
 \end_inset
 
@@ -725,40 +790,42 @@ name "sec: Diagrama de atividades"
 \end_layout
 
 \begin_layout Standard
-.....
+A atividade detalhada é o cálculo da ECD para uma condição de circulação.
 \end_layout
 
 \begin_layout Standard
-Veja na Figura 
+A Figura 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cap:Diagrama-de-atividades"
 
 \end_inset
 
- o diagrama de atividades correspondente a uma atividade específica do diagrama
- de máguina de estado.
- Observe que....
+ detalha as operações da calculadora.
+
+
+
+
 \end_layout
 
 \begin_layout Standard
-...descrever em detalhes uma atividade específica..não pode ser a sequência de
- uso geral, trata-se de um caso específico, detalhado do diagrama de máquina
- de estado.
+A calculadora converte a profundidade usando 3,28084 pés por metro e avalia a contribuição da perda de pressão.
+
+
 \end_layout
 
 \begin_layout Itemize
-Lembrar que o diagrama de sequência é a representação de um método de cálculo
- específico.
- 
+Dividir a perda em psi por 0,052 vezes a profundidade em pés.
+
+
 \end_layout
 
 \begin_layout Itemize
-Não é para fazer o diagrama de atividades do método de gerenciamento!!!
+Somar o incremento ao peso de lama em lb/gal.
 \end_layout
 
 \begin_layout Itemize
-Coloque aqui um diagrama de atividades que mostra contas/cálculos! 
+Comparar o resultado com Gp e Gf. A igualdade com qualquer limite pertence à respectiva classe de risco.
 \end_layout
 
 \begin_layout Standard
@@ -771,9 +838,13 @@ status open
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename imagens/DiagramaDeAtividade-ClasseIntegral-MetodoArea.png
+
+	filename imagens/09_atividades_calcular_ecd.png
 	lyxscale 85
 	width 100text%
+
+	height 70theight%
+	keepAspectRatio
 
 \end_inset
 
@@ -805,7 +876,7 @@ name "cap:Diagrama-de-atividades"
 \end_layout
 
 \begin_layout Description
-Nota: 
+Nota: A escolha da janela pertence ao controlador. O cálculo da densidade pertence à CalculadoraECD.
 \begin_inset space ~
 \end_inset
 
@@ -813,11 +884,11 @@ Nota:
 \begin_inset Newline newline
 \end_inset
 
-Não perca de vista a visão do todo; do projeto de engenharia como um todo.
- Cada capítulo, cada seção, cada parágrafo deve se encaixar.
- Este é um diferencial fundamental do engenheiro em relação ao técnico,
- a capacidade de desenvolver projetos, de ver o todo e suas diferentes partes,
- de modelar processos/sistemas/produtos de engenharia.
+
+
+
+
+
 \end_layout
 
 \end_body

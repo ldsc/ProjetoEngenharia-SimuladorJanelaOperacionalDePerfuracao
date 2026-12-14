@@ -25,9 +25,8 @@
 % disponibilizado em /usr/share/texmf/doc/latex/styles/listings.dvi
 \usepackage{listings}
 \end_preamble
-\options normaltoc, sumarioincompleto
 \use_default_options false
-\master DocumentoMestre-Trabalho-ProgramacaoPratica.lyx
+\master ProjetoEngenharia-ManualDoUsuario.lyx
 \maintain_unincluded_children false
 \language brazilian
 \language_package auto
@@ -53,10 +52,10 @@
 \paperfontsize 12
 \spacing onehalf
 \use_hyperref true
-\pdf_title "Título da Monografia - Dissertação - Tese"
-\pdf_author "Nome do Autor"
-\pdf_subject "Descrever assunto"
-\pdf_keywords "Copiar do resumo"
+\pdf_title "Simulador de Janela Operacional de Perfuração — SJOP 1.0"
+\pdf_author "Arthur Versiani Gomes da Silva e Augusto Caio Rotte Fernandes Oliveira"
+\pdf_subject "SJOP 1.0"
+\pdf_keywords "Geopressões, ECD, perfuração"
 \pdf_bookmarks true
 \pdf_bookmarksnumbered true
 \pdf_bookmarksopen true
@@ -119,11 +118,11 @@
 \begin_body
 
 \begin_layout Part
-Manual do Usuário 
+Manual do Usuário do Simulador de Janela Operacional de Perfuração
 \begin_inset Newline newline
 \end_inset
 
-TÍTULO DO PROJETO/SOFTWARE
+
 \begin_inset Index idx
 status open
 
@@ -158,7 +157,7 @@ Instalação
 \end_layout
 
 \begin_layout Standard
-A seguir instruções para instalação do software.
+O SJOP pode ser usado pelo terminal ou pela interface gráfica. Para repetir os ensaios no Windows x64, extraia a pasta completa e abra Executar.bat em test.
 \end_layout
 
 \begin_layout Section
@@ -166,10 +165,11 @@ Baixando o software
 \end_layout
 
 \begin_layout Standard
-O software foi disponibilizado no site 
+O repositório do projeto está em 
 \begin_inset CommandInset href
 LatexCommand href
-target "https://github.com/ldsc"
+name "SJOP no GitHub (ldsc)"
+target "https://github.com/ldsc/ProjetoEngenharia-SimuladorJanelaOperacionalDePerfuracao"
 literal "false"
 
 \end_inset
@@ -189,7 +189,7 @@ jetoEspecifico
 \end_layout
 
 \begin_layout Standard
-Lá você encontra instruções atualizadas para baixar e instalar.
+Para compilar, abra a pasta src da versão 1.0 no VS Code. Conserve test no mesmo nível de src. Os cinco perfis e o arquivo de parâmetros ficam em test/data.
 \begin_inset Note Note
 status open
 
@@ -249,11 +249,11 @@ literal "false"
 
 \begin_deeper
 \begin_layout Itemize
-Para instalar no GNU/Linux use o comando 
+Use CMake 3.20 ou superior e um compilador com suporte a C++17. Configure com cmake -S . -B build e compile com cmake --build build --config Release.
 \family typewriter
-dnf install gcc
+
 \family default
-.
+
 \end_layout
 
 \end_deeper
@@ -277,6 +277,11 @@ apague se não usa Qt;
 
 
 \end_layout
+
+\begin_layout Standard
+Para gerar simulador_gui, acrescente -DSJOP_GUI=ON na configuração e utilize Qt 6 Widgets. O Gnuplot deve estar no PATH para gerar gráficos. A primeira versão analisa uma condição de circulação por execução e separa os resultados por poço.
+\end_layout
+
 
 \begin_layout Standard
 \begin_inset Note Note

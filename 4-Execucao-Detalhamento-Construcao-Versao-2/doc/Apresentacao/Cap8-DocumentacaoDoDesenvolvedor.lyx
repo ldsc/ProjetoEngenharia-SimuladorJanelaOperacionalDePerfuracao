@@ -1,0 +1,441 @@
+#LyX 2.3 created this file. For more info see http://www.lyx.org/
+\lyxformat 544
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass extbook
+\begin_preamble
+\usepackage {graphicx}
+\usepackage {longtable}
+\usepackage {indentfirst}
+\renewenvironment{center}{\par\centering}{\par}
+
+% Comentar linhas abaixo se não estiver usando pacote abntex
+% ou se o pacote ainda não foi instalado.
+% neste caso sugere-se usar citações no padrão apalike (lembra o da anbt).
+%\usepackage[alf ,abnt-etal-cite=2 , abnt-year-extra-label=yes , abnt-etal-list=0]{abntcite}
+%\usepackage {helvet}
+%\renewcommand {\familydefault}{\sfdefault}
+
+% Para uso de listagens de código
+\usepackage{color}
+\definecolor{azulclaro}{rgb}{0.6,1,1}%   rgb color model
+% Informa que vai usar o pacote listings, 
+% disponibilizado em /usr/share/texmf/doc/latex/styles/listings.dvi
+\usepackage{listings}
+\end_preamble
+\use_default_options false
+\master LENEP-ProjetoEngenharia-Master-Apresentacao.lyx
+\maintain_unincluded_children false
+\language brazilian
+\language_package auto
+\inputencoding utf8
+\fontencoding global
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement h
+\paperfontsize 12
+\spacing onehalf
+\use_hyperref false
+\papersize a4paper
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 0
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 0
+\use_minted 0
+\index Índice
+\shortcut idx
+\color #008000
+\end_index
+\paperwidth 210mm
+\paperheight 297mm
+\leftmargin 30mm
+\topmargin 25mm
+\rightmargin 20mm
+\bottommargin 20mm
+\secnumdepth 2
+\tocdepth 2
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle fancy
+\tracking_changes false
+\output_changes false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\end_header
+
+\begin_body
+
+\begin_layout Chapter
+Documentação para o Desenvolvedor
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+lhead{
+\backslash
+thechapter - Documentação} 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Este capítulo descreve a compilação do SJOP e a geração da referência de classes.
+
+
+
+
+\end_layout
+
+\begin_layout Description
+Nota: O manual do usuário é apresentado em um documento separado.
+ Veja diretório "doc/ManualDoUsuario".
+\end_layout
+
+\begin_layout Section
+Dependências para compilar o software
+\end_layout
+
+\begin_layout Standard
+Para compilar o software é necessário atender as seguintes dependências:
+\end_layout
+
+\begin_layout Itemize
+Use um compilador compatível com C++17, como o GCC disponível em 
+\begin_inset CommandInset href
+LatexCommand href
+name "http://gcc.gnu.org"
+target "http://gcc.gnu.org"
+literal "false"
+
+\end_inset
+
+.
+
+
+
+\family typewriter
+
+\family default
+
+\end_layout
+
+\begin_layout Itemize
+CMake 3.20 ou superior configura a biblioteca sjop, os executáveis e o CTest.
+
+\end_layout
+
+\begin_layout Itemize
+Instale o Gnuplot de 
+\family typewriter
+
+\family default
+
+\begin_inset CommandInset href
+LatexCommand href
+target "http://www.gnuplot.info/"
+literal "false"
+
+\end_inset
+
+ e confira a variável PATH.
+
+
+
+\family typewriter
+
+\family default
+
+
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+Coloque aqui quaisquer dependências de arquivos com dados
+\end_layout
+
+\end_inset
+
+Qt 6 Widgets é necessário para o alvo simulador_gui.
+\end_layout
+
+\begin_layout Itemize
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+Coloque aqui quaisquer dependências de softwares ou sistemas externos
+\end_layout
+
+\end_inset
+
+Para gerar a referência HTML, instale o Doxygen.
+\end_layout
+
+\begin_layout Section
+Como gerar a documentação usando doxygen
+\end_layout
+
+\begin_layout Standard
+O arquivo Doxyfile inclui os diretórios include, src e gui. O exemplo mostra como documentar parâmetros, resultados e restrições dos métodos.
+
+
+\family typewriter
+
+\family default
+
+
+\family typewriter
+
+\family default
+
+
+
+\end_layout
+
+\begin_layout Itemize
+Veja informações sobre uso do formato JAVADOC em:
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+\begin_inset CommandInset href
+LatexCommand href
+target "https://www.doxygen.nl/manual/docblocks.html"
+literal "false"
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Veja informações sobre o software 
+\family typewriter
+doxygen
+\family default
+ em
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+\begin_inset CommandInset href
+LatexCommand href
+target "https://www.doxygen.nl/"
+literal "false"
+
+\end_inset
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+Passos para gerar a documentação usando o 
+\family typewriter
+doxygen
+\family default
+.
+\end_layout
+
+\begin_layout Itemize
+Registre no cabeçalho as unidades, as restrições de entrada e o significado do retorno.
+
+
+\family typewriter
+
+\family default
+
+\family typewriter
+
+\family default
+
+\end_layout
+
+\begin_layout Itemize
+Abra o terminal no diretório da versão.
+\end_layout
+
+\begin_layout Itemize
+Entre na pasta que contém CMakeLists.txt e Doxyfile.
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout LyX-Code
+
+\family typewriter
+cd src
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Verifique a instalação antes de usar a configuração do SJOP.
+\family typewriter
+
+\family default
+
+
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+O software doxywizard é uma interface gráfica que permite a configuração
+ do arquivo de definições (gerado pelo comando doxygen -g).
+ 
+\end_layout
+
+\begin_layout Plain Layout
+No GNU/Linux o doxywizard pode ser instaldo com o comando yum install doxygen-do
+xywizard.
+\end_layout
+
+\end_inset
+
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout LyX-Code
+
+\family typewriter
+doxygen --version
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Execute o Doxygen com o arquivo fornecido.
+\family typewriter
+
+\family default
+
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout LyX-Code
+
+\family typewriter
+doxygen Doxyfile
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Abra a página inicial e consulte a lista de classes.
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout LyX-Code
+firefox build/api/html/index.html
+\end_layout
+
+\begin_layout Standard
+ou
+\end_layout
+
+\begin_layout LyX-Code
+chrome build/api/html/index.html
+\end_layout
+
+\end_deeper
+\begin_layout Standard
+Na página de CalculadoraECD, confira a declaração de calcularECD e a assinatura de avaliarJanela.
+
+\family typewriter
+
+\family default
+
+\end_layout
+
+\begin_layout Description
+Nota: Mantenha o código e o Doxyfile sob controle de versão. Os arquivos HTML podem ser gerados localmente.
+\begin_inset space ~
+\end_inset
+
+
+\begin_inset Newline newline
+\end_inset
+
+
+
+
+
+
+\end_layout
+
+\end_body
+\end_document

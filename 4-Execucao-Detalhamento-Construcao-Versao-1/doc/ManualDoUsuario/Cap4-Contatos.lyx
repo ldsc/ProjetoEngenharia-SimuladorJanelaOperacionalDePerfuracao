@@ -25,9 +25,8 @@
 % disponibilizado em /usr/share/texmf/doc/latex/styles/listings.dvi
 \usepackage{listings}
 \end_preamble
-\options normaltoc, sumarioincompleto
 \use_default_options false
-\master DocumentoMestre-Trabalho-ProgramacaoPratica.lyx
+\master ProjetoEngenharia-ManualDoUsuario.lyx
 \maintain_unincluded_children false
 \language brazilian
 \language_package auto
@@ -53,10 +52,10 @@
 \paperfontsize 12
 \spacing onehalf
 \use_hyperref true
-\pdf_title "Título da Monografia - Dissertação - Tese"
-\pdf_author "Nome do Autor"
-\pdf_subject "Descrever assunto"
-\pdf_keywords "Copiar do resumo"
+\pdf_title "Simulador de Janela Operacional de Perfuração — SJOP 1.0"
+\pdf_author "Arthur Versiani Gomes da Silva e Augusto Caio Rotte Fernandes Oliveira"
+\pdf_subject "SJOP 1.0"
+\pdf_keywords "Geopressões, ECD, perfuração"
 \pdf_bookmarks true
 \pdf_bookmarksnumbered true
 \pdf_bookmarksopen true
@@ -123,13 +122,13 @@ Contatos
 \end_layout
 
 \begin_layout Standard
-O presente projeto de engenharia foi desenvolvido por alunos do curso de
- engenharia de petróleo da UENF sob coordenação do Professor André Duarte
- Bueno.
+O SJOP foi desenvolvido no curso de Engenharia de Exploração e Produção de Petróleo da UENF, no LENEP, em Macaé.
+
+
 \end_layout
 
 \begin_layout Standard
-Para maiores informações entre em contato com os desenvolvedores:
+Para relatar um problema, informe versão, perfil, parâmetros e mensagem obtida no repositório do projeto.
 \end_layout
 
 \begin_layout Itemize
@@ -138,11 +137,11 @@ Autor 1:
 
 \begin_deeper
 \begin_layout Itemize
-SeuNome
+Arthur Versiani Gomes da Silva
 \end_layout
 
 \begin_layout Itemize
-Seuemail
+Contato pelo repositório da equipe.
 \end_layout
 
 \end_deeper
@@ -152,11 +151,11 @@ Autor 2:
 
 \begin_deeper
 \begin_layout Itemize
-SeuNome
+Augusto Caio Rotte Fernandes Oliveira
 \end_layout
 
 \begin_layout Itemize
-Seuemail
+Contato pelo repositório da equipe.
 \end_layout
 
 \end_deeper
@@ -172,6 +171,8 @@ Prof.
 
 \begin_layout Itemize
 <bueno@lenep.uenf.br>
+
+ — LENEP / CCT / UENF
 \end_layout
 
 \end_deeper
@@ -180,14 +181,15 @@ Referências
 \end_layout
 
 \begin_layout Standard
-O projeto foi desenvolvido tomando como base o modelo disponibilizado no
- site:
+O projeto e a documentação da disciplina estão disponíveis em
+
 \end_layout
 
 \begin_layout Itemize
 \begin_inset CommandInset href
 LatexCommand href
-target "https://github.com/ldsc/ModeloDocumento-ProjetoEngenharia-ProgramacaoPratica"
+name "SJOP no GitHub (ldsc)"
+target "https://github.com/ldsc/ProjetoEngenharia-SimuladorJanelaOperacionalDePerfuracao"
 literal "false"
 
 \end_inset
@@ -196,13 +198,13 @@ literal "false"
 \end_layout
 
 \begin_layout Itemize
-Foram utilizadas informações de vários livros, incluindo:
+As equações do simulador são descritas nas referências de Wyllie e Eaton.
 \end_layout
 
 \begin_layout Itemize
 \begin_inset CommandInset citation
 LatexCommand cite
-key "adb-prog-livroCpp,adb-prog-livroCpp3"
+key "wyllie1956,eaton1975"
 literal "false"
 
 \end_inset

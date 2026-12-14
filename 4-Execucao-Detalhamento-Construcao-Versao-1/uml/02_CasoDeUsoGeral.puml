@@ -1,0 +1,46 @@
+@startuml 02_CasoDeUsoGeral
+' Diagrama de caso de uso geral (Figura 1.2 do relatório)
+' Estilo próprio dos diagramas iniciais (Capítulos 1 e 2).
+left to right direction
+skinparam dpi 150
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowColor #181818
+skinparam usecase {
+  BackgroundColor #FFF200
+  BorderColor #8A7A00
+  FontColor black
+}
+skinparam actor {
+  BackgroundColor #F1F1F1
+  BorderColor #181818
+}
+
+title Diagrama de Caso de Uso Geral
+
+actor "Usuário" as Usuario
+actor "Gnuplot\n(programa externo)" as Gnuplot
+
+rectangle "Simulador de Janela Operacional de Perfuração" {
+  usecase "Carregar dados\ndo poço" as UC1
+  usecase "Configurar parâmetros\nde entrada" as UC2
+  usecase "Simular janela operacional\nde perfuração" as UC3
+  usecase "Avaliar ECD" as UC4
+  usecase "Analisar resultados" as UC5
+  usecase "Gerar e visualizar\ngráficos" as UC6
+  usecase "Exportar resultados" as UC7
+  usecase "Consultar informações\ndo software (Sobre)" as UC8
+}
+
+Usuario --> UC1
+Usuario --> UC2
+Usuario --> UC3
+Usuario --> UC4
+Usuario --> UC5
+Usuario --> UC6
+Usuario --> UC7
+Usuario --> UC8
+UC6 --> Gnuplot
+@enduml

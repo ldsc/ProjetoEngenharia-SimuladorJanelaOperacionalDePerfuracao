@@ -1,0 +1,11 @@
+PROJECT_NAME = "Simulador de Janela Operacional de Perfuracao"
+PROJECT_NUMBER = 2.0
+OUTPUT_DIRECTORY = build/api
+OUTPUT_LANGUAGE = Brazilian
+INPUT = include src gui
+FILE_PATTERNS = *.h *.cpp
+EXTRACT_ALL = YES
+RECURSIVE = YES
+GENERATE_HTML = YES
+GENERATE_LATEX = NO
+HAVE_DOT = NO

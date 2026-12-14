@@ -1,0 +1,61 @@
+@startuml 03_CasoDeUsoEspecifico
+' Diagrama de caso de uso específico (Figura 1.3 do relatório)
+' Estilo próprio dos diagramas iniciais (Capítulos 1 e 2).
+left to right direction
+skinparam dpi 150
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowColor #181818
+skinparam usecase {
+  BackgroundColor #FFF200
+  BorderColor #8A7A00
+  FontColor black
+}
+skinparam actor {
+  BackgroundColor #F1F1F1
+  BorderColor #181818
+}
+skinparam note {
+  BackgroundColor #FFF8E1
+  BorderColor #C9A227
+}
+
+title Diagrama de Caso de Uso Específico — Simular Janela Operacional de Perfuração
+
+actor "Usuário" as Usuario
+
+rectangle "Simulador de Janela Operacional de Perfuração" {
+  usecase "Simular janela operacional\nde perfuração" as Simular
+  usecase "Avaliar ECD" as ECD
+  usecase "Analisar resultados" as ResultadosUC
+  usecase "Gerar gráficos" as Graficos
+  usecase "Exportar resultados" as Exportar
+
+  ' Os casos incluídos são declarados em ordem inversa para que o PlantUML
+  ' os desenhe de cima para baixo na ordem do cálculo.
+  usecase "Determinar janela\noperacional" as Janela
+  usecase "Calcular gradiente\nde fratura" as Fratura
+  usecase "Calcular geopressões\n(sobrecarga, tendência normal,\npressão e gradiente de poro)" as Geo
+  usecase "Calcular propriedades petrofísicas\n(porosidade e densidade bulk)" as Petro
+  usecase "Validar dados\ne parâmetros" as Validar
+  usecase "Configurar parâmetros\nde entrada" as Parametros
+  usecase "Carregar dados\ndo poço" as Dados
+}
+
+Usuario --> Simular
+Usuario --> ECD
+Usuario --> ResultadosUC
+
+Simular ..> Janela : <<include>>
+Simular ..> Fratura : <<include>>
+Simular ..> Geo : <<include>>
+Simular ..> Petro : <<include>>
+Simular ..> Validar : <<include>>
+Simular ..> Parametros : <<include>>
+Simular ..> Dados : <<include>>
+ECD ..> Janela : <<include>>
+Graficos .up.> ResultadosUC : <<extend>>
+Exportar .up.> ResultadosUC : <<extend>>
+@enduml

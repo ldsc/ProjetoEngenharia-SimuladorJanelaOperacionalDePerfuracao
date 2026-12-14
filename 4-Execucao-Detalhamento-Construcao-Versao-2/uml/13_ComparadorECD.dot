@@ -1,0 +1,7 @@
+digraph Lote {
+graph [rankdir=LR,dpi=190,bgcolor="white",nodesep=0.45,ranksep=0.5,pad=0.2]
+node [shape=box,style="rounded,filled",fillcolor="#EEF3F8",color="#34495E",fontname="DejaVu Sans",fontsize=11,margin=0.13]
+edge [color="#34495E",fontname="DejaVu Sans",fontsize=10]
+a [label="simulador_cli"] b [label="ComparadorECD\nexecutar()"] c [label="SimuladorJanelaOperacional\navaliarECD()"] d [label="Resultados\nECD, Gp e Gf"] e [label="comparacao.csv",shape=note] f [label="Erro na entrada",fillcolor="#FFE7D8"]
+a->b [label="perfil e lote"]; b->c [label="por cenário"]; c->d; d->b [label="valores"]; b->e [label="lote válido"]; b->f [label="rejeição"]
+}

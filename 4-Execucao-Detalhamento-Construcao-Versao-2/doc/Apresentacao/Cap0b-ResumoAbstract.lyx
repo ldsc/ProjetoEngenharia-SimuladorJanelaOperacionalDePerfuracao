@@ -1,0 +1,444 @@
+#LyX 2.0 created this file. For more info see http://www.lyx.org/
+\lyxformat 413
+\begin_document
+\begin_header
+\textclass extbook
+\begin_preamble
+\usepackage {graphicx}
+\usepackage {longtable}
+\usepackage {indentfirst}
+\renewenvironment{center}{\par\centering}{\par}
+
+% Comentar linhas abaixo se não estiver usando pacote abntex
+% ou se o pacote ainda não foi instalado.
+% neste caso sugere-se usar citações no padrão apalike (lembra o da anbt).
+%\usepackage[alf ,abnt-etal-cite=2 , abnt-year-extra-label=yes , abnt-etal-list=0]{abntcite}
+%\usepackage {helvet}
+%\renewcommand {\familydefault}{\sfdefault}
+\end_preamble
+\use_default_options false
+\maintain_unincluded_children false
+\language brazilian
+\language_package default
+\inputencoding utf8
+\fontencoding global
+\font_roman default
+\font_sans default
+\font_typewriter default
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_osf false
+\font_sf_scale 100
+\font_tt_scale 100
+
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\paperfontsize 12
+\spacing onehalf
+\use_hyperref true
+\pdf_title "Simulador de Janela Operacional de Perfuração — SJOP 2.0"
+\pdf_author "Arthur Versiani Gomes da Silva e Augusto Caio Rotte Fernandes Oliveira"
+\pdf_subject "SJOP 2.0"
+\pdf_keywords "Geopressões, ECD, perfuração"
+\pdf_bookmarks true
+\pdf_bookmarksnumbered true
+\pdf_bookmarksopen true
+\pdf_bookmarksopenlevel 1
+\pdf_breaklinks true
+\pdf_pdfborder true
+\pdf_colorlinks false
+\pdf_backref page
+\pdf_pdfusetitle true
+\papersize a4paper
+\use_geometry true
+\use_amsmath 1
+\use_esint 0
+\use_mhchem 1
+\use_mathdots 1
+\cite_engine basic
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\use_refstyle 0
+\index Índice
+\shortcut idx
+\color #008000
+\end_index
+\paperwidth 210mm
+\paperheight 297mm
+\leftmargin 30mm
+\topmargin 25mm
+\rightmargin 20mm
+\bottommargin 20mm
+\secnumdepth 2
+\tocdepth 1
+\paragraph_separation indent
+\paragraph_indentation default
+\quotes_language english
+\papercolumns 1
+\papersides 1
+\paperpagestyle fancy
+\tracking_changes false
+\output_changes false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\end_header
+
+\begin_body
+
+\begin_layout Standard
+
+\emph on
+Simulador de Janela Operacional de Perfuração — Versão 2.0
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\series bold
+\shape italic
+\size huge
+\begin_inset VSpace 8mm*
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\series bold
+\shape italic
+\size huge
+Resumo
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Resumo
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\series bold
+\shape italic
+\size huge
+\begin_inset VSpace 6mm*
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+lhead{Resumo}
+\backslash
+thispagestyle{plain}
+\backslash
+addcontentsline{toc}{chapter}{Resumo}
+\end_layout
+
+\end_inset
+
+
+\begin_inset Note Note
+status collapsed
+
+\begin_layout Plain Layout
+Este trabalho objetiva, através da análise de imagens de rochas reservatório
+ de petróleo, estudar, simular e determinar as propriedades petrofísicas
+ que descrevem o escoamento multifásico no meio poroso.
+ Tais informações descrevem a interação dinâmica entre os fluidos e o meio
+ poroso, sendo então imprescindíveis para a compreensão do comportamento
+ de produção dos reservatórios.
+\end_layout
+
+\end_inset
+
+ 
+\end_layout
+
+\begin_layout Standard
+A pressão de poro e a resistência da formação delimitam a faixa de circulação considerada pelo simulador. O projeto investiga como a mudança do perfil sônico afeta essa faixa sob condições idênticas de lama, pressão e profundidade. A segunda versão compara vários cenários de circulação sobre um único perfil e informa as margens até os dois limites.
+
+
+
+
+
+
+
+
+
+\end_layout
+
+\begin_layout Itemize
+O perfil de cada poço reúne 40 intervalos, com profundidade de base, tipo de camada e tempo de trânsito quando disponível.
+
+
+\end_layout
+
+\begin_layout Itemize
+O cálculo de porosidade pela equação de Wyllie permite obter a densidade da formação.
+
+\end_layout
+
+\begin_layout Itemize
+A integração do peso das camadas fornece a tensão vertical.
+\end_layout
+
+\begin_layout Itemize
+A tendência de compactação e o perfil observado entram na estimativa de pressão de poro pelo método de Eaton.
+
+
+
+\end_layout
+
+\begin_layout Itemize
+A tensão horizontal mínima fornece uma estimativa do limite superior.
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Os gradientes são convertidos para lb/gal e separados em 37 janelas válidas por poço.
+\series bold
+
+\series default
+
+\series bold
+
+\series default
+
+\series bold
+
+\series default
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+A análise de circulação mantém a densidade da lama e a perda de pressão constantes nos cinco perfis.
+
+\end_layout
+
+\begin_deeper
+\begin_layout Standard
+\paragraph_spacing double
+A ECD de 15,274236 lb/gal supera o limite de Abigail, fica entre os limites de Augusto e abaixo do gradiente de poro de Arthur, Fellip e Laysla. A comparação demonstra por que o resultado depende do perfil.
+
+\emph on
+
+\emph default
+
+\emph on
+
+
+\emph default
+
+
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+O cálculo segue o modelo de 
+\begin_inset CommandInset citation
+LatexCommand cite
+key "eaton1975"
+
+\end_inset
+
+. A regressão verifica a implementação para uso acadêmico.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+\size large
+Palavras-chave: perfuração, geopressões, janela operacional, ECD.
+\series default
+\size default
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Newpage pagebreak
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+
+\emph on
+Drilling Operating Window Simulator — Version 2.0
+
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\series bold
+\shape italic
+\size huge
+\begin_inset VSpace 8mm*
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\series bold
+\shape italic
+\size huge
+Abstract
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Abstract
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\series bold
+\shape italic
+\size huge
+\begin_inset VSpace 6mm*
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+lhead{Abstract}
+\backslash
+thispagestyle{plain}
+\backslash
+addcontentsline{toc}{chapter}{Abstract}
+\end_layout
+
+\end_inset
+
+
+\begin_inset Note Note
+status collapsed
+
+\begin_layout Plain Layout
+This work aims, through image analysis of oil reservoir rocks, study, simulate
+ and determine the petrophysical properties that describe the multiphase
+ flow in porous medium.
+ Such information describes the dynamic interaction between the fluid and
+ the porous media, is essential to understanding the behavior of reservoirs
+ producing.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The simulator estimates pore and fracture gradients from sonic transit time and layer depth. It integrates overburden, evaluates pore pressure with Eaton’s equation and compares equivalent circulating density with the nearest valid window. All five reference profiles share a mud weight of 13.90 lb/gal, a pressure loss of 980 psi and a depth of 4,180 m. Only the Augusto profile places the resulting density of 15.274236 lb/gal inside the window. The other four profiles illustrate opposite limits of the model. Batch mode reports signed margins for each circulation scenario.
+\lang english
+
+\begin_inset Note Note
+status collapsed
+
+\begin_layout Plain Layout
+
+\lang english
+Note que o documento tem uma língua, que pode ser setada utilizando-se Document-
+Settings->Language.
+\end_layout
+
+\begin_layout Plain Layout
+
+\lang english
+Note que partes do texto podem ser definidos como tendo outra linguagem.
+ Selecione o texto, vá em Edit->TextStyle->Customized, ou Edit->Language.
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Keywords: drilling, pore pressure, fracture gradient, ECD.
+
+
+
+
+
+
+
+
+
+\begin_inset space ~
+\end_inset
+
+
+\begin_inset Newline newline
+\end_inset
+
+
+\series bold
+\size large
+
+\series default
+\size default
+
+\end_layout
+
+\end_body
+\end_document

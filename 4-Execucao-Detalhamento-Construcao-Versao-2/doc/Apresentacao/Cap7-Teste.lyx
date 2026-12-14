@@ -1,0 +1,631 @@
+#LyX 2.3 created this file. For more info see http://www.lyx.org/
+\lyxformat 544
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass extbook
+\begin_preamble
+\usepackage {graphicx}
+\usepackage {longtable}
+\usepackage {indentfirst}
+\renewenvironment{center}{\par\centering}{\par}
+
+% Comentar linhas abaixo se não estiver usando pacote abntex
+% ou se o pacote ainda não foi instalado.
+% neste caso sugere-se usar citações no padrão apalike (lembra o da anbt).
+%\usepackage[alf ,abnt-etal-cite=2 , abnt-year-extra-label=yes , abnt-etal-list=0]{abntcite}
+%\usepackage {helvet}
+%\renewcommand {\familydefault}{\sfdefault}
+
+% Para uso de listagens de código
+\usepackage{color}
+\definecolor{azulclaro}{rgb}{0.6,1,1}%   rgb color model
+% Informa que vai usar o pacote listings, 
+% disponibilizado em /usr/share/texmf/doc/latex/styles/listings.dvi
+\usepackage{listings}
+\end_preamble
+\use_default_options false
+\master LENEP-ProjetoEngenharia-Master-Apresentacao.lyx
+\maintain_unincluded_children false
+\language brazilian
+\language_package auto
+\inputencoding utf8
+\fontencoding global
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement p
+\paperfontsize 12
+\spacing onehalf
+\use_hyperref false
+\papersize a4paper
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 0
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 0
+\use_minted 0
+\index Índice
+\shortcut idx
+\color #008000
+\end_index
+\paperwidth 210mm
+\paperheight 297mm
+\leftmargin 30mm
+\topmargin 25mm
+\rightmargin 20mm
+\bottommargin 20mm
+\secnumdepth 2
+\tocdepth 2
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle fancy
+\tracking_changes false
+\output_changes false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\end_header
+
+\begin_body
+
+\begin_layout Chapter
+Teste
+\begin_inset CommandInset label
+LatexCommand label
+name "chap:Teste"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+lhead{
+\backslash
+thechapter - Teste} 
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Os exemplos utilizam os mesmos parâmetros de circulação e três perfis diferentes. A segunda versão compara vários cenários de circulação sobre um único perfil e informa as margens até os dois limites.
+
+
+
+\end_layout
+
+\begin_layout Section
+Teste 1 - Abigail — ECD acima de Gf
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Teste-1"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+O ensaio verifica a classificação para o perfil de Abigail.
+\end_layout
+
+\begin_layout Itemize
+Conferir a posição da ECD em relação aos gradientes.
+\end_layout
+
+\begin_layout Itemize
+Executar o terminal com Teste-01.in e os parâmetros compartilhados.
+\end_layout
+
+\begin_layout Itemize
+Comparar os três CSVs com a pasta esperado/01.
+\end_layout
+
+\begin_layout Itemize
+A camada selecionada tem centro em 4.203,426548 m. Gp vale 13,585467 lb/gal e Gf vale 14,992722 lb/gal.
+\end_layout
+
+\begin_layout Subsection
+Arquivo de entrada de dados 
+\end_layout
+
+\begin_layout Standard
+A primeira coluna informa a base em metros. A segunda contém o tempo de trânsito em microssegundos por pé. A terceira distingue água, sedimento e formação.
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+lstset{style=bash}   
+\backslash
+lstinputlisting[caption=] {../../test/Teste-01.in}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Arquivo de saída de dados (resultados da tela)
+\end_layout
+
+\begin_layout Standard
+O programa calcula uma ECD de 15,274236 lb/gal. A comparação também registra as margens de cada cenário.
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+lstset{style=out}   
+\backslash
+lstinputlisting[caption=] {../../test/Teste-01.out}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Figuras
+\end_layout
+
+\begin_layout Standard
+A Figura 
+
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Teste-TelaPrograma-Captura1"
+
+\end_inset
+
+ mostra a classificação acima de Gf para o perfil de Abigail.
+
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+
+	filename imagens/PoCo1Aba2.png
+	width 100text%
+
+	height 70theight%
+	keepAspectRatio
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Tela de ECD — Abigail — ECD acima de Gf
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Teste-TelaPrograma-Captura1"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Teste 2 - Arthur — ECD abaixo de Gp
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Teste-2"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+O ensaio verifica a classificação para o perfil de Arthur.
+\end_layout
+
+\begin_layout Itemize
+Conferir a posição da ECD em relação aos gradientes.
+\end_layout
+
+\begin_layout Itemize
+Executar o terminal com Teste-02.in e os parâmetros compartilhados.
+\end_layout
+
+\begin_layout Itemize
+Comparar os três CSVs com a pasta esperado/02.
+\end_layout
+
+\begin_layout Itemize
+A camada selecionada tem centro em 4.100,573283 m. Gp vale 16,662448 lb/gal e Gf vale 16,998681 lb/gal.
+\end_layout
+
+\begin_layout Subsection
+Arquivo de entrada de dados 
+\end_layout
+
+\begin_layout Standard
+A primeira coluna informa a base em metros. A segunda contém o tempo de trânsito em microssegundos por pé. A terceira distingue água, sedimento e formação.
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+lstset{style=bash}   
+\backslash
+lstinputlisting[caption=] {../../test/Teste-02.in}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Arquivo de saída de dados (resultados da tela)
+\end_layout
+
+\begin_layout Standard
+O programa calcula uma ECD de 15,274236 lb/gal. A comparação também registra as margens de cada cenário.
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+lstset{style=out}   
+\backslash
+lstinputlisting[caption=] {../../test/Teste-02.out}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Figuras
+\end_layout
+
+\begin_layout Standard
+A Figura 
+
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Teste-TelaPrograma-1"
+
+\end_inset
+
+ mostra a classificação abaixo de Gp para o perfil de Arthur.
+
+
+
+
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+Na Figura simulador desenvolvido pelo aluno Tiago Schauwer
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+
+	filename imagens/PoCo2Aba2.png
+	width 100text%
+
+	height 70theight%
+	keepAspectRatio
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Tela de ECD — Arthur — ECD abaixo de Gp
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Teste-TelaPrograma-1"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Teste 3 - Augusto — ECD dentro da janela
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Teste-3"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+O ensaio verifica a classificação para o perfil de Augusto.
+\end_layout
+
+\begin_layout Itemize
+Conferir a posição da ECD em relação aos gradientes.
+\end_layout
+
+\begin_layout Itemize
+Executar o terminal com Teste-03.in e os parâmetros compartilhados.
+\end_layout
+
+\begin_layout Itemize
+Comparar os três CSVs com a pasta esperado/03.
+\end_layout
+
+\begin_layout Itemize
+A camada selecionada tem centro em 4.178,423905 m. Gp vale 14,608955 lb/gal e Gf vale 15,568016 lb/gal.
+\end_layout
+
+\begin_layout Subsection
+Arquivo de entrada de dados 
+\end_layout
+
+\begin_layout Standard
+A primeira coluna informa a base em metros. A segunda contém o tempo de trânsito em microssegundos por pé. A terceira distingue água, sedimento e formação.
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+lstset{style=bash}   
+\backslash
+lstinputlisting[caption=] {../../test/Teste-03.in}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Arquivo de saída de dados (resultados da tela)
+\end_layout
+
+\begin_layout Standard
+O programa calcula uma ECD de 15,274236 lb/gal. A comparação também registra as margens de cada cenário.
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+lstset{style=out}   
+\backslash
+lstinputlisting[caption=] {../../test/Teste-03.out}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection
+Figuras
+\end_layout
+
+\begin_layout Standard
+A Figura 
+
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Teste-TelaPrograma-Captura1-1"
+
+\end_inset
+
+ mostra a classificação dentro da janela para o perfil de Augusto.
+
+
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+
+	filename imagens/PoCo3Aba2.png
+	lyxscale 25
+	width 100text%
+
+	height 70theight%
+	keepAspectRatio
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Tela de ECD — Augusto — ECD dentro da janela
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Teste-TelaPrograma-Captura1-1"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Description
+Nota: Os perfis Fellip e Laysla completam a regressão. Ambos resultam em ECD abaixo de Gp. No terminal, acrescente data/cenarios.csv depois da pasta de saída para comparar três condições por poço.
+\begin_inset space ~
+\end_inset
+
+
+\begin_inset Newline newline
+\end_inset
+
+
+
+
+
+
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+apague!
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_body
+\end_document

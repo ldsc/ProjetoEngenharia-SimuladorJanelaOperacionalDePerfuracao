@@ -26,11 +26,11 @@
 \usepackage{listings}
 \end_preamble
 \use_default_options false
-\master DocumentoMestre-Trabalho-ProgramacaoPratica.lyx
+\master ProjetoEngenharia-ManualDoDesenvolvedor.lyx
 \maintain_unincluded_children false
 \language brazilian
 \language_package auto
-\inputencoding auto
+\inputencoding utf8
 \fontencoding global
 \font_roman "default" "default"
 \font_sans "default" "default"
@@ -135,11 +135,11 @@ thechapter - Projeto}
 \end_layout
 
 \begin_layout Standard
-Neste capítulo do projeto de engenharia veremos questões associadas ao projeto
- do sistema, incluindo protocolos, recursos, plataformas suportadas, inplicações
- nos diagramas feitos anteriormente, diagramas de componentes e implantação.
- Na segunda parte revisamos os diagramas levando em conta as decisões do
- projeto do sistema.
+O projeto define como o núcleo C++17 recebe os perfis, calcula os gradientes e fornece resultados às duas interfaces.
+
+
+
+
 \end_layout
 
 \begin_layout Section
@@ -164,20 +164,20 @@ name "sec:Projeto-do-sistema"
 \end_layout
 
 \begin_layout Standard
-Depois da análise orientada a objeto desenvolve-se o projeto do sistema,
- qual envolve etapas como a definição dos protocolos, da interface API,
- o uso de recursos, a subdivisão do sistema em subsistemas, a alocação dos
- subsistemas ao hardware e a seleção das estruturas de controle, a seleção
- das plataformas do sistema, das bibliotecas externas, dos padrões de projeto,
- além da tomada de decisões conceituais e políticas que formam a infraestrutura
- do projeto.
+A biblioteca sjop concentra os modelos. O usuário pode trabalhar no terminal ou nas abas de MainWindow.
+
+
+
+
+
+
 \end_layout
 
 \begin_layout Standard
-Deve-se definir padrões de documentação, padrões para o nome das classes,
- padrões de retorno e de parâmetros em métodos, características da interface
- do usuário e características de desempenho.
- 
+O código adota nomes de classes no singular e métodos iniciados por verbos. Os arquivos de entrada e saída identificam as unidades nos cabeçalhos.
+
+
+
 \end_layout
 
 \begin_layout Standard
@@ -189,9 +189,11 @@ literal "true"
 
 \end_inset
 
-, o projeto do sistema é a estratégia de alto nível para resolver o problema
- e elaborar uma solução.
- Você deve se preocupar com itens como: 
+, o projeto do sistema define a estratégia de implementação. O SJOP adota as decisões descritas a seguir.
+
+
+
+
 \end_layout
 
 \begin_layout Enumerate
@@ -214,14 +216,14 @@ Protocolos
 
 \begin_deeper
 \begin_layout Itemize
-Definição dos protocolos de comunicação entre os diversos elementos externos
- 
+Comunicação externa
+
 \begin_inset Newline newline
 \end_inset
 
-(como dispositivos).
- Por exemplo: se o sistema envolve o uso dos nós de um cluster, devem ser
- considerados aspectos como o protocolo de comunicação entre os nós do cluster.
+
+
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -230,18 +232,18 @@ Definição dos protocolos de comunicação entre os diversos elementos externos
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+O programa lê CSVs locais e chama o Gnuplot para produzir as imagens.
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Definição dos protocolos de comunicação entre os diversos elementos internos
- 
+Comunicação interna
+
 \begin_inset Newline newline
 \end_inset
 
-(como objetos).
- 
+
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -250,12 +252,12 @@ Definição dos protocolos de comunicação entre os diversos elementos internos
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+O controlador usa chamadas de métodos e passa referências ao poço e aos parâmetros.
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Definição da interface API de suas bibliotecas e sistemas.
+Interface de programação
 \begin_inset Separator latexpar
 \end_inset
 
@@ -264,13 +266,13 @@ Definição da interface API de suas bibliotecas e sistemas.
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+A API pública fornece carregarDadosCSV, carregarParametrosCSV, executarSimulacao e avaliarECD.
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Definição do formato dos arquivos gerados pelo software.
- Por exemplo: prefira formatos abertos, como arquivos txt e xml.
+Formato de intercâmbio
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -279,7 +281,7 @@ Definição do formato dos arquivos gerados pelo software.
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+Os CSVs usam ponto decimal. A exportação apresenta seis casas decimais.
 \end_layout
 
 \end_deeper
@@ -304,9 +306,9 @@ Recursos
 
 \begin_deeper
 \begin_layout Itemize
-Identificação e alocação dos recursos globais, como os recursos do sistema
- serão alocados, utilizados, compartilhados e liberados.
- Implicam modificações no diagrama de componentes.
+Memória e ciclo de vida
+
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -315,13 +317,13 @@ Identificação e alocação dos recursos globais, como os recursos do sistema
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+Cada instância do simulador mantém seus parâmetros, poço e resultados.
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Identificação da necessidade do uso de banco de dados.
- Implicam em modificações nos diagramas de atividades e de componentes.
+Persistência
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -330,17 +332,17 @@ Identificação da necessidade do uso de banco de dados.
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+Os arquivos locais substituem a necessidade de um servidor de banco de dados.
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Identificação da necessidade de sistemas de armazenamento de massa.
- Por exemplo: um 
+Armazenamento
+
 \emph on
-storage
+
 \emph default
- em um sistema de cluster ou sistemas de backup.
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -349,7 +351,7 @@ storage
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+Cada execução em lote recebe um diretório de saída próprio.
 \end_layout
 
 \end_deeper
@@ -374,10 +376,10 @@ Controle
 
 \begin_deeper
 \begin_layout Itemize
-Identificação e seleção da implementação de controle, seqüencial ou concorrente,
- baseado em procedimentos ou eventos.
- Implicam modificações no diagrama de execução.
- 
+Fluxo de controle
+
+
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -386,12 +388,12 @@ Identificação e seleção da implementação de controle, seqüencial ou conco
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+A interface reage a eventos. O núcleo executa as etapas em sequência.
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Identificação das condições extremas e de prioridades.
+Condições extremas
 \begin_inset Separator latexpar
 \end_inset
 
@@ -400,14 +402,14 @@ Identificação das condições extremas e de prioridades.
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+O cálculo da ECD requer profundidade positiva e perda não negativa.
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Identificação da necessidade de otimização.
- Por exemplo: prefira sistemas com grande capacidade de memória; prefira
- vários hds pequenos a um grande.
+Desempenho
+
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -416,17 +418,17 @@ Identificação da necessidade de otimização.
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+Os cinco perfis de ensaio têm 40 intervalos cada. O processamento é local.
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Identificação e definição de 
+Laços de cálculo
 \emph on
-loops
+
 \emph default
- de controle e das escalas de tempo.
- 
+
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -435,14 +437,14 @@ loops
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+A sobrecarga acumula o peso das camadas do topo para a base.
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Identificação de concorrências – quais algoritmos podem ser implementados
- usando processamento paralelo.
- 
+Concorrência
+
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -451,7 +453,7 @@ Identificação de concorrências – quais algoritmos podem ser implementados
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+O cálculo é serial porque a tensão acumulada depende dos intervalos anteriores.
 \end_layout
 
 \end_deeper
@@ -476,8 +478,8 @@ Plataformas
 
 \begin_deeper
 \begin_layout Itemize
-Identificação das estruturas arquitetônicas comuns.
- 
+Arquitetura
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -486,15 +488,15 @@ Identificação das estruturas arquitetônicas comuns.
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+Uma biblioteca atende a dois executáveis independentes.
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Identificação de subsistemas relacionados à plataforma selecionada.
- Podem implicar em modificações no diagrama de pacotes e no diagrama de
- componentes.
- 
+Subsistemas
+
+
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -503,13 +505,13 @@ Identificação de subsistemas relacionados à plataforma selecionada.
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+A apresentação gráfica usa Qt e a exportação utiliza a biblioteca padrão.
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Identificação e definição das plataformas a serem suportadas: hardware,
- sistema operacional e linguagem de software.
+Plataforma
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -518,12 +520,12 @@ Identificação e definição das plataformas a serem suportadas: hardware,
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+O projeto requer C++17. Os testes foram executados em Linux e o terminal foi compilado também para Windows x64.
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Seleção das bibliotecas externas a serem utilizadas.
+Bibliotecas externas
 \begin_inset Separator latexpar
 \end_inset
 
@@ -532,13 +534,13 @@ Seleção das bibliotecas externas a serem utilizadas.
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+Qt 6 Widgets fornece os controles. O Gnuplot é um processo externo opcional.
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Seleção da biblioteca utilizada para montar a interface gráfica do software
- – GDI.
+Interface gráfica
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -547,14 +549,14 @@ Seleção da biblioteca utilizada para montar a interface gráfica do software
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+MainWindow deriva de QMainWindow e organiza seis abas.
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Seleção do ambiente de desenvolvimento para montar a interface de desenvolviment
-o – IDE.
- 
+Ambiente de desenvolvimento
+
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -563,7 +565,7 @@ o – IDE.
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+O VS Code abre a pasta src. O CMake configura os alvos e o CTest executa os ensaios.
 \end_layout
 
 \end_deeper
@@ -578,9 +580,9 @@ Padrões de projeto
 
 \begin_deeper
 \begin_layout Itemize
-Normalmente os padrões de projeto são identificados e passam a fazer parte
- de uma biblioteca de padrões da empresa.
- Mas isto só ocorre após a realização de diversos projetos.
+Organização das responsabilidades
+
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -589,7 +591,7 @@ Normalmente os padrões de projeto são identificados e passam a fazer parte
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+O controlador centraliza as chamadas e delega cada modelo físico à classe correspondente.
 \begin_inset Note Note
 status open
 
@@ -637,30 +639,30 @@ name "sec:Projeto-orientado-a-objeto"
 \end_layout
 
 \begin_layout Standard
-O projeto orientado a objeto é a etapa posterior ao projeto do sistema.
- Baseia-se na análise, mas considera as decisões do projeto do sistema.
- Acrescenta a análise desenvolvida e as características da plataforma escolhida
- (hardware, sistema operacional e linguagem de softwareção).
- Passa pelo maior detalhamento do funcionamento do software, acrescentando
- atributos e métodos que envolvem a solução de problemas específicos não
- identificados durante a análise.
+A construção das classes traduz o modelo físico em responsabilidades independentes da apresentação.
+
+
+
+
+
+
 \end_layout
 
 \begin_layout Standard
-Envolve a otimização da estrutura de dados e dos algoritmos, a minimização
- do tempo de execução, de memória e de custos.
- Existe um desvio de ênfase para os conceitos da plataforma selecionada.
- 
+A simulação percorre as camadas em ordem de profundidade. A consulta de ECD reutiliza as janelas calculadas.
+
+
+
 \end_layout
 
 \begin_layout Standard
-Exemplo: na análise você define que existe um método para salvar um arquivo
- em disco, define um atributo nomeDoArquivo, mas não se preocupa com detalhes
- específicos da linguagem.
- Já no projeto, você inclui as bibliotecas necessárias para acesso ao disco,
- cria um objeto específico para acessar o disco, podendo, portanto, acrescentar
- novas classes àquelas desenvolvidas na análise.
- 
+Ao exportar, o controlador fornece o caminho e Resultados produz o conteúdo. A classe de domínio não solicita nomes ao usuário.
+
+
+
+
+
+
 \end_layout
 
 \begin_layout Subsubsection
@@ -685,8 +687,8 @@ name "subsec:Efeito-do-projeto-no-modelo-estrutural"
 \end_layout
 
 \begin_layout Itemize
-Adicionar nos diagramas de pacotes as bibliotecas e subsistemas selecionados
- no projeto do sistema (exemplo: a biblioteca gráfica selecionada).
+Dependências externas
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -695,13 +697,13 @@ Adicionar nos diagramas de pacotes as bibliotecas e subsistemas selecionados
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+Apenas o alvo simulador_gui vincula Qt6::Widgets.
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Novas classes e associações oriundas das bibliotecas selecionadas e da linguagem
- escolhida devem ser acrescentadas ao modelo.
+Associações adicionais
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -710,12 +712,12 @@ Novas classes e associações oriundas das bibliotecas selecionadas e da linguag
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+MainWindow possui um simulador e referências aos controles das abas.
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Estabelecer as dependências e restrições associadas à plataforma escolhida.
+Restrições
 \begin_inset Separator latexpar
 \end_inset
 
@@ -724,7 +726,7 @@ Estabelecer as dependências e restrições associadas à plataforma escolhida.
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+O núcleo deve compilar sem incluir cabeçalhos do Qt.
 \end_layout
 
 \end_deeper
@@ -750,8 +752,8 @@ name "subsec:Efeito-do-projeto-no-modelo-dinamico"
 \end_layout
 
 \begin_layout Itemize
-Revisar os diagramas de seqüência e de comunicação considerando a plataforma
- escolhida.
+Sequência das ações
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -760,14 +762,14 @@ Revisar os diagramas de seqüência e de comunicação considerando a plataforma
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+O evento de execução lê os campos, dispara a simulação e atualiza a tabela.
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Verificar a necessidade de se revisar, ampliar e adicionar novos diagramas
- de máquinas de estado e de atividades.
- 
+Transições
+
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -776,7 +778,7 @@ Verificar a necessidade de se revisar, ampliar e adicionar novos diagramas
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+A interface informa falha de leitura ou conclusão e evita executar a análise sem dados.
 \end_layout
 
 \end_deeper
@@ -802,9 +804,9 @@ name "subsec:Efeito-do-projeto-nos-atributos"
 \end_layout
 
 \begin_layout Itemize
-Atributos novos podem ser adicionados a uma classe, como, por exemplo, atributos
- específicos de uma determinada linguagem de softwareção (acesso a disco,
- ponteiros, constantes e informações correlacionadas).
+Tipos de atributos
+
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -813,7 +815,7 @@ Atributos novos podem ser adicionados a uma classe, como, por exemplo, atributos
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+Os valores físicos usam double e as coleções são armazenadas em vetores.
 \end_layout
 
 \end_deeper
@@ -842,10 +844,10 @@ Efeitos do projeto nos métodos
 \end_layout
 
 \begin_layout Itemize
-Em função da plataforma escolhida, verifique as possíveis alterações nos
- métodos.
- O projeto do sistema costuma afetar os métodos de acesso aos diversos dispositi
-vos (exemplo: hd, rede).
+Acesso aos dados
+
+
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -854,17 +856,17 @@ vos (exemplo: hd, rede).
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+O leitor CSV separa a conversão de texto da avaliação dos modelos.
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-De maneira geral os métodos devem ser divididos em dois tipos: i) tomada
- de decisões, métodos políticos ou de controle; devem ser claros, legíveis,
- flexíveis e usam polimorfismo.
- ii) realização de processamentos, podem ser otimizados e em alguns casos
- o polimorfismo deve ser evitado.
- 
+Controle e cálculo
+
+
+
+
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -873,14 +875,14 @@ De maneira geral os métodos devem ser divididos em dois tipos: i) tomada
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+executarSimulacao coordena os modelos e calcularECD retorna a densidade equivalente.
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Algoritmos complexos podem ser subdivididos.
- Verifique quais métodos podem ser otimizados.
- Pense em utilizar algoritmos prontos como os da STL (algoritmos genéricos).
+Algoritmos
+
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -889,13 +891,13 @@ Algoritmos complexos podem ser subdivididos.
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+O limite da porosidade é aplicado por std::clamp.
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Responda a pergunta: os métodos da classes estão dando resposta às responsabilid
-ades da classe?
+Responsabilidade
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -904,12 +906,12 @@ ades da classe?
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+Resultados concentra as exportações e a geração do script de gráficos.
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Revise os diagramas de classes, de seqüência e de máquina de estado.
+Coerência entre diagramas
 \begin_inset Separator latexpar
 \end_inset
 
@@ -918,7 +920,7 @@ Revise os diagramas de classes, de seqüência e de máquina de estado.
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+A avaliação pressupõe o carregamento do perfil e a existência de janelas.
 \end_layout
 
 \end_deeper
@@ -957,9 +959,9 @@ Heranças
 \end_layout
 
 \begin_layout Itemize
-Reorganização das classes e dos métodos (criar métodos genéricos com parâmetros
- que nem sempre são necessários e englobam métodos existentes).
- 
+Especialização
+
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -968,14 +970,14 @@ Reorganização das classes e dos métodos (criar métodos genéricos com parâm
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+A única herança de interface é a de QMainWindow.
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Abstração do comportamento comum (duas classes podem ter uma superclasse
- em comum).
- 
+Comportamento comum
+
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -984,14 +986,14 @@ Abstração do comportamento comum (duas classes podem ter uma superclasse
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+Os modelos recebem parâmetros comuns e mantêm operações independentes.
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Utilização de delegação para compartilhar a implementação (quando você cria
- uma herança irreal para reaproveitar código).
- Usar com cuidado.
+Delegação
+
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -1000,12 +1002,12 @@ Utilização de delegação para compartilhar a implementação (quando você cr
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+O controlador solicita a cada modelo o processamento do mesmo objeto Poco.
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Revise as heranças no diagrama de classes.
+Revisão das heranças
 \begin_inset Separator latexpar
 \end_inset
 
@@ -1014,7 +1016,7 @@ Revise as heranças no diagrama de classes.
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+Poco contém objetos Camada por composição.
 \end_layout
 
 \end_deeper
@@ -1043,9 +1045,9 @@ Associações
 \end_layout
 
 \begin_layout Itemize
-Deve-se definir na fase de projeto como as associações serão implementadas,
- se obedecerão um determinado padrão ou não.
- 
+Implementação das associações
+
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -1054,17 +1056,17 @@ Deve-se definir na fase de projeto como as associações serão implementadas,
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+A coleção de janelas pertence a Resultados.
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Se existe uma relação de "muitos", pode-se implementar a associação com
- a utilização de um dicionário, que é um mapa das associações entre objetos.
- Assim, o objeto A acessa o dicionário fornecendo uma chave (um nome para
- o objeto que deseja acessar) e o dicionário retorna um valor (um ponteiro)
- para o objeto correto.
- 
+Multiplicidade
+
+
+
+
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -1073,13 +1075,13 @@ Se existe uma relação de "muitos", pode-se implementar a associação com
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+Um poço contém diversos intervalos e pode ter menos janelas que camadas.
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Evite percorrer várias associações para acessar dados de classes distantes.
- Pense em adicionar associações diretas.
+Consulta de resultados
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -1088,7 +1090,7 @@ Evite percorrer várias associações para acessar dados de classes distantes.
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+getResultados oferece acesso ao conjunto calculado pelo controlador.
 \end_layout
 
 \end_deeper
@@ -1107,9 +1109,9 @@ otimizações
 \end_layout
 
 \begin_layout Itemize
-Faça uma análise de aspectos relativos à otimização do sistema.
- Lembrando que a otimização deve ser desenvolvida por analistas/desenvolvedores
- experientes.
+Custo da análise
+
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -1118,13 +1120,13 @@ Faça uma análise de aspectos relativos à otimização do sistema.
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+Uma passagem sobre as janelas determina o ponto médio mais próximo.
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Identifique pontos a serem otimizados em que podem ser utilizados processos
- concorrentes.
+Reutilização
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -1133,18 +1135,18 @@ Identifique pontos a serem otimizados em que podem ser utilizados processos
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+A mudança das condições de circulação permite utilizar o perfil já calculado.
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Pense em incluir bibliotecas otimizadas.
+A implementação utiliza algoritmos e contêineres da biblioteca padrão de C++.
 \end_layout
 
 \begin_layout Itemize
-Se o acesso a determinados objetos (atributos/métodos) requer um caminho
- longo (exemplo: A->B->C->D.atributo), pense em incluir associações extras
- (exemplo: A-D.atributo).
+Acesso aos objetos
+
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -1153,12 +1155,12 @@ Se o acesso a determinados objetos (atributos/métodos) requer um caminho
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+Referências constantes evitam cópias de coleções durante a leitura.
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Atributos auxiliares podem ser incluídos.
+Atributos auxiliares
 \begin_inset Separator latexpar
 \end_inset
 
@@ -1167,12 +1169,12 @@ Atributos auxiliares podem ser incluídos.
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+A menor distância encontrada identifica a janela selecionada.
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-A ordem de execução pode ser alterada.
+Ordem de execução
 \begin_inset Separator latexpar
 \end_inset
 
@@ -1181,12 +1183,12 @@ A ordem de execução pode ser alterada.
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+O cálculo da fratura exige os valores prévios de sobrecarga e pressão de poro.
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Revise as associações nos diagramas de classes.
+Integridade das associações
 \begin_inset Separator latexpar
 \end_inset
 
@@ -1195,16 +1197,38 @@ Revise as associações nos diagramas de classes.
 
 \begin_deeper
 \begin_layout Itemize
-Neste projeto blablabla
+Uma nova simulação reconstrói a coleção de janelas antes da avaliação.
 \end_layout
 
 \end_deeper
 \begin_layout Standard
-Depois de revisados os diagramas da análise você pode montar dois diagramas
- relacionados à infraestrutura do sistema.
- As dependências dos arquivos e bibliotecas podem ser descritos pelo diagrama
- de componentes, e as relações e dependências entre o sistema e o hardware
- podem ser ilustradas com o diagrama de implantação.
+O diagrama revisado liga a classe de interface ao controlador e aos objetos do domínio. 
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+par
+\end_layout
+
+\end_inset
+
+
+\begin_inset Graphics
+	filename imagens/10_classes_projeto.png
+	width 95text%
+	height 68theight%
+	keepAspectRatio
+
+\end_inset
+
+
+
+
+
+
 \end_layout
 
 \begin_layout Section
@@ -1239,46 +1263,48 @@ O diagrama de componentes mostra a forma como os componentes do software
 \end_layout
 
 \begin_layout Standard
-Veja na Figura 
+A Figura 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cap:Diagrama-de-componentes"
 
 \end_inset
 
- um exemplo de diagrama de componentes.
- Observe que este inclui muitas dependências, ilustrando as relações entre
- os arquivos.
- Por exemplo: o subsistema biblioteca inclui os arquivos das classes A e
- B, e a geração dos objetos A.obj e B.obj depende dos arquivos A.h, A.cpp, B.h
- e B.cpp.
- A geração da biblioteca depende dos arquivos A.obj e B.obj.
- O subsistema biblioteca Qt, um subsistema exerno, inclui os arquivos de
- código da biblioteca Qt e a biblioteca em si.
- O subsistema banco de dados representa o banco de dados utilizado pelo
- sistema e tem uma interface de acesso que é utilizada pelo software para
- acesso aos dados armazenados no banco de dados.
- O software executável a ser gerado depende da biblioteca gerada, dos arquivos
- da biblioteca Qt, do módulo de arquivos MinhaJanela e do banco de dados.
+ mostra as dependências de compilação e execução.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 \end_layout
 
 \begin_layout Standard
-Algumas observações úteis para o diagrama de componentes:
+A construção com CMake separa os seguintes componentes.
 \end_layout
 
 \begin_layout Itemize
-De posse do diagrama de componentes, temos a lista de todos os arquivos
- necessários para compilar e rodar o software.
+A biblioteca sjop contém os cálculos e as rotinas de exportação.
+
 \end_layout
 
 \begin_layout Itemize
-Observe que um assunto/pacote pode se transformar em uma biblioteca e será
- incluído no diagrama de componentes.
+O terminal utiliza main.cpp e a interface utiliza main_gui.cpp e MainWindow.
+
 \end_layout
 
 \begin_layout Itemize
-A ligação entre componentes pode incluir um estereótipo indicando o tipo
- de relacionamento ou algum protocolo utilizado.
+O Gnuplot recebe um script e arquivos de dados e produz os PNGs.
+
 \begin_inset Note Note
 status open
 
@@ -1293,7 +1319,7 @@ Na versão final apagar este texto copiado do livro; e colocado aqui para
 \end_layout
 
 \begin_layout Standard
-Neste projeto blablabla
+A primeira versão analisa uma condição de circulação por execução e separa os resultados por poço.
 \end_layout
 
 \begin_layout Standard
@@ -1306,9 +1332,13 @@ status open
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename imagens/DiagramaDeComponentes-Asuntos-Pacotes-Imago.png
+
+	filename imagens/11_componentes.png
 	lyxscale 90
 	width 100text%
+
+	height 70theight%
+	keepAspectRatio
 
 \end_inset
 
@@ -1379,34 +1409,36 @@ O diagrama de implantação é um diagrama de alto nível que inclui relações
 \end_layout
 
 \begin_layout Standard
-O diagrama de implantação deve incluir os elementos necessários para que
- o sistema seja colocado em funcionamento: computador, periféricos, processadore
-s, dispositivos, nós, relacionamentos de dependência, associação, componentes,
- subsistemas, restrições e notas.
+O sistema usa os recursos da estação do usuário e arquivos locais.
+
+
+
 \end_layout
 
 \begin_layout Standard
-Veja na Figura 
+A Figura 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "cap:Diagrama-de-implantação."
 
 \end_inset
 
- um exemplo de diagrama de implantação de um cluster.
- Observe a presença de um servidor conectado a um switch.
- Os nós do cluster (ou clientes) também estão conectados ao switch.
- Os resultados das simulações são armazenados em um servidor de arquivos
- (
+ representa a implantação da aplicação na estação de trabalho.
+
+
+
+
+
+
 \emph on
-storage
+
 \emph default
-).
+
 \end_layout
 
 \begin_layout Standard
-Pode-se utilizar uma anotação de localização para identificar onde determinado
- componente está residente, por exemplo {localização: sala 3}.
+O diretório de resultados precisa permitir gravação. Em modo gráfico, o executável gnuplot deve estar no PATH.
+
 \end_layout
 
 \begin_layout Standard
@@ -1419,9 +1451,13 @@ status open
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename imagens/DiagramDeExecucao.png
+
+	filename imagens/12_implantacao.png
 	lyxscale 50
 	width 100text%
+
+	height 70theight%
+	keepAspectRatio
 
 \end_inset
 
@@ -1453,7 +1489,7 @@ name "cap:Diagrama-de-implantação."
 \end_layout
 
 \begin_layout Description
-Nota: 
+Nota: A instalação do Qt é necessária apenas para o executável gráfico.
 \begin_inset space ~
 \end_inset
 
@@ -1461,11 +1497,11 @@ Nota:
 \begin_inset Newline newline
 \end_inset
 
-Não perca de vista a visão do todo; do projeto de engenharia como um todo.
- Cada capítulo, cada seção, cada parágrafo deve se encaixar.
- Este é um diferencial fundamental do engenheiro em relação ao técnico,
- a capacidade de desenvolver projetos, de ver o todo e suas diferentes partes,
- de modelar processos/sistemas/produtos de engenharia.
+
+
+
+
+
 \end_layout
 
 \begin_layout Subsection
@@ -1480,17 +1516,17 @@ name "subsec: Lista de características <<features>>"
 \end_layout
 
 \begin_layout Standard
-No final do ciclo de concepção e análise chegamos a uma lista de características
- <<
+As características implementadas retomam os ciclos definidos no documento de modelagem.
+
 \emph on
-features
+
 \emph default
->> que teremos de implementar.
+
 \end_layout
 
 \begin_layout Standard
-Após a análises desenvolvidas e considerando o requisito de que este material
- deve ter um formato didático, chegamos a seguinte lista:
+Cada grupo associa entregas de código a uma verificação observável.
+
 \begin_inset Note Note
 status open
 
@@ -1505,44 +1541,44 @@ nota importante, o número de versões irá depender do tamanho do ciclo, ou
 \end_layout
 
 \begin_layout Itemize
-v0.1
+v0.1 a v0.3 — Estrutura do perfil
 \end_layout
 
 \begin_deeper
 \begin_layout Itemize
-Lista de classes a serem implementadas
+Camada, ParametrosSimulacao e Poco.
 \end_layout
 
 \begin_layout Itemize
-Testes
+Verificar 40 intervalos e a ordem das profundidades.
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-v0.3
+v0.4 a v0.6 — Modelos físicos
 \end_layout
 
 \begin_deeper
 \begin_layout Itemize
-Lista de classes a serem implementadas
+ModeloPetrofisico, ModeloGeopressoes e ModeloFratura.
 \end_layout
 
 \begin_layout Itemize
-Testes
+Conferir a linha 26 do perfil Augusto com o CSV de referência.
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-v0.7
+v0.7 a v1.0 — Integração e resultados
 \end_layout
 
 \begin_deeper
 \begin_layout Itemize
-Lista de classes a serem implementadas
+JanelaOperacional, CalculadoraECD, Resultados, SimuladorJanelaOperacional e MainWindow.
 \end_layout
 
 \begin_layout Itemize
-Testes
+Conferir os cinco perfis e testar os dois limites da janela.
 \end_layout
 
 \end_deeper
@@ -1558,9 +1594,9 @@ name "subsec:Tabela-classificação-sistema"
 \end_layout
 
 \begin_layout Standard
-A Tabela a seguir é utilizada para classificação do sistema desenvolvido.
- Deve ser preenchida na etapa de projeto e revisada no final, quando o software
- for entregue na sua versão final.
+A tabela registra as escolhas de implementação desta versão do SJOP.
+
+
 \begin_inset Note Note
 status open
 
@@ -1666,7 +1702,7 @@ Modelagem UML:
 \begin_inset Text
 
 \begin_layout Plain Layout
-[X] básica 
+[ ] básica [X] intermediária [ ] avançada
 \begin_inset Note Note
 status collapsed
 
@@ -1677,7 +1713,7 @@ Diagramas de caso de uso, de componentes(assuntos/pacotes/componentes),
 
 \end_inset
 
-[X] intermediária 
+
 \begin_inset Note Note
 status open
 
@@ -1687,7 +1723,7 @@ Diagramas de máquina de estado, de atividades
 
 \end_inset
 
-[ ] avançada
+
 \begin_inset Note Note
 status collapsed
 
@@ -1721,7 +1757,7 @@ Algoritmos
 \begin_inset Text
 
 \begin_layout Plain Layout
-[X] alto nível 
+[X] alto nível [ ] baixo nível
 \begin_inset Note Note
 status collapsed
 
@@ -1735,7 +1771,7 @@ status collapsed
 
 \end_inset
 
-[X] baixo nível
+
 \begin_inset Note Note
 status collapsed
 
@@ -1846,7 +1882,7 @@ muitas vezes tenho a equação que me dá uma solução exata, quando utilizo
 \begin_inset Text
 
 \begin_layout Plain Layout
-concorrências: [X] serial [X] concorrente [X] paralelo
+concorrência: [X] serial [ ] concorrente [ ] paralelo
 \end_layout
 
 \end_inset
@@ -1866,7 +1902,7 @@ concorrências: [X] serial [X] concorrente [X] paralelo
 \begin_inset Text
 
 \begin_layout Plain Layout
-paradigma: [X] dividir para conquistar
+paradigma: [X] processamento sequencial de camadas
 \begin_inset Note Note
 status collapsed
 
@@ -1893,7 +1929,7 @@ Exemplo: escrever seu TCC - Trabalho de Conclusão de Curso, você irá dividir
 \end_deeper
 \end_inset
 
- [ ] programação linear
+
 \begin_inset Note Note
 status collapsed
 
@@ -1910,7 +1946,7 @@ status collapsed
 
 \end_inset
 
- [ ] transformação/ redução
+
 \begin_inset Note Note
 status collapsed
 
@@ -1937,7 +1973,7 @@ Exemplo: não sei resolver estas equações professor.
 \end_deeper
 \end_inset
 
- [ ] busca e enumeração
+
 \begin_inset Note Note
 status collapsed
 
@@ -1953,7 +1989,7 @@ status collapsed
 
 \end_inset
 
- [ ] heurístico e probabilístico
+
 \begin_inset Note Note
 status collapsed
 
@@ -1970,7 +2006,7 @@ status collapsed
 
 \end_inset
 
- [ ] baseados em pilhas
+
 \begin_inset Note Note
 status collapsed
 
@@ -2013,7 +2049,7 @@ Software:
 \begin_inset Text
 
 \begin_layout Plain Layout
-[ ] de base
+[X] software aplicado à engenharia de petróleo
 \begin_inset Note Note
 status collapsed
 
@@ -2059,7 +2095,7 @@ Suporte a manutenção do computador (utilitários).
 \end_deeper
 \end_inset
 
- [X] aplicados
+
 \begin_inset Note Note
 status collapsed
 
@@ -2079,7 +2115,7 @@ ados no que se refere a interface, documentação, demandas de otimização,
 
 \end_inset
 
- [ ] de cunho geral
+
 \begin_inset Note Note
 status collapsed
 
@@ -2105,7 +2141,7 @@ Gerenciador de arquivos na rede (ex: dropbox, google drive, github).
 \end_deeper
 \end_inset
 
- [X] específicos para determinada área
+
 \begin_inset Note Note
 status collapsed
 
@@ -2135,7 +2171,7 @@ Com uso de IA - Inteligência Artificial.
 \end_deeper
 \end_inset
 
- [X] educativo [X] científico
+
 \begin_inset Note Note
 status collapsed
 
@@ -2195,7 +2231,7 @@ interrupções/assembler
 \begin_inset Text
 
 \begin_layout Plain Layout
-otimização: [X] serial não otimizado
+otimização: [X] serial [ ] paralela [ ] vetorial
 \begin_inset Note Note
 status collapsed
 
@@ -2214,7 +2250,7 @@ status collapsed
 
 \end_inset
 
- [X] serial otimizado
+
 \begin_inset Note Note
 status collapsed
 
@@ -2234,7 +2270,7 @@ Neste caso houve preocupação com desempenho, com a escolha dos melhores
 
 \end_inset
 
- [X] concorrente
+
 \begin_inset Note Note
 status collapsed
 
@@ -2259,7 +2295,7 @@ threads
 
 \end_inset
 
- [X] paralelo
+
 \begin_inset Note Note
 status collapsed
 
@@ -2285,7 +2321,7 @@ eads.
 
 \end_inset
 
- [ ] vetorial
+
 \begin_inset Note Note
 status collapsed
 
@@ -2334,9 +2370,9 @@ clock
 \begin_inset Text
 
 \begin_layout Plain Layout
-interface do usuário: [ ] kernel numérico [ ] linha de comando [ ] modo
- texto [X] híbrida (texto e saídas gráficas) [ ] modo gráfico (ex: Qt) [
- ] navegador
+interface do usuário: [X] terminal [X] Qt 6 Widgets [X] gráficos externos
+
+
 \end_layout
 
 \end_inset
@@ -2358,13 +2394,13 @@ Recursos de C++:
 \begin_inset Text
 
 \begin_layout Plain Layout
-[X] C++ básico (FCC): variáveis padrões da linguagem, estruturas de controle
- e repetição, estruturas de dados, struct, classes(objetos, atributos, métodos),
- funções; entrada e saída de dados (
+[X] C++ básico — variáveis, funções, classes e estruturas de controle.
+
+
 \emph on
-streams
+
 \emph default
-), funções de cmath
+
 \end_layout
 
 \end_inset
@@ -2384,20 +2420,20 @@ streams
 \begin_inset Text
 
 \begin_layout Plain Layout
-[X] C++ intermediário: funções lambda.
- Ponteiros, referências, herança, herança múltipla, polimorfismo, sobrecarga
- de funções e de operadores, tipos genéricos (templates), 
+[X] C++ intermediário — referências, ponteiros e tratamento de exceções.
+
+
 \emph on
-smarth pointers
+
 \emph default
-.
- Diretrizes de pré-processador, classes de armazenamento e modificadores
- de acesso.
- Estruturas de dados: enum, uniões.
- Bibliotecas: entrada e saída acesso com arquivos de disco, redirecionamento.
- Bibliotecas: 
+
+
+
+
+
+
 \emph on
-filesystem
+
 \end_layout
 
 \end_inset
@@ -2417,20 +2453,20 @@ filesystem
 \begin_inset Text
 
 \begin_layout Plain Layout
-[X] C++ intermediário 2: A biblioteca de gabaritos de C++ (a STL), containers,
- iteradores, objetos funções e funções genéricas.
- Noções de processamento paralelo (múltiplas threads, uso de 
+[X] Biblioteca padrão — vetores, strings e algoritmos.
+
+
 \emph on
-thread, join 
+
 \emph default
-e 
+
 \emph on
-mutex
+
 \emph default
-).
- Bibliotecas: 
+
+
 \emph on
-random, threads
+
 \end_layout
 
 \end_inset
@@ -2450,13 +2486,13 @@ random, threads
 \begin_inset Text
 
 \begin_layout Plain Layout
-[ ] C++ avançado: Conversão de tipos do usuário, especializações de templates,
- excessões.
- Cluster de computadores, processamento paralelo e concorrente, múltiplos
- processos (pipes, memória compartilhada, sinais).
- Bibliotecas: 
+[ ] Especializações de templates próprias.
+
+
+
+
 \emph on
-expressões regulares, múltiplos processos
+
 \end_layout
 
 \end_inset
@@ -2478,29 +2514,29 @@ Bibliotecas de C++:
 \begin_inset Text
 
 \begin_layout Plain Layout
-[X] Entrada e saída de dados (
+[X] streams [X] cmath [X] filesystem [X] vector [X] algorithm
 \emph on
-streams
+
 \emph default
-) [X] cmath [X] 
+
 \emph on
-filesystem 
+
 \emph default
-[ ] 
+
 \emph on
-random 
+
 \emph default
-[X] 
+
 \emph on
-threads 
+
 \emph default
-[ ] 
+
 \emph on
-expressões regulares 
+
 \emph default
-[ ] 
+
 \emph on
-múltiplos processos
+
 \end_layout
 
 \end_inset
@@ -2522,19 +2558,19 @@ Bibliotecas externas:
 \begin_inset Text
 
 \begin_layout Plain Layout
-[X] 
+[X] Qt 6 Widgets [X] Gnuplot externo [ ] CGnuplot [ ] QCustomPlot
 \family typewriter
-CGnuplot 
+
 \family default
-[X] 
+
 \family typewriter
-QCustomPlot 
+
 \family default
-[ ] 
+
 \family typewriter
-Qt diálogos
+
 \family default
- [ ] QT Janelas/menus/BT______
+
 \end_layout
 
 \end_inset
@@ -2556,19 +2592,19 @@ Ferramentas auxiliares:
 \begin_inset Text
 
 \begin_layout Plain Layout
-Montador:
+[X] CMake [X] CTest [X] Doxygen [ ] qmake
 \family typewriter
- 
+
 \family default
-[X] make
+
 \family typewriter
- 
+
 \family default
-[] cmake
+
 \family typewriter
- 
+
 \family default
-[X] qmake
+
 \end_layout
 
 \end_inset
@@ -2590,19 +2626,19 @@ IDE:
 \begin_inset Text
 
 \begin_layout Plain Layout
-[X] Editor simples: kate/gedit/emacs
+[X] Visual Studio Code
 \family typewriter
- 
+
 \family default
-[ ] kdevelop
+
 \family typewriter
- 
+
 \family default
-[ ] QT-Creator
+
 \family typewriter
- 
+
 \family default
-[ ] ____________
+
 \end_layout
 
 \end_inset
@@ -2654,7 +2690,7 @@ Disciplinas correlacionadas
 \begin_inset Text
 
 \begin_layout Plain Layout
-[ ] estatística
+[X] Engenharia de Poço [X] Petrofísica [X] Programação Orientada a Objeto
 \begin_inset Note Note
 status collapsed
 
@@ -2681,7 +2717,7 @@ status collapsed
 
 \end_inset
 
- [ ] cálculo numérico 
+
 \begin_inset Note Note
 status collapsed
 
@@ -2705,11 +2741,11 @@ spline
 \end_deeper
 \end_inset
 
- [ ]
+
 \family typewriter
- 
+
 \family default
-modelamento numérico 
+
 \begin_inset Note Note
 status collapsed
 
@@ -2721,7 +2757,7 @@ status collapsed
 
 \end_inset
 
- [X] análise e processamento de imagens
+
 \end_layout
 
 \end_inset

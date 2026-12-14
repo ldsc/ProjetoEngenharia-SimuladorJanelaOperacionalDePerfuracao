@@ -1,0 +1,3 @@
+SJOP 2.0 — ManualTecnico
+Abra ProjetoEngenharia-ManualTecnico.lyx no LyX. A data da capa acompanha a data do sistema.
+Preserve a pasta imagens e o arquivo bibliografia.bib. Para gerar o PDF, use Visualizar ou Exportar (PDF via pdflatex).

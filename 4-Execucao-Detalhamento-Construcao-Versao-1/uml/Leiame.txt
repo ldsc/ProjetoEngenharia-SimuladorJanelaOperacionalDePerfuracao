@@ -1,11 +1,3 @@
-Coloque aqui o arquivo do modelador umbrello (arquivo único).
-Adicione o mesmo no repositório do projeto.
-
-Faça os diagramas no umbrello.
-
-Exporte aqui os diagramas no formato de imagens png.
-Copie as imagens para doc/ManualDoDesenvodor.
-
-
-O nome dos arquivos não deve ter espaços e nem acentos.
-Os arquivos no formato de imagens png, jpg, devem ter boa resolução.
+SJOP | Modelagem
+Os diagramas 01 a 12, incluindo 04a e 04b, mantêm os arquivos editáveis PlantUML da etapa 3 e suas imagens PNG. O diagrama 10 representa o núcleo e a interface Qt. Para atualizar uma figura, renderize o arquivo .puml e copie o PNG também para doc/ManualDoDesenvolvedor/imagens.
+SJOP.xmi contém classes e dependências em XMI 1.2 para intercâmbio. A disposição gráfica está nos fontes dos diagramas. A importação no Umbrello não foi verificada.

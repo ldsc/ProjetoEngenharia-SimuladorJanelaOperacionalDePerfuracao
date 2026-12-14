@@ -2,7 +2,7 @@
 \lyxformat 413
 \begin_document
 \begin_header
-\textclass abnt
+\textclass extbook
 \begin_preamble
 \usepackage {graphicx}
 \usepackage {longtable}
@@ -12,16 +12,15 @@
 % Comentar linhas abaixo se não estiver usando pacote abntex
 % ou se o pacote ainda não foi instalado.
 % neste caso sugere-se usar citações no padrão apalike (lembra o da anbt).
-\usepackage[alf ,abnt-etal-cite=2 , abnt-year-extra-label=yes , abnt-etal-list=0]{abntcite}
-\usepackage {helvet}
-\renewcommand {\familydefault}{\sfdefault}
+%\usepackage[alf ,abnt-etal-cite=2 , abnt-year-extra-label=yes , abnt-etal-list=0]{abntcite}
+%\usepackage {helvet}
+%\renewcommand {\familydefault}{\sfdefault}
 \end_preamble
-\options normaltoc, sumarioincompleto
 \use_default_options false
 \maintain_unincluded_children false
 \language brazilian
 \language_package default
-\inputencoding latin1
+\inputencoding utf8
 \fontencoding global
 \font_roman default
 \font_sans default
@@ -41,10 +40,10 @@
 \paperfontsize 12
 \spacing onehalf
 \use_hyperref true
-\pdf_title "Título da Monografia - Dissertação - Tese"
-\pdf_author "Nome do Autor"
-\pdf_subject "Descrever assunto"
-\pdf_keywords "Copiar do resumo"
+\pdf_title "Simulador de Janela Operacional de Perfuração — SJOP 1.0"
+\pdf_author "Arthur Versiani Gomes da Silva e Augusto Caio Rotte Fernandes Oliveira"
+\pdf_subject "SJOP 1.0"
+\pdf_keywords "Geopressões, ECD, perfuração"
 \pdf_bookmarks true
 \pdf_bookmarksnumbered true
 \pdf_bookmarksopen true
@@ -96,7 +95,7 @@
 \begin_layout Standard
 
 \emph on
-Titulo do Trabalho...Titulo do Trabalho...Titulo do Trabalho...
+Simulador de Janela Operacional de Perfuração — Versão 1.0
 \end_layout
 
 \begin_layout Standard
@@ -178,120 +177,122 @@ Este trabalho objetiva, através da análise de imagens de rochas reservatório
 \end_layout
 
 \begin_layout Standard
-Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo
- aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo
- aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo
- aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo
- aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo
- aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo
- aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo
- aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo
- aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo
- aqui...Resumo aqui...Resumo aqui...Resumo aqui...
+A pressão de poro e a resistência da formação delimitam a faixa de circulação considerada pelo simulador. O projeto investiga como a mudança do perfil sônico afeta essa faixa sob condições idênticas de lama, pressão e profundidade. A primeira versão analisa uma condição de circulação por execução e separa os resultados por poço.
+
+
+
+
+
+
+
+
+
 \end_layout
 
 \begin_layout Itemize
-O resumo deve ser feito no início do trabalho, na etapa de especificação
- do trabalho (ajuda a esclarecer as ideias).
- 
+O perfil de cada poço reúne 40 intervalos, com profundidade de base, tipo de camada e tempo de trânsito quando disponível.
+
+
 \end_layout
 
 \begin_layout Itemize
-Deve ter aproximadamente 200-500 palavras.
- 
+O cálculo de porosidade pela equação de Wyllie permite obter a densidade da formação.
+
 \end_layout
 
 \begin_layout Itemize
-A versão final deve ser feita depois das correções sugeridas pela banca.
+A integração do peso das camadas fornece a tensão vertical.
 \end_layout
 
 \begin_layout Itemize
-O resumo deve ser completo, simples e direto, pois é um elemento externo
- a Tese/Dissertação/Monografia, disponibilizado em bibliotecas eletrônicas.
- Um bom resumo irá convencer o leitor a baixar o arquivo, se for ruim, com
- certeza seu trabalho não será lido - por melhor que seja a parte técnica!
+A tendência de compactação e o perfil observado entram na estimativa de pressão de poro pelo método de Eaton.
+
+
+
 \end_layout
 
 \begin_layout Itemize
-Um bom resumo é completo e tem a mesma ordem do documento final:
+A tensão horizontal mínima fornece uma estimativa do limite superior.
 \end_layout
 
 \begin_deeper
 \begin_layout Itemize
-Colocação do problema, 
+Os gradientes são convertidos para lb/gal e separados em 37 janelas válidas por poço.
 \series bold
-objetivos e metodologia
+
 \series default
-, seguido de desenvolvimento, simulações/experimentos, 
+
 \series bold
-resultados
+
 \series default
-, análises e 
+
 \series bold
-conclusões
+
 \series default
-.
- 
+
+
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Evite colocar citações no resumo; se o fizer, incluir a referência completa.
- Veja o exemplo a seguir:
+A análise de circulação mantém a densidade da lama e a perda de pressão constantes nos cinco perfis.
+
 \end_layout
 
 \begin_deeper
 \begin_layout Standard
 \paragraph_spacing double
-Embora obtendo resultados muito expressivos, métodos de predição da permeabilida
-de intrínseca baseados no campo local de velocidades, como em Santos 
+A ECD de 15,274236 lb/gal supera o limite de Abigail, fica entre os limites de Augusto e abaixo do gradiente de poro de Arthur, Fellip e Laysla. A comparação demonstra por que o resultado depende do perfil.
+
 \emph on
-et al.
+
 \emph default
-(2001) (Santos, L.O.E; Philippi, P.C; Damiani, M.C; Fernandes, C.P; 2001, 
+
 \emph on
-Using three-dimensional reconstructed microstructures for predicting intrinsic
- permeability of reservoir- rocks based on a boolean lattice gas method
+
+
 \emph default
-, Submitted to Journal of Petroleum Science and Engineering), são computacionalm
-ente caros e não se espera que sejam usados na rotina diária da engenharia
- de petróleo.
+
+
+
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Segundo 
+O cálculo segue o modelo de 
 \begin_inset CommandInset citation
 LatexCommand cite
-key "metcient-LaudemiraSilvaRabelo"
+key "eaton1975"
 
 \end_inset
 
-, "A NBR 6028 (1990) esclarece que um resumo deve passar informações suficientes
- sobre todo o conteúdo do texto, possibilitando ao leitor a decisão de lê
- em sua totalidade.
- É solicitado que o resumo contenha objetivo, método, resultados e as conclusões
- do trabalho.
- ...
- O resumo deve ser escrito em parágrafo único, numa seqüência corrente de
- frases lógicas sem nenhuma enumeração de tópicos.
- A norma 6028 (1990) explicita também que a primeira frase deve explicar
- o tema do artigo, dando-se preferência ao uso da terceira pessoa do singular
- e do verbo na voz ativa.
- Embora o artigo possa ter sido escrito por vários autores, a primeira pessoa
- do plural (nós) não deve ser utilizado.
- Deve-se, ainda, evitar o uso de frases negativas, símbolos, equações, tabelas,
- quadros etc no resumo ".
+. A regressão verifica a implementação para uso acadêmico.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 \end_layout
 
 \begin_layout Standard
 
 \series bold
 \size large
-Palavras chave: 
+Palavras-chave: perfuração, geopressões, janela operacional, ECD.
 \series default
 \size default
-[até 5 palavras chaves].
+
 \end_layout
 
 \begin_layout Standard
@@ -304,8 +305,8 @@ Palavras chave:
 \begin_layout Standard
 
 \emph on
-Titulo do Trabalho em ingles...Titulo do Trabalho em ingles...Titulo do Trabalho
- em ingles...
+Drilling Operating Window Simulator — Version 1.0
+
 \end_layout
 
 \begin_layout Standard
@@ -387,7 +388,7 @@ This work aims, through image analysis of oil reservoir rocks, study, simulate
 \end_layout
 
 \begin_layout Standard
-[coloque aqui o resumo em inglês].
+The simulator estimates pore and fracture gradients from sonic transit time and layer depth. It integrates overburden, evaluates pore pressure with Eaton’s equation and compares equivalent circulating density with the nearest valid window. All five reference profiles share a mud weight of 13.90 lb/gal, a pressure loss of 980 psi and a depth of 4,180 m. Only the Augusto profile places the resulting density of 15.274236 lb/gal inside the window. The other four profiles illustrate opposite limits of the model. Individual runs produce three CSV files for each profile.
 \lang english
 
 \begin_inset Note Note
@@ -413,16 +414,16 @@ Note que partes do texto podem ser definidos como tendo outra linguagem.
 \end_layout
 
 \begin_layout Standard
-Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo
- aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo
- aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo
- aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo
- aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo
- aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo
- aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo
- aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo
- aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo
- aqui...Resumo aqui...Resumo aqui...Resumo aqui...
+Keywords: drilling, pore pressure, fracture gradient, ECD.
+
+
+
+
+
+
+
+
+
 \begin_inset space ~
 \end_inset
 
@@ -433,10 +434,10 @@ Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqui...Resumo aqu
 
 \series bold
 \size large
-Keywords: 
+
 \series default
 \size default
-[até 5 palavras chaves em inglês].
+
 \end_layout
 
 \end_body

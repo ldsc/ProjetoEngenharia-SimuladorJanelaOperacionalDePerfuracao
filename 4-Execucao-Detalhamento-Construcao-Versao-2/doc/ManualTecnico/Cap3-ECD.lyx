@@ -1,0 +1,304 @@
+#LyX 2.5 created this file. For more info see https://www.lyx.org/
+\lyxformat 643
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass extbook
+\begin_preamble
+%-----------------------------------------------------------------
+% Para incluir formatações especificas para apresentações
+%-----------------------------------------------------------------
+%https://tex.stackexchange.com/questions/5894/latex-conditional-expression
+% Abaixo inserimos o pacote etoolbox que permite a gestão de if..else
+\usepackage{etoolbox}
+% Cria o flag
+\newtoggle{FormatoApresentacaoTRUE}
+\newtoggle{IncluirBibliografiaNoCapituloTRUE}
+%Seta o flag - deixe true se for para gerar apresentação de aula e false para formato livro
+%\toggletrue{FormatoApresentacaoTRUE}
+\togglefalse{FormatoApresentacaoTRUE}
+%\toggletrue{IncluirBibliografiaNoCapituloTRUE}
+\togglefalse{IncluirBibliografiaNoCapituloTRUE}
+% Para usar no meio dos arquivos do lyx crie um comando latex e cole o texto abaixo
+%\iftoggle{FormatoApresentacaoTRUE}{..verdadeiro..}{..falso..}
+%\iftoggle{FormatoApresentacaoTRUE}{\newpage}{}
+%---------------------------------------------------------------
+% Para adicionar/excluir uma seção inteira
+%---------------------------------------------------------------
+%https://tex.stackexchange.com/questions/193295/lyx-conditional-sections
+% Abaixo criamos um novo if
+\newif\ifIncluirSecaoProgramacaoAvancada
+%\FormatoApresentacaoWidefalse
+\IncluirSecaoProgramacaoAvancadatrue
+% Para usar
+% \ifIncluirSecaoProgramacaoAvancada no início do blobo
+% \fi para finalizar o bloco
+%---------------------------------------------------------------
+%GERAL
+%---------------------------------------------------------------
+\usepackage{verbatim}
+%%\usepackage{algorithm}
+\usepackage{fancyvrb}
+\usepackage{keyval}
+\usepackage{indentfirst}
+%\usepackage{color}
+\usepackage{xcolor}
+\definecolor{azulclaro}{rgb}{0.6,1,1}%   rgb color model
+\definecolor{BLACK}{rgb}{0,0,0}%   rgb color model
+\definecolor{BLUE}{rgb}{0,0,1}%   rgb color model
+%Informa que vai usar o pacote listings, disponibilizado em /usr/share/texmf/doc/latex/styles/listings.dvi
+\usepackage{listings}
+%Define um novo comando, chamado lst
+%observe que lst chama o comando  lstinputlisting.
+\newcommand{\lst}[2]{%
+    \noindent\rule[-1ex]{\textwidth}{0.3mm}\vspace{-1ex}
+    \lstinputlisting[caption={#2},label={#1},stringspaces=false,frame={tb},lineskip=-1pt,extendedchars=true,%
+    basicstyle=\footnotesize\tt,labelstep=1,labelstyle=\tiny,indent=2em,language=Java,breaklines]{#1}
+    \vspace{1ex}%
+}
+%\listfiles
+%\usepackage[]{hyperref}
+%\usepackage{mathptmx}  % instead of package times
+%\usepackage[scaled=0.9]{helvet} % or [scaled=0.92], if you like
+%% Pacote de citações para formato abnt
+%%\usepackage[num]{abntcite}
+%%\usepackage[alf]{abntcite}
+%%\usepackage[cam,a4,center]{crop}
+%% a4 é o tamanho físico
+%% center é para centralizar
+%% cam inclui quatro marcas diferentes
+%%\usepackage[cam,width=20truecm,height=28truecm,center]{crop}
+%\usepackage[cam,width=18truecm,height=26truecm,center]{crop}
+%\noindent
+\usepackage{graphicx,fancyhdr}
+\setlength{\headheight}{22pt}
+\fancyhf{}
+\fancyhead[L]{SJOP 2.0}
+\fancyhead[R]{Manual técnico}
+\fancyfoot[C]{\thepage}
+\emergencystretch=3em
+\end_preamble
+\use_default_options false
+\master ProjetoEngenharia-ManualTecnico.lyx
+\maintain_unincluded_children no
+\language brazilian
+\language_package auto
+\inputencoding utf8
+\fontencoding auto
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement H
+\paperfontsize 12
+\spacing onehalf
+\use_hyperref true
+\pdf_title "Simulador de Janela Operacional de Perfuração - Manual técnico 2.0"
+\pdf_author "Arthur Versiani Gomes da Silva e Augusto Caio Rotte Fernandes Oliveira"
+\pdf_subject "Manual técnico"
+\pdf_keywords "SJOP, ECD, geopressões"
+\pdf_bookmarks true
+\pdf_bookmarksnumbered true
+\pdf_bookmarksopen true
+\pdf_bookmarksopenlevel 1
+\pdf_breaklinks true
+\pdf_pdfborder true
+\pdf_colorlinks false
+\pdf_backref page
+\pdf_pdfusetitle true
+\papersize a4
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 0
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification default
+\crossref_package prettyref
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\backgroundcolor none
+\fontcolor none
+\notefontcolor lightgray
+\boxbgcolor red
+\table_border_color default
+\table_odd_row_color default
+\table_even_row_color default
+\table_alt_row_colors_start 1
+\index Índice
+\shortcut idx
+\color #008000
+\end_index
+\paperwidth 210mm
+\paperheight 297mm
+\leftmargin 15mm
+\topmargin 20mm
+\rightmargin 10mm
+\bottommargin 20mm
+\secnumdepth 2
+\tocdepth 0
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle fancy
+\tablestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\postpone_fragile_content false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\docbook_mathml_version 0
+\end_header
+
+\begin_body
+
+\begin_layout Chapter
+Densidade equivalente de circulação
+\end_layout
+
+\begin_layout Standard
+A densidade equivalente soma ao peso da lama a contribuição da perda de pressão por atrito. Aqui H é a profundidade solicitada em pés.
+\end_layout
+
+\begin_layout Standard
+\align center
+ECD = 13,90 + 980 / (0,052 × 4.180 × 3,28084) = 15,274236 lb/gal.
+\end_layout
+
+\begin_layout Standard
+No perfil Augusto, a profundidade solicitada é 4.180 m. A janela mais próxima está centrada em 4.178,423905 m. A ECD usa a profundidade solicitada e os limites vêm da camada selecionada.
+\end_layout
+
+\begin_layout Standard
+A margem inferior é ECD menos Gp. A margem superior é Gf menos ECD. Dois valores positivos indicam uma ECD estritamente interna. Uma margem nula indica contato com um limite.
+\end_layout
+
+\begin_layout Standard
+Com 13,90 lb/gal e perda de 980 psi, a ECD é 15,274236 lb/gal. Os limites são 14,608955 e 15,568016 lb/gal. A margem até Gf é apenas 0,293780 lb/gal.
+\end_layout
+
+\begin_layout Standard
+A igualdade com Gp pertence à classe de risco de influxo. A igualdade com Gf pertence à classe de risco de perdas. O teste é feito antes do arredondamento das exportações.
+\end_layout
+
+\begin_layout Standard
+12,90 lb/gal produz ECD de 14,274236 e margem inferior de −0,334719 lb/gal.
+\end_layout
+
+\begin_layout Standard
+13,90 lb/gal produz ECD de 15,274236 e duas margens positivas.
+\end_layout
+
+\begin_layout Standard
+14,90 lb/gal produz ECD de 16,274236 e margem superior de −0,706220 lb/gal.
+\end_layout
+
+\begin_layout Section
+Aplicabilidade
+\end_layout
+
+\begin_layout Standard
+O programa seleciona o ponto médio válido mais próximo, inclusive em trechos sem perfil sônico. Confira a distância entre os dois pontos antes de interpretar o resultado. Não há interpolação entre janelas.
+\end_layout
+
+\begin_layout Standard
+A tendência de compactação e os parâmetros elásticos são hipóteses do ensaio acadêmico. As saídas não constituem orientação operacional.
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\backslash
+clearpage
+\end_layout
+
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Leitura do ensaio
+\end_layout
+
+\begin_layout Standard
+Cada ponto representa a ECD de um cenário. A faixa sombreada marca os limites da camada de referência.
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\begin_inset Graphics
+	filename imagens/91_ensaio.png
+	lyxscale 30
+	width 94text%
+
+	height 70theight%
+	keepAspectRatio
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Referências
+\end_layout
+
+\begin_layout Standard
+Wyllie, M. R. J., Gregory, A. R. e Gardner, L. W. Elastic Wave Velocities in Heterogeneous and Porous Media. Geophysics, 21(1), 41–70, 1956. DOI 10.1190/1.1438217.
+\end_layout
+
+\begin_layout Standard
+Eaton, B. A. The Equation for Geopressure Prediction from Well Logs. SPE 5544, Dallas, 1975. DOI 10.2118/5544-MS.
+\end_layout
+
+\begin_layout Standard
+Rocha, L. A. e Azevedo, C. T. Projetos de Poços de Petróleo. 2. ed. Interciência e Petrobras, 2009.
+\end_layout
+
+\end_body
+\end_document

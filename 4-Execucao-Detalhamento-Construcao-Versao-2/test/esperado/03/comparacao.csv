@@ -1,0 +1,4 @@
+cenario,lama_ppg,perda_psi,profundidade_m,camada_m,ecd_ppg,gp_ppg,gf_ppg,margem_gp_ppg,margem_gf_ppg,classificacao
+1,12.900000,980.000000,4180.000000,4178.423905,14.274236,14.608955,15.568016,-0.334719,1.293780,ECD abaixo de Gp (risco de influxo/kick)
+2,13.900000,980.000000,4180.000000,4178.423905,15.274236,14.608955,15.568016,0.665281,0.293780,ECD dentro da janela operacional (Gp < ECD < Gf)
+3,14.900000,980.000000,4180.000000,4178.423905,16.274236,14.608955,15.568016,1.665281,-0.706220,ECD acima de Gf (risco de fratura/perdas)

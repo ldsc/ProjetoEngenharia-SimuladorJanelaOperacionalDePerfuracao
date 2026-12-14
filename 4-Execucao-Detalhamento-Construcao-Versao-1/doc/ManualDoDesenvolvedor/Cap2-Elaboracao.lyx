@@ -27,11 +27,11 @@
 \usepackage{listings}
 \end_preamble
 \use_default_options false
-\master DocumentoMestre-Trabalho-ProgramacaoPratica.lyx
+\master ProjetoEngenharia-ManualDoDesenvolvedor.lyx
 \maintain_unincluded_children false
 \language brazilian
 \language_package auto
-\inputencoding auto
+\inputencoding utf8
 \fontencoding global
 \font_roman "default" "default"
 \font_sans "default" "default"
@@ -148,23 +148,23 @@ name "sec:Elaboração"
 \end_layout
 
 \begin_layout Standard
-Depois da definição dos objetivos, da especificação do software e da montagem
- dos primeiros diagramas de caso de uso, a equipe de desenvolvimento do
- projeto de engenharia passa por um processo de elaboração que envolve o
- estudo de conceitos relacionados ao sistema a ser desenvolvido, a análise
- de domínio e a identificação de pacotes.
- 
+A elaboração relaciona as necessidades do usuário às variáveis físicas e aos arquivos de entrada do SJOP.
+
+
+
+
+
 \end_layout
 
 \begin_layout Standard
-Na elaboração fazemos uma análise dos requisitos, ajustando os requisitos
- iniciais de forma a desenvolver um sistema útil, que atenda às necessidades
- do usuário e, na medida do possível, permita seu reuso e futura extensão.
+O perfil sônico fornece dados da formação. Um segundo CSV permite variar os parâmetros sem editar o código.
+
+
 \end_layout
 
 \begin_layout Standard
-Eliminam-se os requisitos "impossíveis" e ajusta-se a idéia do sistema de
- forma que este seja flexível, considerando-se aspectos como custos e prazos.
+A análise individual e a exportação compartilham o mesmo núcleo. A primeira versão analisa uma condição de circulação por execução e separa os resultados por poço.
+
 \end_layout
 
 \begin_layout Section
@@ -179,30 +179,30 @@ name "sec:Análise-de-domínio"
 \end_layout
 
 \begin_layout Standard
-Após estudo dos requisitos/especificações do sistema, algumas entrevistas,
- estudos na biblioteca e disciplinas do curso foi possível identificar nosso
- domínio de trabalho:
+O problema situa-se na engenharia de poço e envolve as seguintes condições.
+
+
 \end_layout
 
 \begin_layout Itemize
-Definição e caracterização do domínio a ser investigado 
+O perfil representa um poço vertical dividido em intervalos sucessivos.
 \end_layout
 
 \begin_layout Itemize
-Descrição das áreas/disciplinas relacionadas.
+Petrofísica, mecânica das rochas e hidráulica de perfuração fornecem as relações de cálculo.
 \end_layout
 
 \begin_layout Itemize
-Descrição de questões associadas a espaço/tempo (espaço físico, local, instalaçã
-o).
+Cada base em metros define o topo do próximo intervalo. A primeira camada começa na superfície.
+
 \end_layout
 
 \begin_layout Itemize
-Fotografias de sistemas equivalentes/parecidos.
+Água e sedimentos contribuem para a sobrecarga mesmo sem tempo de trânsito.
 \end_layout
 
 \begin_layout Itemize
-...
+As formações com dados sônicos válidos permitem estimar os limites da janela.
 \end_layout
 
 \begin_layout Section
@@ -217,30 +217,49 @@ name "sec:Formulação-teórica"
 \end_layout
 
 \begin_layout Standard
-...coloque aqui texto explicando a formulação física-matemática, a descrição
- das equações que serão utilizadas...
+Pela equação de Wyllie, a porosidade é a razão entre o contraste de tempo da rocha com a matriz e o contraste do fluido com a matriz. O modelo restringe o valor ao intervalo configurado. A densidade é a média das densidades de matriz e fluido ponderada pelas frações sólida e porosa.
+
 \end_layout
 
 \begin_layout Standard
-...aqui entram figuras, tabelas explicativas, equações a serem utilizadas no
- software...
+A sobrecarga Sv soma, por intervalo, 0,052 vezes a densidade em lb/gal vezes a espessura em pés. Para a profundidade H em pés, o tempo normal é dtn = dt0 exp(-k H) e a pressão normal é Pn = Gn H.
+
 \end_layout
 
 \begin_layout Standard
-...logo depois, com os dados levantados na análise de domínio, e esta formulação
- teórica, iremos identificar os pacotes, os assuntos com os quais iremos
- trabalhar...
+O método de Eaton relaciona o tempo observado ao tempo normal. Para o expoente n e o coeficiente de Poisson, as pressões em psi são dadas por
+\begin_inset Formula 
+\[
+P_p=S_v-(S_v-P_n)\left(\frac{\Delta t_n}{\Delta t}\right)^n,\qquad S_{h,min}=P_p+\frac{\nu}{1-\nu}(S_v-P_p).
+\]
+\end_inset
+
+
+
 \end_layout
 
 \begin_layout Standard
-...
- no final da formulação teórica, indicar livros e artigos que tem mais informaçã
-o sobre o assunto...
+Dividindo Pp e Shmin por 0,052 H, obtêm-se Gp e Gf em lb/gal. A ECD soma à densidade da lama o quociente da perda de pressão em psi por 0,052 vezes a profundidade solicitada em pés.
+
+
 \end_layout
 
 \begin_layout Standard
-...se vai usar modelos numéricos, colocar seção 3.3.x falando deles; no final
- citar/referenciar fontes...
+O processamento percorre as camadas em ordem crescente de profundidade. As correlações de Wyllie, Gregory e Gardner (1956) e de Eaton (1975) fundamentam a estimativa.
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+nocite{wyllie1956,eaton1975,rocha2009}
+\end_layout
+
+\end_inset
+
+
+
 \end_layout
 
 \begin_layout Section
@@ -248,22 +267,22 @@ Identificação de pacotes – assuntos
 \end_layout
 
 \begin_layout Standard
-...aqui...
+O fluxo de cálculo separa os seguintes assuntos.
 \end_layout
 
 \begin_layout Itemize
-Nome Pacote: Descrição.
- O que é, para que serve, como se relaciona com os demais pacotes.
+Dados do poço — Poco reúne objetos Camada e ParametrosSimulacao fornece constantes aos modelos.
+
 \end_layout
 
 \begin_layout Itemize
-Nome Pacote: Descrição.
- O que é, para que serve, como se relaciona com os demais pacotes.
+Modelos — ModeloPetrofisico, ModeloGeopressoes e ModeloFratura calculam as propriedades na ordem de dependência.
+
 \end_layout
 
 \begin_layout Itemize
-Nome Pacote: Descrição.
- O que é, para que serve, como se relaciona com os demais pacotes.
+Análise e saída — JanelaOperacional e CalculadoraECD determinam os limites e a classificação. Resultados exporta as tabelas.
+
 \end_layout
 
 \begin_layout Section
@@ -278,12 +297,12 @@ name "sec: Diagrama de pacotes – assuntos"
 \end_layout
 
 \begin_layout Standard
-...aqui...
+O controlador coordena a entrada, os modelos e a apresentação. A primeira versão analisa uma condição de circulação por execução e separa os resultados por poço.
 \end_layout
 
 \begin_layout Standard
-coloque aqui texto falando do diagrama de pacotes, referencie a figura.
- Veja Figura 
+A dependência entre os pacotes aparece na Figura 
+
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "fig:Diagrama-de-Pacotes"
@@ -291,6 +310,8 @@ reference "fig:Diagrama-de-Pacotes"
 \end_inset
 
 .
+
+
 \end_layout
 
 \begin_layout Standard
@@ -302,9 +323,13 @@ status open
 \begin_layout Plain Layout
 \align center
 \begin_inset Graphics
-	filename imagens/DiagramaDeComponentes-Assuntos-Pacotes.png
+
+	filename imagens/04_DiagramaPacotes.png
 	lyxscale 50
 	width 100text%
+
+	height 70theight%
+	keepAspectRatio
 
 \end_inset
 
@@ -336,7 +361,7 @@ name "fig:Diagrama-de-Pacotes"
 \end_layout
 
 \begin_layout Description
-Nota: 
+Nota: A falta de perfil sônico em água e sedimentos não elimina o peso dessas camadas do cálculo da sobrecarga.
 \begin_inset space ~
 \end_inset
 
@@ -344,11 +369,11 @@ Nota:
 \begin_inset Newline newline
 \end_inset
 
-Não perca de vista a visão do todo; do projeto de engenharia como um todo.
- Cada capítulo, cada seção, cada parágrafo deve se encaixar.
- Este é um diferencial fundamental do engenheiro em relação ao técnico,
- a capacidade de desenvolver projetos, de ver o todo e suas diferentes partes,
- de modelar processos/sistemas/produtos de engenharia.
+
+
+
+
+
 \end_layout
 
 \end_body

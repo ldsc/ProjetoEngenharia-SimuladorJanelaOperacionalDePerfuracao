@@ -84,12 +84,25 @@
 %\usepackage[cam,width=18truecm,height=26truecm,center]{crop}
 
 %\noindent
+\usepackage{graphicx}
+\usepackage{url}
+\providecommand{\azulclaro}{}
+\definecolor{azulclaro}{rgb}{0.6,1,1}
+\setlength{\emergencystretch}{3em}
+\usepackage{listings}
+\lstset{literate={ç}{{\c c}}1 {ã}{{\~a}}1 {á}{{\'a}}1 {í}{{\'i}}1 {â}{{\^a}}1 {é}{{\'e}}1 {ê}{{\^e}}1 {ô}{{\^o}}1 {ó}{{\'o}}1 {õ}{{\~o}}1 {ú}{{\'u}}1 {Ç}{{\c C}}1 {Ã}{{\~A}}1 {Á}{{\'A}}1 {Í}{{\'I}}1 {Â}{{\^A}}1 {É}{{\'E}}1 {Ê}{{\^E}}1 {Ó}{{\'O}}1 {Ô}{{\^O}}1 {Õ}{{\~O}}1 {Ú}{{\'U}}1}
+\definecolor{olive}{rgb}{0.5,0.5,0}
+\setlength{\headheight}{18pt}
+\DeclareFontShape{T1}{cmr}{m}{n}{<5><6><7><8><9><10><10.95><12><14.4><17.28><20.74><24.88><29.86>genb*ecrm<35.83->ecrm3583}{}
+\DeclareFontShape{T1}{cmr}{bx}{n}{<5><6><7><8><9><10><10.95><12><14.4><17.28><20.74><24.88><29.86>genb*ecbx<35.83->ecbx3583}{}
+\setlength{\headheight}{23pt}
+\renewenvironment{center}{\par\centering}{\par}
 \end_preamble
 \use_default_options false
 \maintain_unincluded_children no
 \language brazilian
 \language_package auto
-\inputencoding auto-legacy
+\inputencoding utf8
 \fontencoding auto
 \font_roman "default" "default"
 \font_sans "default" "default"

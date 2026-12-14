@@ -1,0 +1,18 @@
+@startuml
+actor Usuario
+Usuario -> simulador_cli : perfil, parâmetros, destino e lote
+simulador_cli -> SimuladorJanelaOperacional : executarSimulacao()
+simulador_cli -> ComparadorECD : executar(sim, entrada, destino)
+loop cenário
+alt entrada válida
+ComparadorECD -> SimuladorJanelaOperacional : avaliarECD(lama, perda, z)
+ComparadorECD -> Resultados : consultar ECD, Gp, Gf e camada
+ComparadorECD -> ComparadorECD : calcular as duas margens
+else erro
+ComparadorECD --> simulador_cli : exceção de leitura
+end
+end
+opt lote integralmente válido
+ComparadorECD -> Usuario : comparacao.csv
+end
+@enduml

@@ -26,11 +26,11 @@
 \usepackage{listings}
 \end_preamble
 \use_default_options false
-\master /home2/andreduartebueno/workdir/ModeloDocumento-ProjetoEngenharia-ProgramacaoPratica/doc/manualDesenvolvedor-lyx/DocumentoMestre-Trabalho-ProgramacaoPratica.lyx
+\master LENEP-ProjetoEngenharia-Master-Apresentacao.lyx
 \maintain_unincluded_children false
 \language brazilian
 \language_package auto
-\inputencoding auto
+\inputencoding utf8
 \fontencoding global
 \font_roman "default" "default"
 \font_sans "default" "default"
@@ -128,11 +128,11 @@ thechapter - Documentação}
 \end_layout
 
 \begin_layout Standard
-Todo projeto de engenharia precisa ser bem documentado.
- Neste sentido, apresenta-se neste capítulo documentações extras para o
- desenvolvedor.
- Ou seja, instruções para pessoas que venham a dar continuidade a este projeto
- de engenharia.
+Este capítulo descreve a compilação do SJOP e a geração da referência de classes.
+
+
+
+
 \end_layout
 
 \begin_layout Description
@@ -149,7 +149,7 @@ Para compilar o software é necessário atender as seguintes dependências:
 \end_layout
 
 \begin_layout Itemize
-Instalar o compilador g++ da GNU disponível em 
+Use um compilador compatível com C++17, como o GCC disponível em 
 \begin_inset CommandInset href
 LatexCommand href
 name "http://gcc.gnu.org"
@@ -159,24 +159,26 @@ literal "false"
 \end_inset
 
 .
- Para instalar no GNU/Linux use o comando 
+
+
+
 \family typewriter
-yum install gcc
+
 \family default
-.
+
 \end_layout
 
 \begin_layout Itemize
-Biblioteca CGnuplot; os arquivos para acesso a biblioteca CGnuplot devem
- estar no diretório com os códigos do software;
+CMake 3.20 ou superior configura a biblioteca sjop, os executáveis e o CTest.
+
 \end_layout
 
 \begin_layout Itemize
-O software 
+Instale o Gnuplot de 
 \family typewriter
-gnuplot
+
 \family default
-, disponível no endereço 
+
 \begin_inset CommandInset href
 LatexCommand href
 target "http://www.gnuplot.info/"
@@ -184,13 +186,15 @@ literal "false"
 
 \end_inset
 
-, deve estar instalado.
- É possível que haja necessidade de setar o caminho para execução do 
+ e confira a variável PATH.
+
+
+
 \family typewriter
-gnuplot
+
 \family default
-.
- 
+
+
 \end_layout
 
 \begin_layout Itemize
@@ -203,7 +207,7 @@ Coloque aqui quaisquer dependências de arquivos com dados
 
 \end_inset
 
-.
+Qt 6 Widgets é necessário para o alvo simulador_gui.
 \end_layout
 
 \begin_layout Itemize
@@ -216,7 +220,7 @@ Coloque aqui quaisquer dependências de softwares ou sistemas externos
 
 \end_inset
 
-.
+Para gerar a referência HTML, instale o Doxygen.
 \end_layout
 
 \begin_layout Section
@@ -224,20 +228,20 @@ Como gerar a documentação usando doxygen
 \end_layout
 
 \begin_layout Standard
-A documentação do código do software deve ser feita usando o padrão JAVADOC,
- conforme apresentada no Capítulo - Documentação, do livro texto da disciplina.
- Depois de documentar o código, use o software 
+O arquivo Doxyfile inclui os diretórios include, src e gui. O exemplo mostra como documentar parâmetros, resultados e restrições dos métodos.
+
+
 \family typewriter
-doxygen 
+
 \family default
-para gerar a documentação do desenvolvedor no formato html.
- O software 
+
+
 \family typewriter
-doxygen
+
 \family default
- lê os arquivos com os códigos (*.h e *.cpp) e gera uma documentação muito
- útil e de fácil navegação no formato html.
- 
+
+
+
 \end_layout
 
 \begin_layout Itemize
@@ -252,7 +256,7 @@ Veja informações sobre uso do formato JAVADOC em:
 \begin_layout Itemize
 \begin_inset CommandInset href
 LatexCommand href
-target "http://www.stack.nl/~dimitri/doxygen/manual/docblocks.html"
+target "https://www.doxygen.nl/manual/docblocks.html"
 literal "false"
 
 \end_inset
@@ -277,7 +281,7 @@ doxygen
 \begin_layout Itemize
 \begin_inset CommandInset href
 LatexCommand href
-target "http://www.stack.nl/~dimitri/doxygen/"
+target "https://www.doxygen.nl/"
 literal "false"
 
 \end_inset
@@ -295,25 +299,25 @@ doxygen
 \end_layout
 
 \begin_layout Itemize
-Documente o código usando o formato JAVADOC.
- Um bom exemplo de código documentado é apresentado nos arquivos da biblioteca
- CGnuplot, abra os arquivos 
+Registre no cabeçalho as unidades, as restrições de entrada e o significado do retorno.
+
+
 \family typewriter
-CGnuplot.h
+
 \family default
- e 
+
 \family typewriter
-CGnuplot.cpp
+
 \family default
- no editor de texto e veja como o código foi documentado.
+
 \end_layout
 
 \begin_layout Itemize
-Abra um terminal.
+Abra o terminal no diretório da versão.
 \end_layout
 
 \begin_layout Itemize
-Vá para o diretório onde esta o código.
+Entre na pasta que contém CMakeLists.txt e Doxyfile.
 \begin_inset Separator latexpar
 \end_inset
 
@@ -324,17 +328,17 @@ Vá para o diretório onde esta o código.
 \begin_layout LyX-Code
 
 \family typewriter
-cd /caminho/para/seu/codigo
+cd src
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Peça para o 
+Verifique a instalação antes de usar a configuração do SJOP.
 \family typewriter
-doxygen
+
 \family default
- gerar o arquivo de definições (arquivo que diz para o doxygem como deve
- ser a documentação).
+
+
 \begin_inset Note Note
 status open
 
@@ -362,16 +366,16 @@ xywizard.
 \begin_layout LyX-Code
 
 \family typewriter
-dogygen -g
+doxygen --version
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Peça para o 
+Execute o Doxygen com o arquivo fornecido.
 \family typewriter
-doxygen
+
 \family default
- gerar a documentação.
+
 \begin_inset Separator latexpar
 \end_inset
 
@@ -382,12 +386,12 @@ doxygen
 \begin_layout LyX-Code
 
 \family typewriter
-doxygen
+doxygen Doxyfile
 \end_layout
 
 \end_deeper
 \begin_layout Itemize
-Verifique a documentação gerada abrindo o arquivo html/index.html.
+Abra a página inicial e consulte a lista de classes.
 \begin_inset Separator latexpar
 \end_inset
 
@@ -396,7 +400,7 @@ Verifique a documentação gerada abrindo o arquivo html/index.html.
 
 \begin_deeper
 \begin_layout LyX-Code
-firefox html/index.html
+firefox build/api/html/index.html
 \end_layout
 
 \begin_layout Standard
@@ -404,21 +408,21 @@ ou
 \end_layout
 
 \begin_layout LyX-Code
-chrome html/index.html
+chrome build/api/html/index.html
 \end_layout
 
 \end_deeper
 \begin_layout Standard
-Apresenta-se a seguir algumas imagens com as telas das saídas geradas pelo
- software 
+Na página de CalculadoraECD, confira a declaração de calcularECD e a assinatura de avaliarJanela.
+
 \family typewriter
-doxygen
+
 \family default
-.
+
 \end_layout
 
 \begin_layout Description
-Nota: 
+Nota: Mantenha o código e o Doxyfile sob controle de versão. Os arquivos HTML podem ser gerados localmente.
 \begin_inset space ~
 \end_inset
 
@@ -426,11 +430,11 @@ Nota:
 \begin_inset Newline newline
 \end_inset
 
-Não perca de vista a visão do todo; do projeto de engenharia como um todo.
- Cada capítulo, cada seção, cada parágrafo deve se encaixar.
- Este é um diferencial fundamental do engenheiro em relação ao técnico,
- a capacidade de desenvolver projetos, de ver o todo e suas diferentes partes,
- de modelar processos/sistemas/produtos de engenharia.
+
+
+
+
+
 \end_layout
 
 \end_body

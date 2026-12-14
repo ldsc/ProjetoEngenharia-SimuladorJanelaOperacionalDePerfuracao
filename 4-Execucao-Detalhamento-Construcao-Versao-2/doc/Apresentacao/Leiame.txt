@@ -1,0 +1,5 @@
+SJOP 2.0 — Apresentacao
+Abra LENEP-ProjetoEngenharia-Master-Apresentacao.lyx no LyX. A data da capa acompanha a data do sistema.
+Preserve a pasta imagens e o arquivo bibliografia.bib. Para gerar o PDF, use Visualizar ou Exportar (PDF via pdflatex).
+As listagens dos capítulos 6 e 7 dependem das pastas src e test da versão. Extraia a versão completa antes de abrir o master.
+Os arquivos de apoio Base, resumo e apêndices seguem o modelo da disciplina. O master conserva a relação de inclusões original.

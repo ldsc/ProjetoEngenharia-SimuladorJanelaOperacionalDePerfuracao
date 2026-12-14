@@ -1,0 +1,2 @@
+* Apresentação do SJOP
+Abra LENEP-ProjetoEngenharia-Master-Apresentacao.lyx no LyX. A apresentação usa os capítulos, tabelas, diagramas e listagens do modelo completo do professor. A inclusão do código amplia o número de páginas.

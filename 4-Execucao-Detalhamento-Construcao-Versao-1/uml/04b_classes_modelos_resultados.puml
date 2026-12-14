@@ -1,0 +1,216 @@
+@startuml 04b_classes_modelos_resultados
+skinparam dpi 150
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 12
+skinparam titleFontSize 15
+skinparam titleFontStyle bold
+skinparam ArrowColor #34495E
+skinparam ArrowFontSize 11
+skinparam roundCorner 6
+skinparam linetype ortho
+skinparam nodesep 40
+skinparam ranksep 45
+skinparam wrapWidth 380
+skinparam classAttributeIconSize 0
+skinparam maxMessageSize 220
+
+skinparam note {
+  BackgroundColor #FFF8E1
+  BorderColor #C9A227
+  FontSize 11
+}
+skinparam class {
+  BackgroundColor #F7F9FB
+  BorderColor #34495E
+  HeaderBackgroundColor #DDE6F0
+  AttributeFontSize 11
+  StereotypeFontSize 10
+}
+skinparam package {
+  BackgroundColor #FAFBFC
+  BorderColor #5D6D7E
+  FontStyle bold
+}
+skinparam rectangle {
+  BackgroundColor #F7F9FB
+  BorderColor #5D6D7E
+}
+skinparam component {
+  BackgroundColor #EEF3F8
+  BorderColor #34495E
+}
+skinparam node {
+  BackgroundColor #F4F6F8
+  BorderColor #34495E
+}
+skinparam artifact {
+  BackgroundColor #FFFFFF
+  BorderColor #5D6D7E
+}
+skinparam object {
+  BackgroundColor #EEF3F8
+  BorderColor #34495E
+}
+skinparam card {
+  BackgroundColor #FFFFFF
+  BorderColor #5D6D7E
+}
+skinparam usecase {
+  BackgroundColor #EEF3F8
+  BorderColor #34495E
+}
+skinparam actor {
+  BackgroundColor #EEF3F8
+  BorderColor #34495E
+}
+skinparam activity {
+  BackgroundColor #EEF3F8
+  BorderColor #34495E
+  DiamondBackgroundColor #FFFFFF
+}
+skinparam state {
+  BackgroundColor #EEF3F8
+  BorderColor #34495E
+}
+skinparam sequence {
+  ParticipantBackgroundColor #EEF3F8
+  ParticipantBorderColor #34495E
+  LifeLineBorderColor #7F8C8D
+  BoxBackgroundColor #FAFBFC
+  BoxBorderColor #AAB7B8
+  GroupBackgroundColor #E8EEF4
+}
+skinparam legend {
+  BackgroundColor #FAFBFC
+  BorderColor #AAB7B8
+  FontSize 11
+}
+skinparam linetype ortho
+skinparam nodesep 35
+skinparam ranksep 55
+title Diagrama de classes (parte 2) — modelos de cálculo, janela operacional e resultados
+
+class ModeloPetrofisico {
+  - parametros : const ParametrosSimulacao*
+  --
+  + ModeloPetrofisico(parametros)
+  + calcularPorosidade(deltaT) : double
+  + calcularDensidadeBulk(porosidade) : double
+  + processarCamada(camada : Camada&) : void
+  + processarPoco(poco : Poco&) : void
+}
+
+class ModeloGeopressoes {
+  - parametros : const ParametrosSimulacao*
+  --
+  + ModeloGeopressoes(parametros)
+  + calcularTendenciaNormal(profundidade) : double
+  + calcularPressaoNormal(profundidade) : double
+  + calcularPressaoPoro(camada) : double
+  + calcularGradientePoro(camada) : double
+  + calcularSobrecarga(poco : Poco&) : void
+  + processarPoco(poco : Poco&) : void
+}
+
+class ModeloFratura {
+  - parametros : const ParametrosSimulacao*
+  --
+  + ModeloFratura(parametros)
+  + calcularTensaoHorizontalMinima(camada) : double
+  + calcularGradienteFratura(camada) : double
+  + processarPoco(poco : Poco&) : void
+}
+
+class CalculadoraECD {
+  - densidadeLama : double
+  - perdaPressao : double
+  - profundidade : double
+  --
+  + CalculadoraECD(densidadeLama, perdaPressao,
+      profundidade : double)
+  + validarParametros() : bool
+  + calcularECD() : double
+  + avaliarJanela(janela : JanelaOperacional) : string
+  + definir<Atributo>(valor : double) : void
+  + get<Atributo>() : double
+}
+
+class JanelaOperacional {
+  - profundidade : double
+  - gradientePoro : double
+  - gradienteFratura : double
+  - larguraJanela : double
+  --
+  + JanelaOperacional(profundidade, gradientePoro,
+      gradienteFratura : double)
+  + calcularLargura() : double
+  + verificarPesoLama(pesoLama : double) : bool
+  + classificarPesoLama(pesoLama : double) : string
+  + obterLimiteInferior() : double
+  + obterLimiteSuperior() : double
+  + getProfundidade() : double
+  + getLarguraJanela() : double
+}
+
+class Resultados {
+  - janelas : vector<JanelaOperacional>
+  - simulacaoValida : bool
+  - possuiECD : bool
+  - profundidadeECD : double
+  - densidadeLamaECD : double
+  - perdaPressaoECD : double
+  - ecdCalculada : double
+  - gradientePoroECD : double
+  - gradienteFraturaECD : double
+  - classificacaoECD : string
+  --
+  + adicionarJanela(janela : JanelaOperacional) : void
+  + limparJanelas() : void
+  + obterJanelas() : vector<JanelaOperacional>
+  + definirSimulacaoValida(valor : bool) : void
+  + definirResultadoECD(profundidade, densidadeLama,
+      perdaPressao, ecd, gp, gf, classificacao) : void
+  + temResultadoECD() : bool
+  + get<Atributo>() : bool | double | string
+  + exportarDados(caminho : string) : bool
+  + exportarResultadoECD(caminho : string) : bool
+  + exportarDadosCompletos(poco, parametros,
+      caminho) : bool
+  + gerarGraficos(poco, parametros,
+      diretorioSaida) : bool
+}
+
+class ParametrosSimulacao <<ver parte 1>>
+class Poco <<ver parte 1>>
+class Camada <<ver parte 1>>
+hide ParametrosSimulacao members
+hide Poco members
+hide Camada members
+
+ModeloPetrofisico -up-> "1" ParametrosSimulacao : utiliza
+ModeloGeopressoes -up-> "1" ParametrosSimulacao : utiliza
+ModeloFratura -up-> "1" ParametrosSimulacao : utiliza
+ModeloPetrofisico ..> Poco : processa
+ModeloGeopressoes ..> Poco : processa
+ModeloFratura ..> Poco : processa
+Poco *-right- "1..*" Camada
+Resultados o-- "0..*" JanelaOperacional : reúne
+CalculadoraECD ..> JanelaOperacional : avalia
+Resultados .up.> Poco : exporta /\ngera gráficos
+
+note bottom of CalculadoraECD
+  ECD = MW + ΔPf / (0,052 · H[ft])
+  validarParametros(): MW > 0, ΔPf ≥ 0, H > 0
+end note
+note bottom of JanelaOperacional
+  limite inferior = Gp; limite superior = Gf
+  largura = Gf − Gp
+end note
+legend bottom right
+  Parâmetros sem tipo indicado são double, exceto camada (const Camada&),
+  poco (const Poco&), parametros (const ParametrosSimulacao&),
+  caminho e diretorioSaida (const string&) e classificacao (const string&).
+endlegend
+@enduml

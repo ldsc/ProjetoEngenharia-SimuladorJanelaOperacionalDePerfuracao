@@ -1,0 +1,285 @@
+#LyX 2.5 created this file. For more info see https://www.lyx.org/
+\lyxformat 643
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass extbook
+\begin_preamble
+%-----------------------------------------------------------------
+% Para incluir formatações especificas para apresentações
+%-----------------------------------------------------------------
+%https://tex.stackexchange.com/questions/5894/latex-conditional-expression
+% Abaixo inserimos o pacote etoolbox que permite a gestão de if..else
+\usepackage{etoolbox}
+% Cria o flag
+\newtoggle{FormatoApresentacaoTRUE}
+\newtoggle{IncluirBibliografiaNoCapituloTRUE}
+%Seta o flag - deixe true se for para gerar apresentação de aula e false para formato livro
+%\toggletrue{FormatoApresentacaoTRUE}
+\togglefalse{FormatoApresentacaoTRUE}
+%\toggletrue{IncluirBibliografiaNoCapituloTRUE}
+\togglefalse{IncluirBibliografiaNoCapituloTRUE}
+% Para usar no meio dos arquivos do lyx crie um comando latex e cole o texto abaixo
+%\iftoggle{FormatoApresentacaoTRUE}{..verdadeiro..}{..falso..}
+%\iftoggle{FormatoApresentacaoTRUE}{\newpage}{}
+%---------------------------------------------------------------
+% Para adicionar/excluir uma seção inteira
+%---------------------------------------------------------------
+%https://tex.stackexchange.com/questions/193295/lyx-conditional-sections
+% Abaixo criamos um novo if
+\newif\ifIncluirSecaoProgramacaoAvancada
+%\FormatoApresentacaoWidefalse
+\IncluirSecaoProgramacaoAvancadatrue
+% Para usar
+% \ifIncluirSecaoProgramacaoAvancada no início do blobo
+% \fi para finalizar o bloco
+%---------------------------------------------------------------
+%GERAL
+%---------------------------------------------------------------
+\usepackage{verbatim}
+%%\usepackage{algorithm}
+\usepackage{fancyvrb}
+\usepackage{keyval}
+\usepackage{indentfirst}
+%\usepackage{color}
+\usepackage{xcolor}
+\definecolor{azulclaro}{rgb}{0.6,1,1}%   rgb color model
+\definecolor{BLACK}{rgb}{0,0,0}%   rgb color model
+\definecolor{BLUE}{rgb}{0,0,1}%   rgb color model
+%Informa que vai usar o pacote listings, disponibilizado em /usr/share/texmf/doc/latex/styles/listings.dvi
+\usepackage{listings}
+%Define um novo comando, chamado lst
+%observe que lst chama o comando  lstinputlisting.
+\newcommand{\lst}[2]{%
+    \noindent\rule[-1ex]{\textwidth}{0.3mm}\vspace{-1ex}
+    \lstinputlisting[caption={#2},label={#1},stringspaces=false,frame={tb},lineskip=-1pt,extendedchars=true,%
+    basicstyle=\footnotesize\tt,labelstep=1,labelstyle=\tiny,indent=2em,language=Java,breaklines]{#1}
+    \vspace{1ex}%
+}
+%\listfiles
+%\usepackage[]{hyperref}
+%\usepackage{mathptmx}  % instead of package times
+%\usepackage[scaled=0.9]{helvet} % or [scaled=0.92], if you like
+%% Pacote de citações para formato abnt
+%%\usepackage[num]{abntcite}
+%%\usepackage[alf]{abntcite}
+%%\usepackage[cam,a4,center]{crop}
+%% a4 é o tamanho físico
+%% center é para centralizar
+%% cam inclui quatro marcas diferentes
+%%\usepackage[cam,width=20truecm,height=28truecm,center]{crop}
+%\usepackage[cam,width=18truecm,height=26truecm,center]{crop}
+%\noindent
+\usepackage{graphicx,fancyhdr}
+\setlength{\headheight}{22pt}
+\fancyhf{}
+\fancyhead[L]{SJOP 1.0}
+\fancyhead[R]{Manual técnico}
+\fancyfoot[C]{\thepage}
+\emergencystretch=3em
+\end_preamble
+\use_default_options false
+\master ProjetoEngenharia-ManualTecnico.lyx
+\maintain_unincluded_children no
+\language brazilian
+\language_package auto
+\inputencoding utf8
+\fontencoding auto
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement H
+\paperfontsize 12
+\spacing onehalf
+\use_hyperref true
+\pdf_title "Simulador de Janela Operacional de Perfuração - Manual técnico 1.0"
+\pdf_author "Arthur Versiani Gomes da Silva e Augusto Caio Rotte Fernandes Oliveira"
+\pdf_subject "Manual técnico"
+\pdf_keywords "SJOP, ECD, geopressões"
+\pdf_bookmarks true
+\pdf_bookmarksnumbered true
+\pdf_bookmarksopen true
+\pdf_bookmarksopenlevel 1
+\pdf_breaklinks true
+\pdf_pdfborder true
+\pdf_colorlinks false
+\pdf_backref page
+\pdf_pdfusetitle true
+\papersize a4
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 0
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification default
+\crossref_package prettyref
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\backgroundcolor none
+\fontcolor none
+\notefontcolor lightgray
+\boxbgcolor red
+\table_border_color default
+\table_odd_row_color default
+\table_even_row_color default
+\table_alt_row_colors_start 1
+\index Índice
+\shortcut idx
+\color #008000
+\end_index
+\paperwidth 210mm
+\paperheight 297mm
+\leftmargin 15mm
+\topmargin 20mm
+\rightmargin 10mm
+\bottommargin 20mm
+\secnumdepth 2
+\tocdepth 0
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle fancy
+\tablestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\postpone_fragile_content false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\docbook_mathml_version 0
+\end_header
+
+\begin_body
+
+\begin_layout Chapter
+Do perfil à sobrecarga
+\end_layout
+
+\begin_layout Section
+Discretização
+\end_layout
+
+\begin_layout Standard
+A profundidade informada é a base do intervalo. Seu topo coincide com a base anterior. O modelo usa a espessura vertical em pés, obtida pela multiplicação da espessura em metros por 3,28084.
+\end_layout
+
+\begin_layout Section
+Tempo médio de Wyllie
+\end_layout
+
+\begin_layout Standard
+A fração porosa resulta da diferença entre os tempos observado e da matriz, dividida pelo contraste entre fluido e matriz. Para os parâmetros distribuídos, a expressão antes do corte é
+\end_layout
+
+\begin_layout Standard
+\align center
+phi = (dt − 55) / (207 − 55).
+\end_layout
+
+\begin_layout Standard
+O modelo limita phi ao intervalo de 0,05 a 0,45. Na camada 26 de Augusto, dt = 53,140952 µs/ft. A estimativa bruta é negativa e o código aplica o mínimo de 0,05. A densidade fica em 0,95 × 2,65 + 0,05 × 1,074 = 2,5712 g/cm³.
+\end_layout
+
+\begin_layout Section
+Integração do peso
+\end_layout
+
+\begin_layout Standard
+Água e sedimento usam densidades próprias. Para cada intervalo, converta a densidade em g/cm³ para lb/gal com o fator 8,345. Some os incrementos até a base de interesse.
+\end_layout
+
+\begin_layout Standard
+\align center
+Incremento de tensão (psi) = 0,052 × densidade (lb/gal) × espessura (ft).
+\end_layout
+
+\begin_layout Standard
+Na camada 26, a tensão vertical acumulada atinge 12.734,334109 psi.
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\backslash
+clearpage
+\end_layout
+
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+Porosidade e densidade do perfil Augusto
+\end_layout
+
+\begin_layout Standard
+Observe os trechos em que a curva de porosidade deixa de acompanhar o tempo de trânsito. O corte aplicado pelo modelo limita a resposta. O valor de densidade nesses trechos também se estabiliza porque a mistura depende da porosidade já limitada.
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\begin_inset Graphics
+	filename imagens/02_porosidade_densidade.png
+	lyxscale 30
+	width 94text%
+
+	height 70theight%
+	keepAspectRatio
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+O gráfico integra o exemplo da implementação inicial. Para conferir os valores numéricos, use as colunas porosidade e densidade_g_cm3 da tabela completa do teste 03.
+\end_layout
+
+\end_body
+\end_document

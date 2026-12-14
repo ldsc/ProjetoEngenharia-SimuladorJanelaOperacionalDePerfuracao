@@ -1,13 +1,8 @@
-Coloque aqui:
-- Uma cópia do programa executável
-- Uma cópia de todos os arquivos necessários para rodar o programa
-A ideia é que o usuário, lê a documentação de como usar o software e então executa os testes neste diretório;
-Note que ele vai testar o programa sem ler nada relacionado a como o software foi desenvolvido;
-ele age como usuário e não como desenvolvedor;
-Se gostar do programa e quiser melhorar o mesmo, então vai ler a documentação de desenvolvedor e fazer as modificações que achar pertinente.
+SJOP 1.0 | Testes de uso
+No Windows de 64 bits, extraia a pasta inteira e abra Executar.bat. Os resultados ficam em saida/01 a saida/05. Use um diretório novo para preservar execuções anteriores.
+Para executar só o terceiro caso no PowerShell, abra esta pasta e digite
+.\simulador_cli.exe Teste-03.in data/parametros_simulacao.csv saida/03
 
-Enfim, tenha em mente que ele pode atuar de duas formas:
-- Apenas Usuário
-- Usuário e Desenvolvedor.
-
-Neste diretório test as instruções para o usuário final, sem detalhes de desenvolvedor.
+Teste-01.in a Teste-05.in são perfis CSV de Abigail, Arthur, Augusto, Fellip e Laysla, nessa ordem. A pasta data contém os perfis também com seus nomes originais para a interface Qt e o arquivo de parâmetros compartilhado.
+Abra resultado_ecd.csv e confira a classificação com a pasta esperado de mesmo número. Confira também as 40 camadas em resultados_completos.csv e as 37 janelas em resultados_janela.csv.
+A ECD de referência é 15,274236 lb/gal nos cinco casos. Apenas o caso 03 fica entre Gp e Gf. O caso 01 supera Gf e os demais ficam abaixo de Gp.

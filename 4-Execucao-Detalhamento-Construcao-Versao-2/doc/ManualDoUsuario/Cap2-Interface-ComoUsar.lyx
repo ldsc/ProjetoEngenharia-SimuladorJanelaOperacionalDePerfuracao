@@ -1,0 +1,325 @@
+#LyX 2.3 created this file. For more info see http://www.lyx.org/
+\lyxformat 544
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass extbook
+\begin_preamble
+\usepackage {graphicx}
+\usepackage {longtable}
+\usepackage {indentfirst}
+\renewenvironment{center}{\par\centering}{\par}
+
+% Comentar linhas abaixo se não estiver usando pacote abntex
+% ou se o pacote ainda não foi instalado.
+% neste caso sugere-se usar citações no padrão apalike (lembra o da anbt).
+%\usepackage[alf ,abnt-etal-cite=2 , abnt-year-extra-label=yes , abnt-etal-list=0]{abntcite}
+%\usepackage {helvet}
+%\renewcommand {\familydefault}{\sfdefault}
+
+% Para uso de listagens de código
+\usepackage{color}
+\definecolor{azulclaro}{rgb}{0.6,1,1}%   rgb color model
+% Informa que vai usar o pacote listings, 
+% disponibilizado em /usr/share/texmf/doc/latex/styles/listings.dvi
+\usepackage{listings}
+\end_preamble
+\use_default_options false
+\master ProjetoEngenharia-ManualDoUsuario.lyx
+\maintain_unincluded_children false
+\language brazilian
+\language_package auto
+\inputencoding utf8
+\fontencoding global
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\paperfontsize 12
+\spacing onehalf
+\use_hyperref true
+\pdf_title "Simulador de Janela Operacional de Perfuração — SJOP 2.0"
+\pdf_author "Arthur Versiani Gomes da Silva e Augusto Caio Rotte Fernandes Oliveira"
+\pdf_subject "SJOP 2.0"
+\pdf_keywords "Geopressões, ECD, perfuração"
+\pdf_bookmarks true
+\pdf_bookmarksnumbered true
+\pdf_bookmarksopen true
+\pdf_bookmarksopenlevel 1
+\pdf_breaklinks true
+\pdf_pdfborder true
+\pdf_colorlinks false
+\pdf_backref page
+\pdf_pdfusetitle true
+\papersize a4paper
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 0
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style apalike
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 0
+\use_minted 0
+\index Índice
+\shortcut idx
+\color #008000
+\end_index
+\paperwidth 210mm
+\paperheight 297mm
+\leftmargin 30mm
+\topmargin 25mm
+\rightmargin 20mm
+\bottommargin 20mm
+\secnumdepth 2
+\tocdepth 1
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle fancy
+\tracking_changes false
+\output_changes false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\end_header
+
+\begin_body
+
+\begin_layout Chapter
+Interface Gráfica
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Interface gráfica
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section
+A Interface Gráfica Geral
+\end_layout
+
+\begin_layout Standard
+A interface do programa é apresentada na Figura 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Imagem da Interface Gráfica"
+
+\end_inset
+
+.
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+na imagem simulador desenvolvido pelo aluno Nicholas
+\end_layout
+
+\begin_layout Plain Layout
+note que capturamos a imagem da tela do software e adicionamos na figura
+ abaixo algumas informações de uso
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+
+	filename imagens/PoCo3Aba2.png
+	lyxscale 30
+	width 100text%
+	height 85theight%
+	keepAspectRatio
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Imagem da Interface Gráfica
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Imagem da Interface Gráfica"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+A Figura 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Imagem da Interface Gráfica"
+
+\end_inset
+
+ apresenta a aba ECD após o processamento do perfil Augusto.
+
+
+
+\end_layout
+
+\begin_layout Itemize
+Dados do Poco permite selecionar o CSV das camadas. Parametros carrega as propriedades da matriz, do fluido e do modelo.
+
+\end_layout
+
+\begin_layout Itemize
+ECD permite definir as condições de circulação. Resultados mostra a tabela e permite exportá-la.
+\end_layout
+
+\begin_layout Itemize
+Graficos reúne os sete gráficos gerados pelo Gnuplot. Sobre identifica a equipe e a versão.
+
+\end_layout
+
+\begin_layout Section
+Importação do perfil e dos parâmetros
+\end_layout
+
+\begin_layout Standard
+A simulação utiliza um perfil ordenado e um conjunto de constantes.
+\end_layout
+
+\begin_layout Standard
+Para reproduzir o teste 03, selecione os arquivos em test/data.
+\end_layout
+
+\begin_layout Subsection
+Seleção dos dados do poço
+\end_layout
+
+\begin_layout Standard
+Em Dados do Poco, selecione dados_poco_augusto.csv. Confira as 40 camadas.
+\end_layout
+
+
+\begin_layout Subsection
+Leitura dos parâmetros
+\end_layout
+
+\begin_layout Standard
+Em Parametros, carregue parametros_simulacao.csv. Após qualquer alteração, clique em Aplicar parametros.
+\end_layout
+
+
+\begin_layout Subsection
+Conferência das unidades
+\end_layout
+
+\begin_layout Standard
+Informe profundidades em metros, tempos em microssegundos por pé, lama em lb/gal e perda em psi. Use ponto decimal no CSV.
+\end_layout
+
+
+\begin_layout Section
+Avaliação da ECD e dos resultados
+\end_layout
+
+\begin_layout Standard
+A densidade equivalente inclui a contribuição da perda de pressão por atrito.
+\end_layout
+
+\begin_layout Standard
+Use as condições do perfil Augusto e confira os dois limites.
+\end_layout
+
+\begin_layout Subsection
+Execução da simulação
+\end_layout
+
+\begin_layout Standard
+Em ECD, informe 13,90 lb/gal, 980 psi e 4.180 m. Clique em EXECUTAR SIMULACAO.
+\end_layout
+
+
+\begin_layout Subsection
+Consulta da janela
+\end_layout
+
+\begin_layout Standard
+A ECD é 15,274236 lb/gal. A janela de 4.178,423905 m vai de 14,608955 a 15,568016 lb/gal.
+\end_layout
+
+
+\begin_layout Subsection
+Exportação dos resultados
+\end_layout
+
+\begin_layout Standard
+Em Resultados, clique em Exportar resultados completos CSV e escolha a pasta de destino. A segunda versão compara vários cenários de circulação sobre um único perfil e informa as margens até os dois limites.
+\end_layout
+
+
+
+\begin_layout Standard
+Para comparar cenários, abra o terminal na pasta test. Execute o comando abaixo e consulte saida/03/comparacao.csv. Cada linha informa a margem inferior (ECD menos Gp) e a superior (Gf menos ECD).
+\end_layout
+
+\begin_layout Standard
+./simulador_cli.exe Teste-03.in data/parametros_simulacao.csv saida/03 data/cenarios.csv
+\end_layout
+\end_body
+\end_document

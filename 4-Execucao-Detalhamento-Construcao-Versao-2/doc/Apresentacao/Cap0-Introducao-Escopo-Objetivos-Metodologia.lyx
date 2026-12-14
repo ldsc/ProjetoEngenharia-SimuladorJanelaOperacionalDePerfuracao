@@ -1,0 +1,460 @@
+#LyX 2.3 created this file. For more info see http://www.lyx.org/
+\lyxformat 544
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass extbook
+\begin_preamble
+\usepackage {graphicx}
+\usepackage {longtable}
+\usepackage {indentfirst}
+\renewenvironment{center}{\par\centering}{\par}
+
+% Comentar linhas abaixo se não estiver usando pacote abntex
+% ou se o pacote ainda não foi instalado.
+% neste caso sugere-se usar citações no padrão apalike (lembra o da anbt).
+%\usepackage[alf ,abnt-etal-cite=2 , abnt-year-extra-label=yes , abnt-etal-list=0]{abntcite}
+%\usepackage {helvet}
+%\renewcommand {\familydefault}{\sfdefault}
+
+% Para uso de listagens de código
+\usepackage{color}
+\definecolor{azulclaro}{rgb}{0.6,1,1}%   rgb color model
+% Informa que vai usar o pacote listings, 
+% disponibilizado em /usr/share/texmf/doc/latex/styles/listings.dvi
+\usepackage{listings}
+\end_preamble
+\use_default_options false
+\master LENEP-ProjetoEngenharia-Master-Apresentacao.lyx
+\maintain_unincluded_children false
+\language brazilian
+\language_package auto
+\inputencoding utf8
+\fontencoding global
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement h
+\paperfontsize 12
+\spacing onehalf
+\use_hyperref false
+\papersize a4paper
+\use_geometry true
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 0
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style apalike
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 0
+\use_minted 0
+\index Índice
+\shortcut idx
+\color #008000
+\end_index
+\paperwidth 210mm
+\paperheight 297mm
+\leftmargin 30mm
+\topmargin 25mm
+\rightmargin 20mm
+\bottommargin 20mm
+\secnumdepth 2
+\tocdepth 2
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 2
+\paperpagestyle fancy
+\tracking_changes false
+\output_changes false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\end_header
+
+\begin_body
+
+\begin_layout Standard
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+setcounter{secnumdepth}{-1}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Chapter
+Introdução
+\begin_inset CommandInset label
+LatexCommand label
+name "cha:Introdução"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+lhead{Introdução}
+\backslash
+pagenumbering{arabic}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset ERT
+status open
+
+\begin_layout Plain Layout
+
+
+\backslash
+lfoot{SJOP} 
+\backslash
+rfoot{
+\backslash
+today}
+\end_layout
+
+\end_inset
+
+
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+Substitua "SJOP" por seu nome e sobrenome
+\end_layout
+
+\end_inset
+
+
+\begin_inset Note Note
+status open
+
+\begin_layout Plain Layout
+Jamais retire o 
+\backslash
+today ele vai colocar data no material impresso
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+O Simulador de Janela Operacional de Perfuração (SJOP) usa C++17 para estudar a relação entre as geopressões e a circulação durante a perfuração.
+
+
+\end_layout
+
+\begin_layout Itemize
+O programa transforma medidas de profundidade e tempo de trânsito em um perfil de gradientes equivalentes.
+
+\end_layout
+
+\begin_layout Itemize
+A segunda versão compara vários cenários de circulação sobre um único perfil e informa as margens até os dois limites.
+
+
+\end_layout
+
+\begin_layout Section
+Escopo do problema
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Escopo-do-Problema"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+O desafio consiste em avaliar uma condição de circulação ao longo de um poço discretizado em camadas. O perfil e os parâmetros são fornecidos em arquivos CSV.
+
+
+
+
+
+
+
+\end_layout
+
+\begin_layout Itemize
+O domínio abrange petrofísica, sobrecarga, pressão de poro, tensão horizontal mínima e densidade equivalente de circulação (ECD).
+
+\end_layout
+
+\begin_layout Itemize
+O modelo considera profundidades verticais e perda de pressão informada. Não calcula transientes ou trajetórias direcionais.
+
+
+\end_layout
+
+\begin_layout Itemize
+Os casos didáticos permitem comparar poços sob as mesmas condições e identificar o limite que restringe cada cenário.
+
+\end_layout
+
+\begin_layout Section
+Objetivos
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Objetivos"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Os objetivos deste projeto de engenharia são:
+\end_layout
+
+\begin_layout Itemize
+Objetivo geral:
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Determinar a janela operacional de perfuração a partir do perfil sônico e das propriedades das camadas.
+
+
+\end_layout
+
+\begin_layout Itemize
+Relacionar a ECD aos gradientes de poro e de fratura na profundidade selecionada.
+
+\end_layout
+
+\end_deeper
+\begin_layout Itemize
+Objetivos específicos:
+\begin_inset Separator latexpar
+\end_inset
+
+
+\end_layout
+
+\begin_deeper
+\begin_layout Itemize
+Modelar a porosidade, a densidade e a integração da sobrecarga.
+\end_layout
+
+\begin_layout Itemize
+Identificar as classes de domínio, as associações e os casos de uso.
+
+\end_layout
+
+\begin_layout Itemize
+Representar a sequência dos cálculos e a comunicação entre os objetos.
+
+\end_layout
+
+\begin_layout Itemize
+Estimar Gp por Eaton e Gf a partir da tensão horizontal mínima.
+
+\end_layout
+
+\begin_layout Itemize
+Calcular a ECD e classificar sua posição em relação aos limites.
+
+\end_layout
+
+\begin_layout Itemize
+Verificar as tabelas exportadas nos cinco perfis da etapa de modelagem.
+\end_layout
+
+\begin_layout Itemize
+Documentar a execução pelo terminal e pela interface gráfica.
+\end_layout
+
+\end_deeper
+\begin_layout Section
+Metodologia utilizada
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Metodologia-utilizada"
+
+\end_inset
+
+
+\begin_inset Index idx
+status open
+
+\begin_layout Plain Layout
+Metodologia utilizada
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+O projeto segue a metodologia do professor André Duarte Bueno. A concepção identifica requisitos, a elaboração fixa os modelos e a construção integra os cálculos. A Figura 
+
+
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Etapas para o desenvolvimento do software"
+
+\end_inset
+
+ resume o fluxo do 
+\begin_inset Quotes eld
+\end_inset
+
+Simulador de Janela Operacional de Perfuração
+\begin_inset Quotes erd
+\end_inset
+
+.
+
+
+
+
+
+
+
+
+
+
+
+
+\end_layout
+
+\begin_layout Standard
+Os conhecimentos aplicados incluem as seguintes disciplinas.
+\end_layout
+
+\begin_layout Itemize
+Programação Orientada a Objeto em C++.
+\end_layout
+
+\begin_layout Itemize
+LEP01449 (A) — Projeto de Software Aplicado à Engenharia.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+wide false
+sideways false
+status open
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Graphics
+
+	filename imagens/01_Visao_Geral_do_Funcionamento_do_Simulador.png
+	lyxscale 25
+	width 100text%
+	height 85theight%
+	keepAspectRatio
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Fluxo de processamento do SJOP
+\shape italic
+
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Etapas para o desenvolvimento do software"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+
+\begin_layout Standard
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+
+\backslash
+setcounter{secnumdepth}{3}
+\end_layout
+
+\end_inset
+
+
+\end_layout
+\end_body
+\end_document

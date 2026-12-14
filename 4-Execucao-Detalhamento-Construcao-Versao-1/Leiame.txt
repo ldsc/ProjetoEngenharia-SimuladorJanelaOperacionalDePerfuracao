@@ -1,8 +1,13 @@
-Neste diretório irá encontar os arquivos da versão, incluindo os subdiretórios:
-doc - documentação
-src - códigos
-test- testes dos códigos com arquivos de entrada e saída
-uml - diagramas uml
+Simulador de Janela Operacional de Perfuração | Etapa 4 | Versão 1.0
+Arthur Versiani Gomes da Silva e Augusto Caio Rotte Fernandes Oliveira
+UENF / LENEP — LEP01449 (A) — Prof. André Duarte Bueno
 
-Coloque o arquivo único do umbrello no diretório uml.
-Depois de gerar os diagramas exporte todos no formato .png savando no diretório doc/ManualDoDesenvolvedor/imagens.
+A versão 1 consolida os modelos da etapa 3 e acrescenta execução por argumentos, exportação em diretórios independentes e testes de regressão sobre os cinco perfis.
+Para começar, abra doc/ManualDoUsuario.pdf ou test/Executar.bat no Windows x64.
+doc contém a apresentação e os manuais em PDF e LyX.
+src contém o projeto CMake independente, o núcleo C++17, a interface Qt 6 e os dados.
+test contém os cinco perfis, o executável de terminal, os resultados esperados e as verificações automatizadas.
+uml contém os diagramas, as imagens e o modelo de classes para intercâmbio.
+
+Abra src desta versão diretamente no VS Code. O CMakeLists.txt da raiz histórica do repositório aponta para um exemplo genérico. Não é usado nestas compilações.
+Uso acadêmico. A reprodução de resultados numéricos não certifica o modelo para operações reais.

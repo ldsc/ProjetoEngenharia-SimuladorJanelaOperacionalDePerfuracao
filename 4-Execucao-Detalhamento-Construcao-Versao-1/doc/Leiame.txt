@@ -1,21 +1,16 @@
-A ideia é que o usuário entre primeiro aqui e tenha acesso a documentação básica de Uso e Desenvolvimento do software;
+SJOP 1.0 | Documentação
 
-Arquivos e diretórios:
-=======================
+Apresentacao.pdf — Modelo completo da disciplina, com tabelas, diagramas e listagens.
+Fonte LyX em Apresentacao/LENEP-ProjetoEngenharia-Master-Apresentacao.lyx
 
-ManualDoDesenvolvedor.pdf: 
-	Cópia do manual do desenvolvedor (como foi desenvolvido o software).
-ManualDoUsuario.pdf: 
-	Cópia do manual do usuário (como usar o software).
-ManualTecnico.pdf:
-	Cópia do manual técnico (detalhes técnicos, equações)	
-	
-ManualDoDesenvolvedor:
-Diretório com todos os arquivos para gerar o manual do desenvolvedor.
+ManualDoDesenvolvedor.pdf — Requisitos, projeto das classes, ciclos de construção e testes.
+Fonte LyX em ManualDoDesenvolvedor/ProjetoEngenharia-ManualDoDesenvolvedor.lyx
 
-ManualDoUsuario:
-Diretório com todos os arquivos para gerar o manual do usuário.
+ManualDoUsuario.pdf — Primeira execução, comandos, interpretação e suporte.
+Fonte LyX em ManualDoUsuario/ProjetoEngenharia-ManualDoUsuario.lyx
 
-ManualTecnico:
-Diretório com todos os arquivos para gerar o manual técnico-científico.
+ManualTecnico.pdf — Equações, hipóteses, unidades e cálculo de referência.
+Fonte LyX em ManualTecnico/ProjetoEngenharia-ManualTecnico.lyx
 
+Abra os documentos principais pelos masters indicados acima. A Introdução antecede o capítulo 1, Concepção. O sumário acompanha as inclusões originais de cada master. O resumo bilíngue, o apêndice B de apoio à edição e a capa alternativa de TCC estão disponíveis como fontes independentes. A capa da disciplina é a usada na entrega.
+Os PDFs foram compilados com pdfLaTeX a partir da exportação dos arquivos LyX. O manual técnico complementa os três documentos da etapa. Os gráficos de perfil vêm do projeto inicial. As telas de parâmetros e ECD foram capturadas na interface Qt do SJOP.

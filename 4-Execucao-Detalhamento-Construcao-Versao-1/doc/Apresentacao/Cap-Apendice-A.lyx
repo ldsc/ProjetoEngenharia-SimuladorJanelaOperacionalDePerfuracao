@@ -25,12 +25,11 @@
 % disponibilizado em /usr/share/texmf/doc/latex/styles/listings.dvi
 \usepackage{listings}
 \end_preamble
-\options normaltoc, sumarioincompleto
 \use_default_options false
 \maintain_unincluded_children no
 \language brazilian
 \language_package auto
-\inputencoding iso8859-1
+\inputencoding utf8
 \fontencoding auto
 \font_roman "default" "default"
 \font_sans "default" "default"
@@ -56,10 +55,10 @@
 \paperfontsize 12
 \spacing onehalf
 \use_hyperref true
-\pdf_title "Título da Monografia - Dissertação - Tese"
-\pdf_author "Nome do Autor"
-\pdf_subject "Descrever assunto"
-\pdf_keywords "Copiar do resumo"
+\pdf_title "Simulador de Janela Operacional de Perfuração — SJOP 1.0"
+\pdf_author "Arthur Versiani Gomes da Silva e Augusto Caio Rotte Fernandes Oliveira"
+\pdf_subject "SJOP 1.0"
+\pdf_keywords "Geopressões, ECD, perfuração"
 \pdf_bookmarks true
 \pdf_bookmarksnumbered true
 \pdf_bookmarksopen true
@@ -129,7 +128,7 @@
 \begin_body
 
 \begin_layout Chapter
-Título do Apêndice
+Dados de referência do SJOP
 \end_layout
 
 \begin_layout Standard
@@ -143,7 +142,7 @@ status open
 lhead{Apêndice 
 \backslash
 thechapter:
- Titulo do Apêndice}
+ Dados do SJOP}
 \backslash
 rhead{
 \backslash
@@ -152,59 +151,59 @@ thepage}
 
 \end_inset
 
-Descreve-se neste apêndice ...
+Este apêndice reúne os valores necessários para reproduzir o teste 03.
 \end_layout
 
 \begin_layout Itemize
-Os anexos ou apêndices contém material auxiliar.
- Por exemplo,
- tabelas,
- gráficos,
- resultados de experimentos,
- algoritmos,
- códigos e simulações.
+Perfil de entrada — dados_poco_augusto.csv, com 40 intervalos e 37 janelas.
+
+
+
+
+
+
 \end_layout
 
 \begin_layout Itemize
-Um apêndice pode incluir assuntos mais gerais (geral demais para estar no núcleo do trabalho) ou mais específicos (detalhado demais para estar no núcleo do trabalho).
+Densidade de matriz de 2,65 g/cm³ e de fluido de 1,074 g/cm³.
 \end_layout
 
 \begin_layout Itemize
-Pode conter um artigo de auxílio fundamental ao trabalho.
- 
+Tempos de trânsito da matriz e do fluido de 55 e 207 microssegundos por pé.
+
 \end_layout
 
 \begin_layout Itemize
-Pode conter artigos publicados.
+Porosidade da formação limitada à faixa de 0,05 a 0,45.
 \end_layout
 
 \begin_layout Itemize
-[tudo aquilo que for importante para a tese mas não essencial,
- deve ser colocado em apêndices]
+Gradiente normal de 0,465 psi/ft e expoente de Eaton igual a 3.
+
 \end_layout
 
 \begin_layout Itemize
-[como exemplo,
- revisão de metodologias,
- técnicas,
- modelos matemáticos,
- ítens desenvolvidos por terceiros]
+Coeficiente de Poisson de 0,25 e constante de compactação de 0,0001 por pé.
+
+
+
+
 \end_layout
 
 \begin_layout Itemize
-[algoritmos e programas devem ser colocados no apêndice]
+Pressão de poro de 10.639,017401 psi e tensão horizontal mínima de 11.337,456304 psi na camada 26.
 \end_layout
 
 \begin_layout Itemize
-[imagens detalhadas de programas desenvolvidos devem ser colocados no apêndice]
+Gradientes de 14,608955 e 15,568016 lb/gal.
 \end_layout
 
 \begin_layout Section
-Sub-Titulo do Apêndice
+Conferência da ECD
 \end_layout
 
 \begin_layout Standard
-.....conteúdo..
+A conversão de 4.180 m resulta em 13.713,9112 pés. A ECD vale 13,90 + 980 / (0,052 × 13.713,9112) = 15,274236 lb/gal. O centro da janela selecionada fica a 4.178,423905 m. A primeira versão analisa uma condição de circulação por execução e separa os resultados por poço.
 \end_layout
 
 \end_body
